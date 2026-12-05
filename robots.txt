@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bunkercoinofc-art.github.io/ai-skill-factory/sitemap.xml
