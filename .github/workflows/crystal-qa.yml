@@ -2,7 +2,7 @@ name: Crystal QA
 on:
   workflow_dispatch:
   push:
-    paths: ['index.html', 'assets/storefront.*', 'produtos/product.css', '.github/workflows/crystal-qa.yml']
+    paths: ['index.html', 'assets/storefront.*', 'produtos/**', '.github/workflows/crystal-qa.yml']
   schedule:
     - cron: '17 9 * * *'
 permissions:
@@ -58,6 +58,37 @@ jobs:
             report.push({width,layout,errors,checks,accessibility:axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))});
             await context.close();
           }
+          const productReport=[];
+          const productContext=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});
+          const productPage=await productContext.newPage();
+          const root='http://127.0.0.1:8765/';
+          await productPage.goto(root);
+          const productPaths=await productPage.locator('a.product-detail-link,a.product-name-link').evaluateAll(links=>[...new Set(links.map(a=>new URL(a.href).pathname.replace(/pt\.html$/,'')))]);
+          if(productPaths.length!==23)throw Error('Expected 23 distinct product pages; found '+productPaths.length);
+          for(const p of productPaths){
+            for(const [suffix,lang] of [['','en'],['pt.html','pt-BR']]){
+              const problems=[];
+              const target=new URL(p+suffix,root);
+              const response=await productPage.goto(target.href,{waitUntil:'load'});
+              if(!response?.ok())problems.push('HTTP '+response?.status());
+              if(await productPage.locator('html').getAttribute('lang')!==lang)problems.push('Wrong language');
+              if(await productPage.locator('h1').count()!==1)problems.push('Missing or duplicate h1');
+              const layout=await productPage.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length}));
+              if(layout.overflow||layout.broken)problems.push('Layout or image failure');
+              const checkout=await productPage.locator('a.checkout').evaluateAll(links=>links.map(a=>a.href));
+              for(const href of checkout){
+                const url=new URL(href);
+                if(url.protocol!=='https:'||!['capafy.ai','pay.hotmart.com','hotmart.com','pay.kiwify.com.br'].some(h=>url.hostname===h||url.hostname.endsWith('.'+h)))problems.push('Unexpected checkout host: '+url.hostname);
+              }
+              if(!checkout.length&&!/\/(immortal|merchant-x|aegis-x|genesis-lab|nexus)\/$/.test(p))problems.push('Missing checkout');
+              if(checkout.length&&/\/(immortal|merchant-x|aegis-x|genesis-lab|nexus)\/$/.test(p))problems.push('Pending product exposes checkout');
+              productReport.push({path:p+suffix,lang,checkout,problems});
+            }
+          }
+          await productContext.close();
+          fs.writeFileSync('qa-report/products.json',JSON.stringify(productReport,null,2));
+          console.log(JSON.stringify(productReport,null,2));
+          if(productReport.some(p=>p.problems.length))process.exitCode=1;
           await browser.close();
           fs.writeFileSync('qa-report/report.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
