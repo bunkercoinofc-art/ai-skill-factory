@@ -1,0 +1,18 @@
+name: Studio v0.5 live smoke
+on:
+  push:
+    branches: [qa/studio-live-v050]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/live.mjs
