@@ -1,7 +1,7 @@
-name: Arcanora security integration QA
+name: Arcanora Agent Studio integration QA
 on:
   push:
-    branches: [qa/arcanora-security-v041]
+    branches: [qa/arcanora-studio-v050]
 permissions:
   contents: read
 jobs:

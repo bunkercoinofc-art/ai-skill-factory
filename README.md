@@ -1,2 +1,2 @@
-# Arcanora Intelligence v0.4.1 — hardening candidate
-Cloud lab, not production. Invite-only, 50 accounts maximum, 5 sessions/account, 100 history records/account, secure host-only cookies; old sessions require re-login. No email verification, recovery, billing or external agent execution. AI defaults off, requires explicit cost approval. Temporary free PostgreSQL expires 2027-01-05. Do not merge with Skill Factory main. CI tests use disposable PostgreSQL, no real customer data.
+# Arcanora Intelligence v0.5.0
+Invite-only lab. Agent Studio: tenant-scoped custom role profiles, persistent bounded workflow queue, transactional step checkpoints, cancel/delete, usage and JSON export. Rules-only checklist outputs, no generative model or external actions. Free hosting can sleep; PostgreSQL expires 2027-01-05. No payments, no active commercial quota. Keep isolated from Skill Factory main.
