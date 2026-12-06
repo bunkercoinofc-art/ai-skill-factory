@@ -1,0 +1,18 @@
+name: WEAVE IV recovery research
+on:
+  push:
+    branches: [lab/weave-resolve-v4]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node lab/recovery.cjs > /tmp/results.json && node -e "require('assert').deepStrictEqual(require('./lab/recovery-results.json'),require('/tmp/results.json'))"

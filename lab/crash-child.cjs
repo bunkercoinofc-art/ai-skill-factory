@@ -1,3 +1,0 @@
-'use strict';
-const {Pool}=require('pg');const db=new Pool({connectionString:process.env.DATABASE_URL,max:1});const id=process.argv[2],mode=process.argv[3];
-(async()=>{const c=await db.connect();await c.query('BEGIN');await c.query('UPDATE crash_probe SET cursor=cursor+1 WHERE id=$1',[id]);if(mode==='commit')await c.query('COMMIT');process.send({ready:true});setInterval(()=>{},1000)})().catch(()=>process.exit(1));
