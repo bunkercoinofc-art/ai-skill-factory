@@ -1,0 +1,56 @@
+{
+  "themes": [
+    "copied_sources",
+    "stale_evidence",
+    "shared_model_error",
+    "untrusted_sender",
+    "missing_evidence",
+    "mixed"
+  ],
+  "train": 3072,
+  "holdout": 3840,
+  "uniqueConfigurations": 1536,
+  "trainingEvaluations": 4718592,
+  "selected": {
+    "trust": false,
+    "fresh": false,
+    "dedup": true,
+    "direct": false,
+    "check": false,
+    "weight": false,
+    "rejectConflict": false,
+    "min": 1,
+    "margin": 2
+  },
+  "training": {
+    "correct": 2322,
+    "wrong": 21,
+    "abstain": 485,
+    "denied": 244,
+    "accepted": 2343
+  },
+  "holdoutResults": {
+    "majority": {
+      "correct": 3282,
+      "wrong": 127,
+      "abstain": 111,
+      "denied": 320,
+      "accepted": 3409
+    },
+    "independent": {
+      "correct": 2637,
+      "wrong": 76,
+      "abstain": 807,
+      "denied": 320,
+      "accepted": 2713
+    },
+    "selected": {
+      "correct": 2878,
+      "wrong": 20,
+      "abstain": 622,
+      "denied": 320,
+      "accepted": 2898
+    }
+  },
+  "notes": "Synthetic votes, oracle truth only for grading, shared roots and stale/untrusted inputs deliberately injected. A checked source can still be wrong. No proof of real-world truth or independence. Utility correct minus twenty times wrong, selected on training only."
+}

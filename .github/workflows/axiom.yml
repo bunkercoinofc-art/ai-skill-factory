@@ -1,0 +1,19 @@
+name: AXIOM formal language lab
+on:
+  push:
+    branches: [lab/axiom-language-v1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node lab/experiment.cjs > /tmp/axiom.json && node -e "require('assert').deepStrictEqual(require('./lab/results.json'),require('/tmp/axiom.json'))"
+      - run: node lab/axl-test.cjs
