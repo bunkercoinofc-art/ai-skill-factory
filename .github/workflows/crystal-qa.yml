@@ -2,7 +2,7 @@ name: Crystal QA
 on:
   workflow_dispatch:
   push:
-    paths: ['index.html', '.github/workflows/crystal-qa.yml']
+    paths: ['index.html', 'assets/storefront.*', 'produtos/product.css', '.github/workflows/crystal-qa.yml']
   schedule:
     - cron: '17 9 * * *'
 permissions:
@@ -48,7 +48,7 @@ jobs:
             const checks=[];
             for(const [name,fn] of [
               ['default English',async()=>{if(await page.locator('html').getAttribute('lang')!=='en')throw Error('Default language is not English');}],
-              ['language switch',async()=>{await page.locator('button[data-lang="pt"]').click();if(!(await page.locator('html').getAttribute('lang')).startsWith('pt'))throw Error('Portuguese switch failed');await page.reload();if(!(await page.locator('html').getAttribute('lang')).startsWith('pt'))throw Error('Preference not retained');await page.locator('button[data-lang="en"]').click();}],
+              ['language switch',async()=>{const menu=page.locator('#storeMenu');if(await menu.isVisible())await menu.click();await page.locator('button[data-lang="pt"]').click();if(!(await page.locator('html').getAttribute('lang')).startsWith('pt'))throw Error('Portuguese switch failed');await page.reload();if(!(await page.locator('html').getAttribute('lang')).startsWith('pt'))throw Error('Preference not retained');if(await menu.isVisible())await menu.click();await page.locator('button[data-lang="en"]').click();}],
               ['hero spacing',async()=>{const a=await page.locator('.hero-actions .cta').first().boundingBox(),b=await page.locator('.hero-actions .cta').last().boundingBox();if(!a||!b)throw Error('Missing hero buttons');if(width<=600&&(b.y-a.y-a.height<15||Math.abs(a.width-b.width)>1))throw Error('Mobile CTA spacing or widths incorrect');}],
               ['orders button',async()=>{const a=page.locator('nav a.authbtn');if(await a.getAttribute('href')!=='#conta')throw Error('Orders link broken');if(await a.evaluate(e=>e.scrollWidth>e.clientWidth))throw Error('Orders label clipped');}],
               ['demo',async()=>{await page.locator('#demoTide').selectOption('low');await page.locator('#demoCheck').click();if(!(await page.locator('#demoResult').innerText()).trim())throw Error('No result');}],
