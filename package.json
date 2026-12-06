@@ -1,9 +1,9 @@
 {
   "name": "arcanora-intelligence",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "scripts": {
-    "test": "node --check engine.js && node --check server.js && node --check public/app.js && node test.js",
+    "test": "node --check engine.js && node --check server.js && node --check public/app.js && node test.js && node qa/workbench.cjs",
     "start": "node server.js"
   },
   "engines": {
