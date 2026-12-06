@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -510,7 +510,7 @@ nav a.authbtn{display:inline-flex!important;align-items:center;justify-content:c
     <a href="#demo" data-pt="Demo grátis" data-en="Free demo">Demo grátis</a>
   </div>
   <div class="tools">
-    <span role="group" aria-label="Idioma / Language"><button class="langbtn on" data-lang="pt">PT</button> <button class="langbtn" data-lang="en">EN</button></span>
+    <span role="group" aria-label="Idioma / Language"><button class="langbtn on" data-lang="en">EN</button> <button class="langbtn" data-lang="pt">PT</button></span>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro" aria-keyshortcuts="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="icon-btn" id="bellBtn" type="button" aria-label="Notificações" aria-expanded="false" aria-controls="bellDrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-dot"></span></button>
     <div class="bell-drop" id="bellDrop" hidden></div>
@@ -737,7 +737,7 @@ function setLang(l){
   if(window.__syncURL) window.__syncURL();
 }
 document.querySelectorAll('.langbtn').forEach(b=>b.addEventListener('click',()=>{ setLang(b.dataset.lang); if(window.__langToast) window.__langToast(b.dataset.lang); }));
-try{ const saved=localStorage.getItem(LANG_KEY); setLang(saved==='en'?'en':'pt'); }catch(e){ setLang('pt'); }
+try{ const saved=localStorage.getItem(LANG_KEY); setLang(saved==='pt'?'pt':'en'); }catch(e){ setLang('en'); }
 
 try{localStorage.removeItem('asf-remember-email');}catch(e){}
 // ---- Demo STORYFORGE X propria (2026-12-05) ----
