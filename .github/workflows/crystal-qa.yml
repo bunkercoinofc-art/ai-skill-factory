@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --ignore-scripts playwright@1.56.1 @axe-core/playwright@4.10.2
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - run: python3 -m http.server 8765 > /tmp/crystal-server.log 2>&1 &
       - name: Browser audit
@@ -28,7 +28,8 @@ jobs:
           mkdir -p qa-report
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
-          import AxeBuilder from '@axe-core/playwright';
+          import {createRequire} from 'node:module';
+          const require=createRequire(import.meta.url);
           import fs from 'node:fs';
           const browser=await chromium.launch();
           const report=[];
@@ -42,7 +43,8 @@ jobs:
             const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.alt),sections:[...document.querySelectorAll('section[id]')].map(e=>e.id)}));
             await page.screenshot({path:'qa-report/'+width+'.png',fullPage:true});
             await page.locator('.hero').screenshot({path:'qa-report/hero-'+width+'.png'});
-            const axe=await new AxeBuilder({page}).analyze();
+            await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+            const axe=await page.evaluate(async()=>await window.axe.run(document));
             const checks=[];
             for(const [name,fn] of [
               ['default English',async()=>{if(await page.locator('html').getAttribute('lang')!=='en')throw Error('Default language is not English');}],
