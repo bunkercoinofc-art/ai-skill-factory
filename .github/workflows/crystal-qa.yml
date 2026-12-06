@@ -33,7 +33,8 @@ jobs:
           const browser=await chromium.launch();
           const report=[];
           for(const width of [360,390,768,1440]){
-            const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+            const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+            const page=await context.newPage();
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
@@ -53,7 +54,7 @@ jobs:
               ['theme',async()=>{const before=await page.locator('body').getAttribute('class');await page.locator('#themeBtn').click();if(before===await page.locator('body').getAttribute('class'))throw Error('Theme unchanged');}]
             ]){try{await fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:e.message});}}
             report.push({width,layout,errors,checks,accessibility:axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))});
-            await page.close();
+            await context.close();
           }
           await browser.close();
           fs.writeFileSync('qa-report/report.json',JSON.stringify(report,null,2));
