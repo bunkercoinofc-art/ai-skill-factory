@@ -1,13 +1,13 @@
-name: WEAVE SCALE research reproduction
+name: WEAVE III empirical validation
 on:
   push:
-    branches: [lab/weave-scale-v2]
+    branches: [lab/weave-validation-v3]
 permissions:
   contents: read
 jobs:
-  research:
+  infrastructure:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 6
     services:
       postgres:
         image: postgres:16
@@ -31,6 +31,25 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts --no-audit --no-fund
-      - run: node lab/scale.cjs > /tmp/scale.json && node -e "require('assert').deepStrictEqual(require('./lab/scale-results.json'),require('/tmp/scale.json'))"
-      - run: node lab/guard-test.cjs
+      - run: node lab/novel.cjs
       - run: node lab/scale-db.cjs
+  real-inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node lab/validate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inference-evidence
+          path: evidence/
+          retention-days: 7
