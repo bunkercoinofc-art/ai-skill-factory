@@ -1,2 +1,2 @@
-# Arcanora AI — institutional preview v0.2.0
-Isolated static deployment branch. No live inference, accounts, secrets, billing integrations or backend. Do not merge into the Skill Factory AI main branch. Public content only.
+# Arcanora Intelligence v0.3.0
+Separate cloud lab; free service. Database and provider disabled until configured. Do not merge with Skill Factory main. Account/history code unverified against live DB. No billing or external agent actions. Node build runs 4108 validation scenarios and syntax checks. Temporary free Postgres must not hold production data.
