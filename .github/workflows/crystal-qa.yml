@@ -1,0 +1,58 @@
+name: Crystal QA
+on:
+  workflow_dispatch:
+  push:
+    paths: ['index.html', '.github/workflows/crystal-qa.yml']
+  schedule:
+    - cron: '17 9 * * *'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 @axe-core/playwright@4.10.2
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 > /tmp/crystal-server.log 2>&1 &
+      - name: Browser audit
+        run: |
+          mkdir -p qa-report
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs';
+          const browser=await chromium.launch();
+          const report=[];
+          for(const width of [360,390,768,1440]){
+            const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await page.evaluate(()=>document.fonts.ready);
+            const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.alt),sections:[...document.querySelectorAll('section[id]')].map(e=>e.id)}));
+            await page.screenshot({path:'qa-report/'+width+'.png',fullPage:true});
+            const axe=await new AxeBuilder({page}).analyze();
+            const checks=[];
+            for(const [name,fn] of [
+              ['demo',async()=>{await page.locator('#demoTide').selectOption('low');await page.locator('#demoCheck').click();if(!(await page.locator('#demoResult').innerText()).trim())throw Error('No result');}],
+              ['search',async()=>{await page.locator('#searchInput').fill('STORYFORGE');await page.locator('#clearSearch').click();if(await page.locator('#searchInput').inputValue())throw Error('Clear failed');}],
+              ['theme',async()=>{const before=await page.locator('body').getAttribute('class');await page.locator('#themeBtn').click();if(before===await page.locator('body').getAttribute('class'))throw Error('Theme unchanged');}]
+            ]){try{await fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:e.message});}}
+            report.push({width,layout,errors,checks,accessibility:axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))});
+            await page.close();
+          }
+          await browser.close();
+          fs.writeFileSync('qa-report/report.json',JSON.stringify(report,null,2));
+          if(report.some(r=>r.layout.overflow||r.layout.brokenImages.length||r.errors.length||r.checks.some(c=>!c.pass)||r.accessibility.some(v=>v.impact==='critical'||v.impact==='serious')))process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-qa
+          path: qa-report/
+          retention-days: 7
