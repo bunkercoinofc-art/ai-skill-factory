@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +48,7 @@ jobs:
           }
           await browser.close();
           fs.writeFileSync('qa-report/report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
           if(report.some(r=>r.layout.overflow||r.layout.brokenImages.length||r.errors.length||r.checks.some(c=>!c.pass)||r.accessibility.some(v=>v.impact==='critical'||v.impact==='serious')))process.exitCode=1;
           JS
       - uses: actions/upload-artifact@v4
