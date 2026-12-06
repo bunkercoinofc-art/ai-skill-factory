@@ -32,5 +32,6 @@ jobs:
           node-version: '22'
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: node lab/weave.cjs > /tmp/weave.json && diff -u lab/results.json /tmp/weave.json || node -e "const a=require('./lab/results.json'),b=require('/tmp/weave.json');require('assert').deepStrictEqual(a,b)"
+      - run: node lab/optimize.cjs > /tmp/optimize.json && node -e "require('assert').deepStrictEqual(require('./lab/optimization.json'),require('/tmp/optimize.json'))"
       - run: node lab/tools-test.cjs
       - run: node lab/chaos.cjs

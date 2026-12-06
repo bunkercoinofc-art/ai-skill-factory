@@ -1,0 +1,240 @@
+{
+  "configurations": 2048,
+  "rounds": 100,
+  "trainingComparisons": 15728640,
+  "holdoutComparisons": 13440,
+  "ranking": "maximum training completed; then min-tenant completion; then lowest synthetic units. Holdout excluded from selection.",
+  "top": [
+    {
+      "config": {
+        "ttl": 32,
+        "cap": 75,
+        "maxUnits": 15,
+        "order": 2,
+        "reserve": 0,
+        "retryFailure": true,
+        "dual": true
+      },
+      "train": {
+        "completed": 5356,
+        "model": 2234,
+        "tools": 3122,
+        "units": 19433,
+        "cache": 851,
+        "denied": 2324,
+        "violations": 0,
+        "calls": 2031,
+        "minTenantCompletion": 0.8786
+      },
+      "holdout": {
+        "completed": 1008,
+        "model": 453,
+        "tools": 555,
+        "units": 4389,
+        "cache": 93,
+        "denied": 912,
+        "violations": 0,
+        "calls": 464,
+        "minTenantCompletion": 0.6564
+      }
+    },
+    {
+      "config": {
+        "ttl": 96,
+        "cap": 75,
+        "maxUnits": 15,
+        "order": 2,
+        "reserve": 0,
+        "retryFailure": true,
+        "dual": true
+      },
+      "train": {
+        "completed": 5356,
+        "model": 2234,
+        "tools": 3122,
+        "units": 19433,
+        "cache": 851,
+        "denied": 2324,
+        "violations": 0,
+        "calls": 2031,
+        "minTenantCompletion": 0.8786
+      },
+      "holdout": {
+        "completed": 1008,
+        "model": 453,
+        "tools": 555,
+        "units": 4389,
+        "cache": 93,
+        "denied": 912,
+        "violations": 0,
+        "calls": 464,
+        "minTenantCompletion": 0.6564
+      }
+    },
+    {
+      "config": {
+        "ttl": 32,
+        "cap": 75,
+        "maxUnits": 15,
+        "order": 2,
+        "reserve": 4,
+        "retryFailure": true,
+        "dual": true
+      },
+      "train": {
+        "completed": 5349,
+        "model": 2227,
+        "tools": 3122,
+        "units": 19371,
+        "cache": 850,
+        "denied": 2331,
+        "violations": 0,
+        "calls": 2025,
+        "minTenantCompletion": 0.8775
+      },
+      "holdout": {
+        "completed": 995,
+        "model": 440,
+        "tools": 555,
+        "units": 4262,
+        "cache": 90,
+        "denied": 925,
+        "violations": 0,
+        "calls": 452,
+        "minTenantCompletion": 0.6537
+      }
+    },
+    {
+      "config": {
+        "ttl": 96,
+        "cap": 75,
+        "maxUnits": 15,
+        "order": 2,
+        "reserve": 4,
+        "retryFailure": true,
+        "dual": true
+      },
+      "train": {
+        "completed": 5349,
+        "model": 2227,
+        "tools": 3122,
+        "units": 19371,
+        "cache": 850,
+        "denied": 2331,
+        "violations": 0,
+        "calls": 2025,
+        "minTenantCompletion": 0.8775
+      },
+      "holdout": {
+        "completed": 995,
+        "model": 440,
+        "tools": 555,
+        "units": 4262,
+        "cache": 90,
+        "denied": 925,
+        "violations": 0,
+        "calls": 452,
+        "minTenantCompletion": 0.6537
+      }
+    },
+    {
+      "config": {
+        "ttl": 32,
+        "cap": 75,
+        "maxUnits": 15,
+        "order": 3,
+        "reserve": 0,
+        "retryFailure": true,
+        "dual": true
+      },
+      "train": {
+        "completed": 5344,
+        "model": 2222,
+        "tools": 3122,
+        "units": 19488,
+        "cache": 847,
+        "denied": 2336,
+        "violations": 0,
+        "calls": 2035,
+        "minTenantCompletion": 0.8702
+      },
+      "holdout": {
+        "completed": 1019,
+        "model": 464,
+        "tools": 555,
+        "units": 4406,
+        "cache": 94,
+        "denied": 901,
+        "violations": 0,
+        "calls": 468,
+        "minTenantCompletion": 0.6699
+      }
+    }
+  ],
+  "baseline": {
+    "config": {
+      "ttl": 0,
+      "cap": 75,
+      "maxUnits": 15,
+      "order": 0,
+      "reserve": 0,
+      "retryFailure": false,
+      "dual": false
+    },
+    "train": {
+      "completed": 4298,
+      "model": 1176,
+      "tools": 3122,
+      "units": 12266,
+      "cache": 0,
+      "denied": 3382,
+      "violations": 0,
+      "calls": 1303,
+      "minTenantCompletion": 0.6202
+    },
+    "holdout": {
+      "completed": 762,
+      "model": 207,
+      "tools": 555,
+      "units": 2261,
+      "cache": 0,
+      "denied": 1158,
+      "violations": 0,
+      "calls": 239,
+      "minTenantCompletion": 0.4008
+    }
+  },
+  "dualBaseline": {
+    "config": {
+      "ttl": 0,
+      "cap": 75,
+      "maxUnits": 15,
+      "order": 0,
+      "reserve": 0,
+      "retryFailure": true,
+      "dual": true
+    },
+    "train": {
+      "completed": 5099,
+      "model": 1977,
+      "tools": 3122,
+      "units": 21203,
+      "cache": 0,
+      "denied": 2581,
+      "violations": 0,
+      "calls": 2221,
+      "minTenantCompletion": 0.8051
+    },
+    "holdout": {
+      "completed": 948,
+      "model": 393,
+      "tools": 555,
+      "units": 4415,
+      "cache": 0,
+      "denied": 972,
+      "violations": 0,
+      "calls": 467,
+      "minTenantCompletion": 0.5889
+    }
+  }
+}
