@@ -7,6 +7,10 @@ on:
     - cron: '17 9 * * *'
 permissions:
   contents: read
+  issues: write
+concurrency:
+  group: crystal-qa-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   audit:
     runs-on: ubuntu-24.04
@@ -57,3 +61,23 @@ jobs:
           name: crystal-qa
           path: qa-report/
           retention-days: 7
+      - name: Bridge audit result to maintenance issue
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_STATUS: ${{ job.status }}
+        run: |
+          title="CRYSTAL BRIDGE — QA maintenance"
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          id=$(gh issue list --state open --search '"CRYSTAL BRIDGE — QA maintenance" in:title' --json number,title --jq '.[] | select(.title=="CRYSTAL BRIDGE — QA maintenance") | .number' | head -1)
+          if [ "$AUDIT_STATUS" = success ]; then
+            if [ -n "$id" ]; then gh issue close "$id" --comment "QA passed: $url"; fi
+          else
+            printf 'Audit failed.\nCommit: %s\nRun: %s\nInspect job logs and report artifacts before applying a minimal fix.\n' "$GITHUB_SHA" "$url" > /tmp/bridge.md
+            if [ -f qa-report/report.json ]; then
+              printf '\n```json\n' >> /tmp/bridge.md
+              head -c 30000 qa-report/report.json >> /tmp/bridge.md
+              printf '\n```\n' >> /tmp/bridge.md
+            fi
+            if [ -n "$id" ]; then gh issue comment "$id" --body-file /tmp/bridge.md; else gh issue create --title "$title" --body-file /tmp/bridge.md; fi
+          fi
