@@ -1,0 +1,2105 @@
+{
+  "note": "300 work packages; pending is not completed; candidate_review means partial or implemented, pending acceptance; owners are responsibility labels, not autonomous agents.",
+  "tasks": [
+    {
+      "id": 1,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Inventory services",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Freeze production baseline",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Map branches",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Inventory dependencies",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Define MVP",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Define buyer outcome",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Specify acceptance gates",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Separate experiments",
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Map data flows",
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Map trust boundaries",
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Version interfaces",
+      "status": "pending"
+    },
+    {
+      "id": 12,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Map failures",
+      "status": "pending"
+    },
+    {
+      "id": 13,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Inventory external systems",
+      "status": "pending"
+    },
+    {
+      "id": 14,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Specify module contracts",
+      "status": "pending"
+    },
+    {
+      "id": 15,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Define compatibility",
+      "status": "pending"
+    },
+    {
+      "id": 16,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Define rollback",
+      "status": "pending"
+    },
+    {
+      "id": 17,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Define feature flags",
+      "status": "pending"
+    },
+    {
+      "id": 18,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Record constraints",
+      "status": "pending"
+    },
+    {
+      "id": 19,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Review architecture",
+      "status": "pending"
+    },
+    {
+      "id": 20,
+      "owner": "JARVIS PRIME",
+      "area": "Architecture",
+      "task": "Approve candidate",
+      "status": "pending"
+    },
+    {
+      "id": 21,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Import guarded tools",
+      "status": "candidate_review"
+    },
+    {
+      "id": 22,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Review licenses",
+      "status": "pending"
+    },
+    {
+      "id": 23,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Validate input schema",
+      "status": "candidate_review"
+    },
+    {
+      "id": 24,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Bound inputs",
+      "status": "candidate_review"
+    },
+    {
+      "id": 25,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Enforce allowlist",
+      "status": "candidate_review"
+    },
+    {
+      "id": 26,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Test numeric summaries",
+      "status": "candidate_review"
+    },
+    {
+      "id": 27,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Test text summaries",
+      "status": "pending"
+    },
+    {
+      "id": 28,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Test digest",
+      "status": "pending"
+    },
+    {
+      "id": 29,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Isolate cache",
+      "status": "candidate_review"
+    },
+    {
+      "id": 30,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Bound cache capacity",
+      "status": "candidate_review"
+    },
+    {
+      "id": 31,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Set cache TTL",
+      "status": "candidate_review"
+    },
+    {
+      "id": 32,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Invalidate versioned cache",
+      "status": "pending"
+    },
+    {
+      "id": 33,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Benchmark local tools",
+      "status": "pending"
+    },
+    {
+      "id": 34,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Attribute costs",
+      "status": "pending"
+    },
+    {
+      "id": 35,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Reserve tokens",
+      "status": "pending"
+    },
+    {
+      "id": 36,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Reconcile usage",
+      "status": "pending"
+    },
+    {
+      "id": 37,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Budget alerts",
+      "status": "pending"
+    },
+    {
+      "id": 38,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Compare routing",
+      "status": "pending"
+    },
+    {
+      "id": 39,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Test overload",
+      "status": "pending"
+    },
+    {
+      "id": 40,
+      "owner": "WEAVE",
+      "area": "Computation",
+      "task": "Approve gateway",
+      "status": "pending"
+    },
+    {
+      "id": 41,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Import dependency evaluator",
+      "status": "candidate_review"
+    },
+    {
+      "id": 42,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Specify claim schema",
+      "status": "pending"
+    },
+    {
+      "id": 43,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Map provenance",
+      "status": "pending"
+    },
+    {
+      "id": 44,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Label declared evidence",
+      "status": "candidate_review"
+    },
+    {
+      "id": 45,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Deduplicate roots",
+      "status": "candidate_review"
+    },
+    {
+      "id": 46,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Reject conflicts",
+      "status": "candidate_review"
+    },
+    {
+      "id": 47,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Reject stale revisions",
+      "status": "candidate_review"
+    },
+    {
+      "id": 48,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Propagate unknowns",
+      "status": "candidate_review"
+    },
+    {
+      "id": 49,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Detect cycles",
+      "status": "pending"
+    },
+    {
+      "id": 50,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Validate arity",
+      "status": "pending"
+    },
+    {
+      "id": 51,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Bound graph",
+      "status": "candidate_review"
+    },
+    {
+      "id": 52,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Signed registry",
+      "status": "pending"
+    },
+    {
+      "id": 53,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Verify signatures",
+      "status": "pending"
+    },
+    {
+      "id": 54,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Trusted revocation",
+      "status": "pending"
+    },
+    {
+      "id": 55,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Persist journal",
+      "status": "pending"
+    },
+    {
+      "id": 56,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "External checkpoints",
+      "status": "pending"
+    },
+    {
+      "id": 57,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Journal compaction",
+      "status": "pending"
+    },
+    {
+      "id": 58,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Audit independence",
+      "status": "pending"
+    },
+    {
+      "id": 59,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Measure errors",
+      "status": "pending"
+    },
+    {
+      "id": 60,
+      "owner": "AXIOM",
+      "area": "Evidence",
+      "task": "Approve engine",
+      "status": "pending"
+    },
+    {
+      "id": 61,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Error taxonomy",
+      "status": "pending"
+    },
+    {
+      "id": 62,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Match known digest",
+      "status": "candidate_review"
+    },
+    {
+      "id": 63,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Bound alternatives",
+      "status": "candidate_review"
+    },
+    {
+      "id": 64,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Reject mismatch",
+      "status": "candidate_review"
+    },
+    {
+      "id": 65,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Preserve unknown",
+      "status": "candidate_review"
+    },
+    {
+      "id": 66,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Register endpoints",
+      "status": "pending"
+    },
+    {
+      "id": 67,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Verify contracts",
+      "status": "pending"
+    },
+    {
+      "id": 68,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Honor retry delays",
+      "status": "pending"
+    },
+    {
+      "id": 69,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Bound retries",
+      "status": "pending"
+    },
+    {
+      "id": 70,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Handle timeout",
+      "status": "pending"
+    },
+    {
+      "id": 71,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Circuit breaker",
+      "status": "pending"
+    },
+    {
+      "id": 72,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Provider outage",
+      "status": "pending"
+    },
+    {
+      "id": 73,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Reconcile writes",
+      "status": "pending"
+    },
+    {
+      "id": 74,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Idempotency",
+      "status": "pending"
+    },
+    {
+      "id": 75,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Compensation",
+      "status": "pending"
+    },
+    {
+      "id": 76,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Test failed verification",
+      "status": "pending"
+    },
+    {
+      "id": 77,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Test stale data",
+      "status": "pending"
+    },
+    {
+      "id": 78,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Test real provider",
+      "status": "pending"
+    },
+    {
+      "id": 79,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Measure overhead",
+      "status": "pending"
+    },
+    {
+      "id": 80,
+      "owner": "RESOLVE",
+      "area": "Recovery",
+      "task": "Approve recovery",
+      "status": "pending"
+    },
+    {
+      "id": 81,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Map database",
+      "status": "pending"
+    },
+    {
+      "id": 82,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Request fingerprints",
+      "status": "candidate_review"
+    },
+    {
+      "id": 83,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Test repeated requests",
+      "status": "pending"
+    },
+    {
+      "id": 84,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Test changed agent",
+      "status": "pending"
+    },
+    {
+      "id": 85,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Migration registry",
+      "status": "pending"
+    },
+    {
+      "id": 86,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Test existing data",
+      "status": "pending"
+    },
+    {
+      "id": 87,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Permanent database",
+      "status": "pending"
+    },
+    {
+      "id": 88,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Private network",
+      "status": "pending"
+    },
+    {
+      "id": 89,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Least privilege",
+      "status": "pending"
+    },
+    {
+      "id": 90,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Backup schedule",
+      "status": "pending"
+    },
+    {
+      "id": 91,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Encrypted backups",
+      "status": "pending"
+    },
+    {
+      "id": 92,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Restore test",
+      "status": "pending"
+    },
+    {
+      "id": 93,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Worker crash test",
+      "status": "pending"
+    },
+    {
+      "id": 94,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Job leases",
+      "status": "pending"
+    },
+    {
+      "id": 95,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Heartbeat",
+      "status": "pending"
+    },
+    {
+      "id": 96,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Retry states",
+      "status": "pending"
+    },
+    {
+      "id": 97,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Dead letter queue",
+      "status": "pending"
+    },
+    {
+      "id": 98,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Graceful shutdown",
+      "status": "pending"
+    },
+    {
+      "id": 99,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Concurrent workers",
+      "status": "pending"
+    },
+    {
+      "id": 100,
+      "owner": "CONTINUUM",
+      "area": "Persistence",
+      "task": "Disaster recovery gate",
+      "status": "pending"
+    },
+    {
+      "id": 101,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Review auth",
+      "status": "pending"
+    },
+    {
+      "id": 102,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Review authorization",
+      "status": "pending"
+    },
+    {
+      "id": 103,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Anonymous tests",
+      "status": "pending"
+    },
+    {
+      "id": 104,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Tenant tests",
+      "status": "pending"
+    },
+    {
+      "id": 105,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Bound input lengths",
+      "status": "pending"
+    },
+    {
+      "id": 106,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Content type",
+      "status": "pending"
+    },
+    {
+      "id": 107,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Malformed JSON",
+      "status": "pending"
+    },
+    {
+      "id": 108,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Origin checks",
+      "status": "pending"
+    },
+    {
+      "id": 109,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Cookie flags",
+      "status": "pending"
+    },
+    {
+      "id": 110,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Session rotation",
+      "status": "pending"
+    },
+    {
+      "id": 111,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Session inventory",
+      "status": "pending"
+    },
+    {
+      "id": 112,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "MFA",
+      "status": "pending"
+    },
+    {
+      "id": 113,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Individual invites",
+      "status": "pending"
+    },
+    {
+      "id": 114,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Email verification",
+      "status": "pending"
+    },
+    {
+      "id": 115,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Recovery tokens",
+      "status": "pending"
+    },
+    {
+      "id": 116,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Distributed rate limits",
+      "status": "pending"
+    },
+    {
+      "id": 117,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Secret scan",
+      "status": "pending"
+    },
+    {
+      "id": 118,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Dependency audit",
+      "status": "pending"
+    },
+    {
+      "id": 119,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Independent security test",
+      "status": "pending"
+    },
+    {
+      "id": 120,
+      "owner": "AEGIS",
+      "area": "Security",
+      "task": "Security gate",
+      "status": "pending"
+    },
+    {
+      "id": 121,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Define roles",
+      "status": "pending"
+    },
+    {
+      "id": 122,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Custom instructions",
+      "status": "pending"
+    },
+    {
+      "id": 123,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Capability allowlist",
+      "status": "pending"
+    },
+    {
+      "id": 124,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Per-agent budget",
+      "status": "pending"
+    },
+    {
+      "id": 125,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Model adapter",
+      "status": "pending"
+    },
+    {
+      "id": 126,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Provider consent",
+      "status": "pending"
+    },
+    {
+      "id": 127,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Configure authorized model",
+      "status": "pending"
+    },
+    {
+      "id": 128,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Measure tokens",
+      "status": "pending"
+    },
+    {
+      "id": 129,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Output schema",
+      "status": "pending"
+    },
+    {
+      "id": 130,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Prompt injection controls",
+      "status": "pending"
+    },
+    {
+      "id": 131,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Multi-step plans",
+      "status": "pending"
+    },
+    {
+      "id": 132,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Tool selection",
+      "status": "pending"
+    },
+    {
+      "id": 133,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Execution state",
+      "status": "pending"
+    },
+    {
+      "id": 134,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "AXL messaging",
+      "status": "pending"
+    },
+    {
+      "id": 135,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Human approval",
+      "status": "pending"
+    },
+    {
+      "id": 136,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Outcome verification",
+      "status": "pending"
+    },
+    {
+      "id": 137,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Scheduling",
+      "status": "pending"
+    },
+    {
+      "id": 138,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Cancellation",
+      "status": "pending"
+    },
+    {
+      "id": 139,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Collaboration",
+      "status": "pending"
+    },
+    {
+      "id": 140,
+      "owner": "GENESIS",
+      "area": "Agents",
+      "task": "Agent gate",
+      "status": "pending"
+    },
+    {
+      "id": 141,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Review navigation",
+      "status": "candidate_review"
+    },
+    {
+      "id": 142,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Workbench link",
+      "status": "candidate_review"
+    },
+    {
+      "id": 143,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Operation selector",
+      "status": "candidate_review"
+    },
+    {
+      "id": 144,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Editable samples",
+      "status": "candidate_review"
+    },
+    {
+      "id": 145,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Output viewer",
+      "status": "candidate_review"
+    },
+    {
+      "id": 146,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Clear on logout",
+      "status": "candidate_review"
+    },
+    {
+      "id": 147,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Full export",
+      "status": "candidate_review"
+    },
+    {
+      "id": 148,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Responsive test",
+      "status": "pending"
+    },
+    {
+      "id": 149,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Keyboard test",
+      "status": "pending"
+    },
+    {
+      "id": 150,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Contrast",
+      "status": "pending"
+    },
+    {
+      "id": 151,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Accessible errors",
+      "status": "pending"
+    },
+    {
+      "id": 152,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Loading states",
+      "status": "pending"
+    },
+    {
+      "id": 153,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Portuguese UI",
+      "status": "pending"
+    },
+    {
+      "id": 154,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "English UI",
+      "status": "pending"
+    },
+    {
+      "id": 155,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Chat interface",
+      "status": "pending"
+    },
+    {
+      "id": 156,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Streaming",
+      "status": "pending"
+    },
+    {
+      "id": 157,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Agent editor",
+      "status": "pending"
+    },
+    {
+      "id": 158,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Usage dashboard",
+      "status": "pending"
+    },
+    {
+      "id": 159,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "Cross-browser test",
+      "status": "pending"
+    },
+    {
+      "id": 160,
+      "owner": "EXPERIENCE",
+      "area": "Interface",
+      "task": "UX gate",
+      "status": "pending"
+    },
+    {
+      "id": 161,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Inventory routes",
+      "status": "pending"
+    },
+    {
+      "id": 162,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Workbench docs",
+      "status": "candidate_review"
+    },
+    {
+      "id": 163,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Export docs",
+      "status": "candidate_review"
+    },
+    {
+      "id": 164,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Request schema",
+      "status": "pending"
+    },
+    {
+      "id": 165,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Error schema",
+      "status": "pending"
+    },
+    {
+      "id": 166,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Version negotiation",
+      "status": "pending"
+    },
+    {
+      "id": 167,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Client auth",
+      "status": "pending"
+    },
+    {
+      "id": 168,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "SDK examples",
+      "status": "pending"
+    },
+    {
+      "id": 169,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Scoped keys",
+      "status": "pending"
+    },
+    {
+      "id": 170,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Key rotation",
+      "status": "pending"
+    },
+    {
+      "id": 171,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Webhook signing",
+      "status": "pending"
+    },
+    {
+      "id": 172,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Replay protection",
+      "status": "pending"
+    },
+    {
+      "id": 173,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Sandbox",
+      "status": "pending"
+    },
+    {
+      "id": 174,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "MCP review",
+      "status": "pending"
+    },
+    {
+      "id": 175,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "A2A review",
+      "status": "pending"
+    },
+    {
+      "id": 176,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Official Dots review",
+      "status": "pending"
+    },
+    {
+      "id": 177,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Official Muse review",
+      "status": "pending"
+    },
+    {
+      "id": 178,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Connector tests",
+      "status": "pending"
+    },
+    {
+      "id": 179,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "Integration guide",
+      "status": "pending"
+    },
+    {
+      "id": 180,
+      "owner": "NEXUS",
+      "area": "API",
+      "task": "API gate",
+      "status": "pending"
+    },
+    {
+      "id": 181,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Inventory fields",
+      "status": "pending"
+    },
+    {
+      "id": 182,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Classify personal data",
+      "status": "pending"
+    },
+    {
+      "id": 183,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Map transfers",
+      "status": "pending"
+    },
+    {
+      "id": 184,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Retention",
+      "status": "pending"
+    },
+    {
+      "id": 185,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Deletion scope",
+      "status": "pending"
+    },
+    {
+      "id": 186,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Cascading deletion test",
+      "status": "pending"
+    },
+    {
+      "id": 187,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Export scope",
+      "status": "pending"
+    },
+    {
+      "id": 188,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Export isolation",
+      "status": "pending"
+    },
+    {
+      "id": 189,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Audit trail",
+      "status": "pending"
+    },
+    {
+      "id": 190,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Rights channel",
+      "status": "pending"
+    },
+    {
+      "id": 191,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Privacy draft",
+      "status": "pending"
+    },
+    {
+      "id": 192,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Terms draft",
+      "status": "pending"
+    },
+    {
+      "id": 193,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Consent log",
+      "status": "pending"
+    },
+    {
+      "id": 194,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Processor review",
+      "status": "pending"
+    },
+    {
+      "id": 195,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Provider retention",
+      "status": "pending"
+    },
+    {
+      "id": 196,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Incident plan",
+      "status": "pending"
+    },
+    {
+      "id": 197,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Breach assessment",
+      "status": "pending"
+    },
+    {
+      "id": 198,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "LGPD review",
+      "status": "pending"
+    },
+    {
+      "id": 199,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Legal review",
+      "status": "pending"
+    },
+    {
+      "id": 200,
+      "owner": "AEGIS",
+      "area": "Governance",
+      "task": "Governance gate",
+      "status": "pending"
+    },
+    {
+      "id": 201,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Record hosting plan",
+      "status": "pending"
+    },
+    {
+      "id": 202,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Confirm DB expiry",
+      "status": "pending"
+    },
+    {
+      "id": 203,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Always-on options",
+      "status": "pending"
+    },
+    {
+      "id": 204,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Resource estimate",
+      "status": "pending"
+    },
+    {
+      "id": 205,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Permanent infra plan",
+      "status": "pending"
+    },
+    {
+      "id": 206,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Health check",
+      "status": "pending"
+    },
+    {
+      "id": 207,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Separate health quota",
+      "status": "candidate_review"
+    },
+    {
+      "id": 208,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Readiness",
+      "status": "pending"
+    },
+    {
+      "id": 209,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Structured logs",
+      "status": "pending"
+    },
+    {
+      "id": 210,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Redact logs",
+      "status": "pending"
+    },
+    {
+      "id": 211,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Error monitoring",
+      "status": "pending"
+    },
+    {
+      "id": 212,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Latency",
+      "status": "candidate_review"
+    },
+    {
+      "id": 213,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Queue depth",
+      "status": "candidate_review"
+    },
+    {
+      "id": 214,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Availability alerts",
+      "status": "candidate_review"
+    },
+    {
+      "id": 215,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Load test",
+      "status": "pending"
+    },
+    {
+      "id": 216,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "DB failover",
+      "status": "pending"
+    },
+    {
+      "id": 217,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Deploy test",
+      "status": "pending"
+    },
+    {
+      "id": 218,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Rollback test",
+      "status": "pending"
+    },
+    {
+      "id": 219,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Service objectives",
+      "status": "pending"
+    },
+    {
+      "id": 220,
+      "owner": "CONTINUUM",
+      "area": "Infrastructure",
+      "task": "Operations gate",
+      "status": "pending"
+    },
+    {
+      "id": 221,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Regression fixtures",
+      "status": "pending"
+    },
+    {
+      "id": 222,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Core tests",
+      "status": "pending"
+    },
+    {
+      "id": 223,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Tool tests",
+      "status": "pending"
+    },
+    {
+      "id": 224,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "API tests",
+      "status": "pending"
+    },
+    {
+      "id": 225,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Graph tests",
+      "status": "pending"
+    },
+    {
+      "id": 226,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Cache tests",
+      "status": "pending"
+    },
+    {
+      "id": 227,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Integrity tests",
+      "status": "pending"
+    },
+    {
+      "id": 228,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Duplicate tests",
+      "status": "pending"
+    },
+    {
+      "id": 229,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Export tests",
+      "status": "pending"
+    },
+    {
+      "id": 230,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Fault injection",
+      "status": "pending"
+    },
+    {
+      "id": 231,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Dependency audit",
+      "status": "pending"
+    },
+    {
+      "id": 232,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Syntax check",
+      "status": "candidate_review"
+    },
+    {
+      "id": 233,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Unique DOM IDs",
+      "status": "candidate_review"
+    },
+    {
+      "id": 234,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Mobile browser tests",
+      "status": "pending"
+    },
+    {
+      "id": 235,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Real-model quality",
+      "status": "pending"
+    },
+    {
+      "id": 236,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Customer task tests",
+      "status": "pending"
+    },
+    {
+      "id": 237,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Cost comparison",
+      "status": "pending"
+    },
+    {
+      "id": 238,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Pilot acceptance",
+      "status": "pending"
+    },
+    {
+      "id": 239,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Record evidence",
+      "status": "pending"
+    },
+    {
+      "id": 240,
+      "owner": "AEGIS",
+      "area": "Quality",
+      "task": "Release gate",
+      "status": "pending"
+    },
+    {
+      "id": 241,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Initial market",
+      "status": "pending"
+    },
+    {
+      "id": 242,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Primary pain",
+      "status": "pending"
+    },
+    {
+      "id": 243,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Measurable result",
+      "status": "pending"
+    },
+    {
+      "id": 244,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Demo dataset",
+      "status": "pending"
+    },
+    {
+      "id": 245,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Buyer journey",
+      "status": "pending"
+    },
+    {
+      "id": 246,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Onboarding",
+      "status": "pending"
+    },
+    {
+      "id": 247,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Support",
+      "status": "pending"
+    },
+    {
+      "id": 248,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Pricing assumptions",
+      "status": "pending"
+    },
+    {
+      "id": 249,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Infra costs",
+      "status": "pending"
+    },
+    {
+      "id": 250,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Model costs",
+      "status": "pending"
+    },
+    {
+      "id": 251,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Gross margin",
+      "status": "pending"
+    },
+    {
+      "id": 252,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Willingness to pay",
+      "status": "pending"
+    },
+    {
+      "id": 253,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Pilot scope",
+      "status": "pending"
+    },
+    {
+      "id": 254,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Demo script",
+      "status": "pending"
+    },
+    {
+      "id": 255,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Honest claims",
+      "status": "pending"
+    },
+    {
+      "id": 256,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Sales metrics",
+      "status": "pending"
+    },
+    {
+      "id": 257,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Pilot recruitment",
+      "status": "pending"
+    },
+    {
+      "id": 258,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Feedback",
+      "status": "pending"
+    },
+    {
+      "id": 259,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Packaging",
+      "status": "pending"
+    },
+    {
+      "id": 260,
+      "owner": "MÍDAS",
+      "area": "Commercial",
+      "task": "Offer gate",
+      "status": "pending"
+    },
+    {
+      "id": 261,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Review identity",
+      "status": "pending"
+    },
+    {
+      "id": 262,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Check site deploy",
+      "status": "pending"
+    },
+    {
+      "id": 263,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Check lab links",
+      "status": "pending"
+    },
+    {
+      "id": 264,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Verify feature claims",
+      "status": "pending"
+    },
+    {
+      "id": 265,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Position product",
+      "status": "pending"
+    },
+    {
+      "id": 266,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "English copy",
+      "status": "pending"
+    },
+    {
+      "id": 267,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Portuguese copy",
+      "status": "pending"
+    },
+    {
+      "id": 268,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Product overview",
+      "status": "pending"
+    },
+    {
+      "id": 269,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "FAQ",
+      "status": "pending"
+    },
+    {
+      "id": 270,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Documentation hub",
+      "status": "pending"
+    },
+    {
+      "id": 271,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Mobile layout",
+      "status": "pending"
+    },
+    {
+      "id": 272,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "SEO",
+      "status": "pending"
+    },
+    {
+      "id": 273,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Accessibility",
+      "status": "pending"
+    },
+    {
+      "id": 274,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Domain research",
+      "status": "pending"
+    },
+    {
+      "id": 275,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Trademark availability",
+      "status": "pending"
+    },
+    {
+      "id": 276,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Software ownership",
+      "status": "pending"
+    },
+    {
+      "id": 277,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "License review",
+      "status": "pending"
+    },
+    {
+      "id": 278,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Brand guide",
+      "status": "pending"
+    },
+    {
+      "id": 279,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Legal contact",
+      "status": "pending"
+    },
+    {
+      "id": 280,
+      "owner": "EXPERIENCE",
+      "area": "Brand",
+      "task": "Launch assets",
+      "status": "pending"
+    },
+    {
+      "id": 281,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Business registration",
+      "status": "pending"
+    },
+    {
+      "id": 282,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Fiscal obligations",
+      "status": "pending"
+    },
+    {
+      "id": 283,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Billing account",
+      "status": "pending"
+    },
+    {
+      "id": 284,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Sandbox",
+      "status": "pending"
+    },
+    {
+      "id": 285,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Plans",
+      "status": "pending"
+    },
+    {
+      "id": 286,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Entitlements",
+      "status": "pending"
+    },
+    {
+      "id": 287,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Unit economics",
+      "status": "pending"
+    },
+    {
+      "id": 288,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Trial terms",
+      "status": "pending"
+    },
+    {
+      "id": 289,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Subscriptions",
+      "status": "pending"
+    },
+    {
+      "id": 290,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Checkout",
+      "status": "pending"
+    },
+    {
+      "id": 291,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Webhook validation",
+      "status": "pending"
+    },
+    {
+      "id": 292,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Payment success",
+      "status": "pending"
+    },
+    {
+      "id": 293,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Payment failure",
+      "status": "pending"
+    },
+    {
+      "id": 294,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Refunds",
+      "status": "pending"
+    },
+    {
+      "id": 295,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Cancellation",
+      "status": "pending"
+    },
+    {
+      "id": 296,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Renewal",
+      "status": "pending"
+    },
+    {
+      "id": 297,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Access reconciliation",
+      "status": "pending"
+    },
+    {
+      "id": 298,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Launch approval",
+      "status": "pending"
+    },
+    {
+      "id": 299,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Production billing only after approval",
+      "status": "pending"
+    },
+    {
+      "id": 300,
+      "owner": "MÍDAS",
+      "area": "Commerce",
+      "task": "Commercial audit",
+      "status": "pending"
+    }
+  ]
+}
