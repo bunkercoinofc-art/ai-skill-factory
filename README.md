@@ -1,2 +1,2 @@
-# Crystal Aurora v0.4.1
-Institutional preview. FAQ, status and clear planned pricing. No payments, tracking or production certification. Prior release retained.
+# Crystal Aurora v0.5.0
+Links to Agent Studio lab, accurately states rule-based planning and no billing. No live generative claims. Preserve prior version.
