@@ -450,6 +450,31 @@ nav .logo{background-image:linear-gradient(115deg,#b9d8ff,#49c7f0 40%,#8d7eea 78
 .hero .gemini{background-image:linear-gradient(110deg,#8edbff,#77a8ef,#b3a0f9)}
 @media(prefers-color-scheme:dark){#destaques h2{color:#a5c8ff}#br h2{color:#83d9e6}#en h2{color:#c1adff}}
 </style>
+<style>
+/* Crystal editorial layout */
+#demo,#como-comprar,#faq,#seguranca{--ink:#17243e;--mut:#475773;--bg:#fff;--card:#f1f5fc;--line:#cbd8ec;--gold:#2855a4;color:var(--ink);background:linear-gradient(145deg,#fff,#edf3fc);border:1px solid #dce5f4;border-radius:24px;padding:clamp(22px,4vw,48px);box-shadow:0 18px 50px #0002}
+#demo h2,#como-comprar h2,#faq h2,#seguranca h2{color:#17243e}
+#demo .trial-panel,#faq details,#como-comprar li,#seguranca .seal-row span{background:#e7eefb;color:#243957;border-color:#c5d4ec}
+#demo .rule{background:#fff;border:1px solid #dce5f4;border-radius:16px;padding:20px;text-align:left}
+#demo select,#demo input{background:#fff;color:#17243e;border:1px solid #a8b9d4;border-radius:12px;max-width:100%;font:inherit;padding:12px}
+#demo button.chip,#demo .cta{display:inline-flex;justify-content:center;align-items:center;background:linear-gradient(115deg,#244eaa,#6353b6);color:#fff;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;min-height:44px;text-decoration:none}
+#demo #demoResult,#demo #demoOwnResult{color:#254d91}
+#demo .trial-note{color:#344b6e}
+#faq .chip{background:#fff;color:#244eaa;border:1px solid #b8c9e5;border-radius:10px;padding:10px 14px}
+#br,#en,#destaques{border-radius:24px;padding:clamp(18px,3vw,36px);border:1px solid #8296d22b}
+#br{background:linear-gradient(140deg,#12354b44,#10203c11)}
+#en{background:linear-gradient(140deg,#41326b44,#10203c11)}
+.toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px;border:1px solid #8399d44d;border-radius:20px;background:linear-gradient(135deg,#18223e,#10172d)}
+.toolbar input[type=search]{grid-column:1/-1;min-width:0;width:100%;border-radius:12px}
+.toolbar select,.toolbar .chip{min-width:0;width:100%;border-radius:10px;min-height:44px;font:inherit;font-size:.85rem;border-color:#8296d255}
+.toolbar .count{grid-column:1/-1;color:#c4cfe4}
+.toolbar #clearSearch{background:#283d65}
+.toolbar #copyViewLink,.toolbar #printCatalog,.toolbar #exportFavs,.toolbar #copyFavs{font-size:.78rem;background:#ffffff08}
+body.light .toolbar{background:#edf3fc}
+body.light .toolbar .count{color:#475773}
+@media(max-width:700px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 12px;padding:12px;gap:8px;align-items:stretch}.toolbar #clearSearch{grid-column:1/-1}nav .tools{gap:5px}nav .logo{font-size:.78rem;letter-spacing:.025em;line-height:1.2}nav .logo img{width:34px;height:34px}nav .authbtn{font-size:.7rem;text-decoration:none;padding:8px;max-width:72px;text-align:center}#demo{margin:24px 12px;text-align:left}#demo h2{font-size:1.65rem}#demo select,#demo button.chip,#demo .cta{width:100%;margin:6px 0;box-sizing:border-box}#demo .trial-panel{padding:14px}#demo .rule{padding:14px}#como-comprar,#faq,#seguranca{margin:24px 12px}}
+@media print{.toolbar{display:none!important}}
+</style>
 </head>
 <body>
 <noscript><div class="noscript-bar">Ative o JavaScript para busca, favoritos e comparação — os links de compra funcionam sem ele. / Enable JavaScript for search, favorites and comparison — purchase links work without it.</div></noscript>
