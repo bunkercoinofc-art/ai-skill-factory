@@ -1,4 +1,2 @@
-# PROJECT WEAVE — isolated research branch
-100 reproducible simulated rounds, 80 development / 20 shifted holdout. 96 requests per round, 8 policies. No real LLM inference. Synthetic resource budgets and failures, not actual provider limits, cost, or answer quality. Unsafe cache is a negative control. Pure tools candidate, exact scoped cache key, idempotency binding and PostgreSQL recreation tests. Do not deploy. No secrets or live data.
-
-Sweep: 2,048 distinct configs, fixed synthetic trace and quota ceilings. 80 rounds train, 20 held out; five training leaders and two baselines evaluated on holdout. No live providers, no LLM quality test. See optimization.json. Cache keys are abstract synthetic metadata, not a deployed data classification system.
+# WEAVE II / SCALE — isolated synthetic research
+30 seeded train cycles with six failure themes, five load sizes, and 8192 parameter combinations. 30 independently seeded holdout traces. Model acceptance, failure, units and time windows are simulated. No real LLM calls, provider benchmarks or production scale claims. This branch is not deployed. Exact artifact cache only; side effects excluded.

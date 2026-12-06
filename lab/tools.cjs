@@ -1,6 +1,0 @@
-'use strict';
-const crypto=require('node:crypto');
-function fail(){throw Error('invalid_tool_input')}
-function execute(name,input){if(!input||typeof input!=='object'||Array.isArray(input))fail();if(name==='numeric_summary'){const a=input.values;if(!Array.isArray(a)||a.length<1||a.length>1000||a.some(x=>typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>1e12))fail();const sum=a.reduce((x,y)=>x+y,0);return {count:a.length,sum,min:Math.min(...a),max:Math.max(...a),mean:sum/a.length}}if(name==='text_summary'){const t=input.text;if(typeof t!=='string'||t.length>10000)fail();return {characters:[...t].length,words:t.trim()?t.trim().split(/\s+/u).length:0,lines:t.split(/\r?\n/u).length}}if(name==='sha256'){if(typeof input.text!=='string'||input.text.length>10000)fail();return {sha256:crypto.createHash('sha256').update(input.text).digest('hex')}}throw Error('tool_not_allowed')}
-function cacheKey({tenant,visibility,tool,input,sourceVersion,policyVersion}){if(visibility!=='private'&&visibility!=='public')fail();if(visibility==='private'&&typeof tenant!=='string')fail();if(typeof sourceVersion!=='string'||typeof policyVersion!=='string')fail();const scope=visibility==='private'?tenant:'public';return crypto.createHash('sha256').update(JSON.stringify([scope,visibility,tool,input,sourceVersion,policyVersion])).digest('hex')}
-module.exports={execute,cacheKey};
