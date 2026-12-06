@@ -1,2 +1,2 @@
-# Arcanora Intelligence v0.3.0
-Separate cloud lab; free service. Database and provider disabled until configured. Do not merge with Skill Factory main. Account/history code unverified against live DB. No billing or external agent actions. Node build runs 4108 validation scenarios and syntax checks. Temporary free Postgres must not hold production data.
+# Arcanora Intelligence v0.4.1 — hardening candidate
+Cloud lab, not production. Invite-only, 50 accounts maximum, 5 sessions/account, 100 history records/account, secure host-only cookies; old sessions require re-login. No email verification, recovery, billing or external agent execution. AI defaults off, requires explicit cost approval. Temporary free PostgreSQL expires 2027-01-05. Do not merge with Skill Factory main. CI tests use disposable PostgreSQL, no real customer data.
