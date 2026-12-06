@@ -1,7 +1,7 @@
-name: Arcanora Agent Studio integration QA
+name: Arcanora commercial candidate QA
 on:
   push:
-    branches: [qa/arcanora-studio-v050]
+    branches: [qa/arcanora-commercial-v060]
 permissions:
   contents: read
 jobs:
