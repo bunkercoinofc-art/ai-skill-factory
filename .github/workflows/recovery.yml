@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: '22'
       - run: node lab/recovery.cjs > /tmp/results.json && node -e "require('assert').deepStrictEqual(require('./lab/recovery-results.json'),require('/tmp/results.json'))"
+      - run: node lab/resolve-http-test.cjs

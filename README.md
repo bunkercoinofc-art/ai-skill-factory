@@ -1,2 +1,4 @@
 # ARCANORA / WEAVE IV — RESOLVE
 Research prototype: typed failures, contract-compatible fallback, safe deferral, confirmation of writes, strict permission gates. Synthetic adapters only. Independent seeded holdout. Classical simulated annealing versus greedy and exact enumeration for constrained task selection. No live connectors, no paid API, no claims of quantum advantage, scientific novelty or production deployment. Prior validated WEAVE components remain unchanged. Future adapter contracts require real authorization, typed receipts, idempotency and independent readback.
+
+Read-only resolver prototype: real loopback HTTP requests, verified by an expected hash provided by the trusted caller. 30 cycles of 14 controlled scenarios; no arbitrary endpoints, write APIs or authentication bypass. Not a general truth verifier, not a production integration. The proof of integrity depends on a trusted expected digest. Authorization and budget remain caller responsibilities.
