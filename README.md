@@ -1,4 +1,2 @@
-# WEAVE II / SCALE — isolated synthetic research
-30 seeded train cycles with six failure themes, five load sizes, and 8192 parameter combinations. 30 independently seeded holdout traces. Model acceptance, failure, units and time windows are simulated. No real LLM calls, provider benchmarks or production scale claims. This branch is not deployed. Exact artifact cache only; side effects excluded.
-
-Prototype guard: pure tools only, authenticated context required (caller must authenticate; not an HTTP service), exact tenant-bound cache, version scope, TTL, bounded memory, defensive copies. PostgreSQL test kills actual child processes before and after commit and checks budget atomicity under concurrency. Not integrated into production. Comparator is an adapted WEAVE-style baseline with common simulated budgets and capability gates, not the previous original trace or a measured service. No live data, secrets, providers or external actions.
+# Frozen-policy overload and common-budget validation
+30 new traces per budget, three budget ceilings. Synthetic inputs only. No provider, production or wall-clock throughput claims.
