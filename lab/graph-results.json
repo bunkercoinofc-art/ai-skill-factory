@@ -1,0 +1,10 @@
+{
+  "graphs": 100,
+  "updates": 3000,
+  "nodes": 24592,
+  "full": 737760,
+  "incremental": 365653,
+  "checks": 737760,
+  "mismatch": 0,
+  "notes": "Actual deterministic DAG evaluation with synthetic acyclic graphs. Invalidation descendants only, independent full recomputation comparator. Not timing or web-scale proof."
+}

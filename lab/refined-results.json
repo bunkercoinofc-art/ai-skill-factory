@@ -1,0 +1,61 @@
+{
+  "themes": [
+    "duplicated_reports",
+    "stale_revision",
+    "common_mode",
+    "forged_source",
+    "sparse",
+    "mixed"
+  ],
+  "train": 3072,
+  "holdout": 3840,
+  "configs": 160,
+  "trainingEvaluations": 491520,
+  "selected": {
+    "safe": true,
+    "dedup": true,
+    "direct": false,
+    "check": false,
+    "conflict": false,
+    "min": 3,
+    "margin": 1
+  },
+  "training": {
+    "correct": 1453,
+    "wrong": 13,
+    "abstain": 1365,
+    "denied": 241,
+    "accepted": 1466
+  },
+  "holdoutResults": {
+    "majority": {
+      "correct": 2223,
+      "wrong": 1040,
+      "abstain": 277,
+      "denied": 300,
+      "accepted": 3263
+    },
+    "authenticatedFresh": {
+      "correct": 2876,
+      "wrong": 417,
+      "abstain": 247,
+      "denied": 300,
+      "accepted": 3293
+    },
+    "strictBoard": {
+      "correct": 1778,
+      "wrong": 18,
+      "abstain": 1744,
+      "denied": 300,
+      "accepted": 1796
+    },
+    "selected": {
+      "correct": 1816,
+      "wrong": 15,
+      "abstain": 1709,
+      "denied": 300,
+      "accepted": 1831
+    }
+  },
+  "notes": "Synthetic, fresh seed families. Source trust and freshness fixed constraints. Correlated errors and false stale data injected. False acceptance penalized 20:1; abstention not success."
+}

@@ -16,7 +16,7 @@ for(let i=0;i<1000;i++){
  assert.throws(()=>board.ingest(pkt(a)),/replay/);count++;
  assert.throws(()=>decode(pkt(a),registry,'other'),/scope/);count++;
  const tamper=pkt(a);tamper.mac=(tamper.mac[0]==='0'?'1':'0')+tamper.mac.slice(1);assert.throws(()=>decode(tamper,registry,scope),/integrity/);count++;
- board.ingest(pkt(message('b','E',1,0)));assert.equal(board.decide('task',1).state,'unresolved');count++;
+ assert.throws(()=>board.ingest(pkt(message('b','E',1,0))),/root_conflict/);count++;board.ingest(pkt(message('critic','C',0)));assert.equal(board.decide('task',1).state,'unresolved');count++;
  board.ingest(pkt(message('a','R',1)));assert.equal(board.decide('task',1).state,'unresolved');count++;
  assert.equal(board.decide('task',2).state,'unresolved');count++;
  assert.throws(()=>board.ingest(pkt(message('critic','E',0))),/capability/);count++;

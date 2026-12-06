@@ -17,3 +17,5 @@ jobs:
           node-version: '22'
       - run: node lab/experiment.cjs > /tmp/axiom.json && node -e "require('assert').deepStrictEqual(require('./lab/results.json'),require('/tmp/axiom.json'))"
       - run: node lab/axl-test.cjs
+      - run: node lab/refine.cjs > /tmp/refined.json && node -e "require('assert').deepStrictEqual(require('./lab/refined-results.json'),require('/tmp/refined.json'))"
+      - run: node lab/graph.cjs > /tmp/graph.json && node -e "const a=require('./lab/graph-results.json'),b=require('/tmp/graph.json');require('assert').deepStrictEqual(a,b);require('assert').equal(b.mismatch,0)"
