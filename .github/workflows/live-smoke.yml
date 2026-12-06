@@ -1,0 +1,18 @@
+name: Arcanora live read-only smoke
+on:
+  push:
+    branches: [qa/arcanora-live-smoke-v041]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/live.mjs
