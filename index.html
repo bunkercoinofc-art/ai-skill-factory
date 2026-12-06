@@ -429,6 +429,27 @@ section[id]{scroll-margin-top:110px}
 @media(prefers-reduced-motion:reduce){nav .logo img,.card,.card img,.hero .cta,.buy{transition:none!important;animation:none!important}.coin-row img{animation:none!important}}
 
 </style>
+<style>
+/* Crystal typography system */
+:root{--factory-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body,button,input,select,textarea,.eyebrow,nav .logo,h1,h2,h3,h4,.section-title-txt{font-family:var(--factory-font)!important}
+.hero h1{font-weight:850;line-height:1.08}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;font-weight:750}
+section h2{font-weight:800;letter-spacing:-.035em;line-height:1.16;text-wrap:balance}
+section h2 .section-title{display:none!important}
+#destaques h2 .sr-only,#br h2 .sr-only,#en h2 .sr-only{position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}
+#en h2 .section-title-txt{display:none!important}
+#destaques h2{color:#779de9}
+#br h2{color:#4699ac}
+#en h2{color:#9a82df}
+#demo h2,#como-comprar h2{letter-spacing:-.045em}
+#conta h2,#suporte h2,#avaliacoes h2,#seguranca h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.card h3{font-weight:750;letter-spacing:-.02em}
+.card p{line-height:1.65}
+nav .logo{background-image:linear-gradient(115deg,#b9d8ff,#49c7f0 40%,#8d7eea 78%,#c4baff)}
+.hero .gemini{background-image:linear-gradient(110deg,#8edbff,#77a8ef,#b3a0f9)}
+@media(prefers-color-scheme:dark){#destaques h2{color:#a5c8ff}#br h2{color:#83d9e6}#en h2{color:#c1adff}}
+</style>
 </head>
 <body>
 <noscript><div class="noscript-bar">Ative o JavaScript para busca, favoritos e comparação — os links de compra funcionam sem ele. / Enable JavaScript for search, favorites and comparison — purchase links work without it.</div></noscript>
