@@ -1,0 +1,1 @@
+{"name":"weave-scale-research","private":true,"engines":{"node":">=22 <25"},"dependencies":{"pg":"8.16.3"}}

@@ -1,0 +1,36 @@
+name: WEAVE SCALE research reproduction
+on:
+  push:
+    branches: [lab/weave-scale-v2]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: qa-only-ephemeral
+          POSTGRES_DB: qa
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U qa"
+          --health-interval 5s
+          --health-timeout 4s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://qa:qa-only-ephemeral@127.0.0.1:5432/qa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: node lab/scale.cjs > /tmp/scale.json && node -e "require('assert').deepStrictEqual(require('./lab/scale-results.json'),require('/tmp/scale.json'))"
+      - run: node lab/guard-test.cjs
+      - run: node lab/scale-db.cjs
