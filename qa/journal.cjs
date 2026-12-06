@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),{Pool}=require('pg'),{sign}=require('../lab/axl.cjs'),{schema,createJournal}=require('../src/journal.cjs');
+const db=new Pool({connectionString:process.env.DATABASE_URL,max:6});let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);checks++};const bad=async(f,r)=>{await assert.rejects(f,r);checks++};
+(async()=>{try{await db.query(schema);for(let i=0;i<30;i++){const scope='scope-'+i,registry=new Map();for(const a of ['a','b','c'])registry.set(a,{root:a,kinds:['E','R'],key:crypto.randomBytes(32)});
+const config={scope,registry,claims:new Map([['x',1]])},nodes=[{id:'x',op:'source',parents:[]},{id:'y',op:'not',parents:['x']}],make=()=>createJournal({db,config,nodes,max:20});
+const event=(a,kind,seq,value=1,version=1)=>({kind:'packet',packet:sign({actor:a,root:a,kind,seq,value,version,claim:'x',scope},registry.get(a).key)});
+const j=make(),request=crypto.randomUUID(),e=event('a','E',0);const results=await Promise.all(Array.from({length:8},()=>j.append(request,e)));eq(results.filter(r=>!r.replayed).length,1);eq((await j.read()).seq,1);await bad(()=>j.append(request,event('b','E',0)),/request_conflict/);
+await Promise.all([j.append(crypto.randomUUID(),event('b','E',0)),j.append(crypto.randomUUID(),event('c','E',0))]);eq((await j.read()).memory,{x:1,y:0});eq((await make().read()).memory,{x:1,y:0});
+await j.append(crypto.randomUUID(),event('b','R',1));eq((await j.read()).memory,{x:null,y:null});
+await j.append(crypto.randomUUID(),{kind:'advance',claim:'x',version:2});await bad(()=>j.append(crypto.randomUUID(),event('a','E',1)),/not_current/);eq((await j.read()).seq,5);
+await Promise.all(['a','b','c'].map(a=>j.append(crypto.randomUUID(),event(a,'E',2,0,2))));eq((await make().read()).memory,{x:0,y:1});
+const foreign=createJournal({db,config:{...config,scope:'foreign-'+i},nodes,max:20});await bad(()=>foreign.append(crypto.randomUUID(),event('a','E',3,0,2)),/scope/);eq((await foreign.read()).seq,0);
+await db.query("UPDATE axiom_event SET event_hash=repeat('f',64) WHERE scope=$1 AND seq=2",[scope]);await bad(()=>make().read(),/journal_integrity/);
+}console.log('JOURNAL_FINAL '+JSON.stringify({checks,cycles:30,concurrentDuplicateRequests:240}));}finally{await db.end()}})().catch(e=>{console.error(e);process.exitCode=1});

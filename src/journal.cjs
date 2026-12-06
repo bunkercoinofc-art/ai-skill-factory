@@ -1,0 +1,22 @@
+'use strict';
+const crypto=require('node:crypto'),{createCore}=require('./core.cjs');
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+const genesis='0'.repeat(64);
+const schema=`CREATE TABLE IF NOT EXISTS axiom_stream(scope text PRIMARY KEY, config_hash text NOT NULL, seq int NOT NULL DEFAULT 0, head text NOT NULL);
+CREATE TABLE IF NOT EXISTS axiom_event(scope text NOT NULL REFERENCES axiom_stream(scope) ON DELETE CASCADE, seq int NOT NULL, request_id uuid NOT NULL, event jsonb NOT NULL, previous_hash text NOT NULL, event_hash text NOT NULL, PRIMARY KEY(scope,seq), UNIQUE(scope,request_id));`;
+function createJournal({db,config,nodes,max=2000}){
+ if(!Number.isInteger(max)||max<1||max>10000||!config||typeof config.scope!=='string')throw Error('config');
+ // Registry and graph are trusted deployment inputs. Hash includes public configuration + key fingerprints, never key bytes.
+ const scope=config.scope;
+ const registry=new Map([...config.registry].map(([k,v])=>[k,{...v,kinds:[...v.kinds],key:Buffer.from(v.key)}]));
+ const safe={...config,registry,claims:new Map(config.claims)},graph=structuredClone(nodes);
+ const configHash=hash(JSON.stringify([scope,[...safe.claims].sort(),[...registry].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>[k,v.root,[...v.kinds].sort(),hash(v.key)]),graph,max,safe.maxRoots??64,safe.maxEvents??20000]));
+ const eventString=e=>{if(e?.kind==='packet'&&Object.keys(e).sort().join(',')==='kind,packet'&&typeof e.packet?.body==='string'&&typeof e.packet?.mac==='string'&&Object.keys(e.packet).sort().join(',')==='body,mac')return JSON.stringify(['packet',e.packet.body,e.packet.mac]);if(e?.kind==='advance'&&Object.keys(e).sort().join(',')==='claim,kind,version'&&typeof e.claim==='string'&&Number.isSafeInteger(e.version))return JSON.stringify(['advance',e.claim,e.version]);throw Error('event')};
+ const digest=(prev,seq,requestId,e)=>hash(JSON.stringify([scope,configHash,prev,seq,requestId,eventString(e)]));
+ function apply(core,e){eventString(e);return e.kind==='packet'?core.ingest(e.packet):core.advance(e.claim,e.version)}
+ async function transact(fn){const c=await db.connect();try{await c.query('BEGIN');await c.query('INSERT INTO axiom_stream(scope,config_hash,head) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[scope,configHash,genesis]);const stream=(await c.query('SELECT * FROM axiom_stream WHERE scope=$1 FOR UPDATE',[scope])).rows[0];if(stream.config_hash!==configHash)throw Error('configuration_mismatch');if(stream.seq>max)throw Error('capacity');const rows=(await c.query('SELECT * FROM axiom_event WHERE scope=$1 ORDER BY seq LIMIT $2',[scope,max+1])).rows;
+ const core=createCore(safe,graph);let head=genesis,seq=0;for(const row of rows){seq++;if(row.seq!==seq||row.previous_hash!==head||row.event_hash!==digest(head,seq,row.request_id,row.event))throw Error('journal_integrity');apply(core,row.event);head=row.event_hash}if(seq!==stream.seq||head!==stream.head)throw Error('journal_integrity');
+ const result=await fn(c,core,rows,seq,head);await c.query('COMMIT');return result}catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}}
+ return {read:()=>transact(async(c,core,rows,seq,head)=>({seq,head,memory:core.snapshot()})),append:(requestId,event)=>{if(typeof requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(requestId))throw Error('request_id');const copy=structuredClone(event);const encoded=eventString(copy);if(encoded.length>2048)throw Error('event_size');return transact(async(c,core,rows,seq,head)=>{const old=rows.find(r=>r.request_id===requestId);if(old){if(eventString(old.event)!==encoded)throw Error('request_conflict');return{seq,head,replayed:true,memory:core.snapshot()}}if(seq>=max)throw Error('capacity');apply(core,copy);const next=digest(head,seq+1,requestId,copy);await c.query('INSERT INTO axiom_event(scope,seq,request_id,event,previous_hash,event_hash) VALUES($1,$2,$3,$4,$5,$6)',[scope,seq+1,requestId,JSON.stringify(copy),head,next]);await c.query('UPDATE axiom_stream SET seq=$2,head=$3 WHERE scope=$1',[scope,seq+1,next]);return{seq:seq+1,head:next,replayed:false,memory:core.snapshot()}})}}
+}
+module.exports={schema,createJournal};

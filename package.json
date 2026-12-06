@@ -1,1 +1,1 @@
-{"name":"axiom-validation","private":true,"dependencies":{"@huggingface/transformers":"3.7.6"}}
+{"name":"arcanora-axiom-core","version":"1.0.0","private":true,"main":"src/core.cjs","scripts":{"test":"node lab/axl-test.cjs && node lab/board-v2-test.cjs && node qa/core.cjs","test:db":"node qa/journal.cjs"},"engines":{"node":">=22 <25"},"dependencies":{"pg":"8.16.3"}}

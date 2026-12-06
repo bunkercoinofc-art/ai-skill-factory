@@ -1,0 +1,8 @@
+'use strict';
+const assert=require('node:assert/strict'),{createMemory}=require('../src/memory.cjs');
+let seed=572131,checks=0,updates=0,full=0,incremental=0;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+for(let round=0;round<100;round++){const nodes=Array.from({length:100},(_,i)=>i<8?{id:'n'+i,op:'source',parents:[]}:{id:'n'+i,op:i%3===0?'not':i%3===1?'and':'or',parents:i%3===0?['n'+Math.floor(rng()*i)]:['n'+Math.floor(rng()*(i-1)),'n'+(i-1)]});const m=createMemory(nodes),inputs=Array(8).fill(null);
+for(let step=0;step<30;step++){const a=Math.floor(rng()*8),b=(a+1+Math.floor(rng()*7))%8;const v=()=>[0,1,null][Math.floor(rng()*3)];inputs[a]=v();inputs[b]=v();const result=m.update([{id:'n'+a,value:inputs[a]},{id:'n'+b,value:inputs[b]}]);const reference={};for(const node of nodes){if(node.op==='source')reference[node.id]=inputs[Number(node.id.slice(1))];else{const p=node.parents.map(x=>reference[x]);reference[node.id]=p.includes(null)?null:node.op==='not'?1-p[0]:node.op==='and'?Number(p.every(x=>x===1)):Number(p.includes(1))}assert.equal(result.values[node.id],reference[node.id]);checks++}updates++;full+=nodes.length;incremental+=result.affected}
+assert.throws(()=>m.update([{id:'n0',value:2}]),/source/);checks++;const before=m.snapshot();assert.throws(()=>m.update([{id:'n0',value:1},{id:'n8',value:1}]),/source/);checks++;assert.deepEqual(m.snapshot(),before);checks++}
+assert.throws(()=>createMemory([{id:'x',op:'not',parents:['x']}]),/graph/);checks++;
+console.log('CORE_FINAL '+JSON.stringify({checks,updates,full,incremental}));

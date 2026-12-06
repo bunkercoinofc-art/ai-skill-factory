@@ -1,0 +1,37 @@
+name: AXIOM CORE release qualification
+on:
+  push:
+    branches: [lab/axiom-core-v1]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: qa-only-ephemeral
+          POSTGRES_DB: qa
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U qa"
+          --health-interval 5s
+          --health-timeout 4s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://qa:qa-only-ephemeral@127.0.0.1:5432/qa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:db
+      - run: node lab/refine.cjs > /tmp/refined.json && node -e "require('assert').deepStrictEqual(require('./lab/refined-results.json'),require('/tmp/refined.json'))"
+      - run: node lab/graph.cjs > /tmp/graph.json && node -e "require('assert').deepStrictEqual(require('./lab/graph-results.json'),require('/tmp/graph.json'))"
