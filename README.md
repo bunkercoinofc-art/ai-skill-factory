@@ -1,2 +1,2 @@
-# Arcanora Intelligence v0.5.0
-Invite-only lab. Agent Studio: tenant-scoped custom role profiles, persistent bounded workflow queue, transactional step checkpoints, cancel/delete, usage and JSON export. Rules-only checklist outputs, no generative model or external actions. Free hosting can sleep; PostgreSQL expires 2027-01-05. No payments, no active commercial quota. Keep isolated from Skill Factory main.
+# PROJECT WEAVE — isolated research branch
+100 reproducible simulated rounds, 80 development / 20 shifted holdout. 96 requests per round, 8 policies. No real LLM inference. Synthetic resource budgets and failures, not actual provider limits, cost, or answer quality. Unsafe cache is a negative control. Pure tools candidate, exact scoped cache key, idempotency binding and PostgreSQL recreation tests. Do not deploy. No secrets or live data.
