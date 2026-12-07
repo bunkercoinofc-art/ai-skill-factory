@@ -11,3 +11,17 @@
 @media(hover:hover) and (pointer:fine){.button:hover,.langs a:hover,.back:hover{filter:brightness(1.12);box-shadow:0 6px 18px #627ad13b;color:inherit}.button.primary:hover{color:#17122b}.box a:hover,.footer a:hover{color:#bfe5ff}}
 @media(max-width:730px){.layout .buttons{display:grid;grid-template-columns:minmax(0,1fr)}.layout .buttons a,.layout .buttons button{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.button:hover,.langs a:hover{transform:none!important}}
+
+
+/* CRYSTAL NOVA: shared product-page glass refinement. */
+:root{--nova-edge:#7d86b36b;--nova-glass:linear-gradient(145deg,#27304de8,#1b2039f0 65%,#28213def);--nova-shadow:0 16px 42px #06081555,inset 0 1px 0 #c6d3ff20}
+body{background:radial-gradient(ellipse at 12% 0%,#28527936,transparent 44%),radial-gradient(ellipse at 82% 2%,#5a3d8238,transparent 45%),linear-gradient(145deg,#111830,#0e1020 54%,#1d1530)}
+.top{background:#10162ef7;border-bottom-color:var(--nova-edge);box-shadow:0 7px 22px #070a1c38}
+@supports(backdrop-filter:blur(1px)){.top{background:#10162eef;backdrop-filter:blur(12px) saturate(1.1)}}
+.box{background:var(--nova-glass);border-color:var(--nova-edge);box-shadow:var(--nova-shadow);border-radius:22px;min-width:0}
+.visual{border-color:var(--nova-edge);box-shadow:0 24px 58px #05060d88,inset 0 1px 0 #b8d9ff20}
+.button,.langs a{box-shadow:inset 0 1px 0 #d9e5ff17}
+.footer{border-top-color:var(--nova-edge)}
+@media(hover:hover) and (pointer:fine){.box a:hover,.footer a:hover{text-decoration:underline;text-underline-offset:4px}}
+@media(prefers-reduced-motion:reduce){.button,.langs a,.brandmark{animation:none!important;transition:none!important;transform:none!important}}
+@media print{.box,.visual{box-shadow:none!important}.top{position:static;backdrop-filter:none}}
