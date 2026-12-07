@@ -68,7 +68,7 @@ jobs:
               });
               await check('demo',async()=>{await p.locator('#demoTide').selectOption('high');await p.locator('#demoCheck').click();await p.waitForFunction(()=>document.getElementById('demoResult').textContent.trim().length>0);assert.ok((await p.locator('#demoResult').textContent()).trim());});
               await check('search',async()=>{await p.locator('#searchInput').fill('STORYFORGE');await p.locator('#clearSearch').click();assert.equal(await p.locator('#searchInput').inputValue(),'');});
-              const card=p.locator('#en article.card').filter({has:p.locator('a.product-name-link[href="produtos/storyforge-x/"]')}).first();
+              const card=p.locator('#en article.card').filter({has:p.locator('a.buy[href*="/8110187044"]')}).first();
               await check('favorite price',async()=>{
                 const details=card.locator('details.product-extras');await details.waitFor({state:'attached'});if(await details.getAttribute('open')===null)await details.locator('summary').click();
                 const b=card.locator('.fav-btn');await b.click();
