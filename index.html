@@ -1036,8 +1036,9 @@ var ASAAS_CONFIG = {
 var CART_KEY = 'aisf_cart';
 var TRIAL_KEY = 'aisf_trial_storyforge';
 var TRIAL_DAYS = 7;
-function aisfRead(key, def){ try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
-function aisfStore(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+var cartTransient = null, cartVolatile = false;
+function aisfRead(key, def){ if(key===CART_KEY&&cartVolatile)return cartTransient===null?def:JSON.parse(cartTransient); try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
+function aisfStore(key, val){ var encoded=JSON.stringify(val); if(key===CART_KEY)cartTransient=encoded; try{ localStorage.setItem(key, encoded); if(key===CART_KEY)cartVolatile=false; }catch(e){ if(key===CART_KEY)cartVolatile=true; } }
 function moneyFmt(v, cur){ var n = Math.round(v * 100) / 100; if(cur === 'BRL'){ return 'R$ ' + String(n).replace('.', ','); } return 'US$ ' + n; }
 function productIdFromUrl(url){
   var m = /pay\.hotmart\.com\/([A-Za-z0-9]+)/.exec(url || '');
@@ -1107,6 +1108,7 @@ function renderCart(){
     h += '<p class="cart-note">'  + (en ? 'Each tool opens its own checkout. Check the price and payment options there.' : 'Cada ferramenta abre seu próprio checkout. Confira lá o preço e as opções de pagamento.') + '</p>';
     body.innerHTML = h;
   }
+  if(cartVolatile){ var notice=document.createElement('p'); notice.className='cart-note'; notice.textContent=en?'Browser storage is unavailable. This cart is temporary and will reset on reload.':'O armazenamento do navegador está indisponível. Este carrinho é temporário e será apagado ao recarregar.'; body.appendChild(notice); }
   body.querySelectorAll('.cart-item').forEach(function(el){
     var id = el.getAttribute('data-id');
     el.querySelectorAll('[data-act]').forEach(function(b){
