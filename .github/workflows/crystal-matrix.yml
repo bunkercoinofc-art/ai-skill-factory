@@ -58,7 +58,7 @@ jobs:
               p.setDefaultTimeout(4500);
               p.on('pageerror',e=>row.errors.push(e.message));
               const check=async(name,fn)=>{try{await fn();row.checks.push({name,pass:true});}catch(e){row.checks.push({name,pass:false,error:String(e.message).slice(0,300)});}};
-              await p.goto(root+'?lang='+lang,{waitUntil:'domcontentloaded',timeout:15000});
+              await p.goto(root+'?lang='+lang,{waitUntil:'load',timeout:20000});
               await check('language',async()=>assert.equal(await p.locator('html').getAttribute('lang'),lang==='pt'?'pt-BR':'en'));
               await check('theme',async()=>assert.equal(await p.locator('body').evaluate(e=>e.classList.contains('light')),theme==='light'));
               await check('layout and images',async()=>{
@@ -66,16 +66,16 @@ jobs:
                 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
                 assert.equal(await p.evaluate(()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).length),0);
               });
-              await check('demo',async()=>{await p.locator('#demoTide').selectOption('high');await p.locator('#demoCheck').click();assert.ok((await p.locator('#demoResult').innerText()).trim());});
+              await check('demo',async()=>{await p.locator('#demoTide').selectOption('high');await p.locator('#demoCheck').click();await p.waitForFunction(()=>document.getElementById('demoResult').textContent.trim().length>0);assert.ok((await p.locator('#demoResult').textContent()).trim());});
               await check('search',async()=>{await p.locator('#searchInput').fill('STORYFORGE');await p.locator('#clearSearch').click();assert.equal(await p.locator('#searchInput').inputValue(),'');});
-              const card=p.locator('#en article').filter({has:p.locator('h3').filter({hasText:'STORYFORGE X'})}).first();
+              const card=p.locator('#en article.card').filter({has:p.locator('a.product-name-link[href="produtos/storyforge-x/"]')}).first();
               await check('favorite price',async()=>{
-                await card.locator('details.product-extras summary').click();
+                const details=card.locator('details.product-extras');await details.waitFor({state:'attached'});if(await details.getAttribute('open')===null)await details.locator('summary').click();
                 const b=card.locator('.fav-btn');await b.click();
                 const title=await b.getAttribute('title');assert.ok(title&&!title.includes('999999'));
               });
               await check('comparison last-item removal unlocks page',async()=>{
-                const d=card.locator('details.product-extras');if(!(await d.getAttribute('open')!==null))await d.locator('summary').click();
+                const d=card.locator('details.product-extras');await d.waitFor({state:'attached'});if(await d.getAttribute('open')===null)await d.locator('summary').click();
                 await card.locator('.cmp-btn').click();await p.locator('#cmpView').click();
                 await p.locator('.cmp-rm').first().click();
                 assert.equal(await p.locator('#conteudo').getAttribute('inert'),null);
@@ -90,7 +90,7 @@ jobs:
                 const item=p.locator('#cartBody .cart-item');assert.equal(await item.count(),1);
                 const href=await item.locator('a.buy-mini').first().getAttribute('href');
                 assert.equal(new URL(href).hostname,'capafy.ai');assert.ok(href.includes('/8110187044'));
-                await p.locator('#cartClose').click();assert.equal(await p.locator('#conteudo').getAttribute('inert'),null);
+                if(condition==='denied-storage')assert.match(await p.locator('#cartBody').innerText(),lang==='en'?/cart is temporary/:/carrinho é temporário/);await p.locator('#cartClose').click();assert.equal(await p.locator('#conteudo').getAttribute('inert'),null);
               });
               if(condition==='keyboard')await check('keyboard search shortcut',async()=>{
                 await p.locator('body').click({position:{x:2,y:2}});await p.keyboard.press('/');
