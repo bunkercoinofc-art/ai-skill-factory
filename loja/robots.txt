@@ -1,0 +1,8 @@
+# robots.txt — AI Skill Factory, site de produtos Hotmart (S227)
+# Gerado: 2026-12-08 10:30 -03 (execução "tudo", frentes S227/S069). Nada publicado.
+# A URL do sitemap usa a BASE /loja/ (subpasta do repositorio atual, sem colisao
+# com a vitrine ao vivo na raiz — ver DEPLOY.md).
+User-agent: *
+Allow: /
+
+Sitemap: https://bunkercoinofc-art.github.io/ai-skill-factory/loja/sitemap.xml
