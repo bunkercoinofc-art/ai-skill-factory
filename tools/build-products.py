@@ -4,7 +4,7 @@ from html import escape
 import re, sys, unicodedata, json
 from urllib.parse import urlsplit
 
-BASE='https://bunkercoinofc-art.github.io/ai-skill-factory/'
+BASE='https://ai-skill-factory.pages.dev/'
 ROOT=Path(__file__).resolve().parents[1]
 def slug(name):
  return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')

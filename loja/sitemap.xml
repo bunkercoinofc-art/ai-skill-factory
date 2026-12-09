@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- sitemap.xml — AI Skill Factory, site de produtos Hotmart (S227).
-     BASE /loja/: https://bunkercoinofc-art.github.io/ai-skill-factory/loja/
+     BASE /loja/: https://ai-skill-factory.pages.dev/loja/
      Subpasta do repositorio bunkercoinofc-art/ai-skill-factory (GitHub Pages).
      Gerado: 2026-12-08 (pacote /loja/, ordem "Aplica"). Nada publicado. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/</loc><priority>1.0</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/visita-clara.html</loc><priority>0.9</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/primeira-venda-24h.html</loc><priority>0.9</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/agenda-de-conteudo.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/giro-pronto.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/banho-em-dia.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/lote-sem-retrabalho.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/festa-no-controle.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/precifica-claro.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/ensaio-star.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/revisa-ja.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/guia-carreira-tecnologia.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/guia-programadores.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/curso-html-iniciantes.html</loc><priority>0.8</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/como-funciona.html</loc><priority>0.6</priority></url>
-  <url><loc>https://bunkercoinofc-art.github.io/ai-skill-factory/loja/garantia.html</loc><priority>0.6</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/</loc><priority>1.0</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/visita-clara.html</loc><priority>0.9</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/primeira-venda-24h.html</loc><priority>0.9</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/agenda-de-conteudo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/giro-pronto.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/banho-em-dia.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/lote-sem-retrabalho.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/festa-no-controle.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/precifica-claro.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/ensaio-star.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/revisa-ja.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/guia-carreira-tecnologia.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/guia-programadores.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/curso-html-iniciantes.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/como-funciona.html</loc><priority>0.6</priority></url>
+  <url><loc>https://ai-skill-factory.pages.dev/loja/garantia.html</loc><priority>0.6</priority></url>
 </urlset>

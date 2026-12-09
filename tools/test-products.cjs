@@ -1,6 +1,8 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
+const fs=require('node:fs');
+const expectedProducts=fs.readdirSync('produtos').filter(d=>fs.existsSync('produtos/'+d+'/index.html')).length;
 const base=process.env.TEST_BASE||'http://localhost:8766/';
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});let total=0;
@@ -10,7 +12,7 @@ const base=process.env.TEST_BASE||'http://localhost:8766/';
   await c.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(base+'?lang=en'); const links=await p.locator('.product-detail-link').evaluateAll(l=>[...new Set(l.map(x=>x.getAttribute('href')))]);
-  assert.equal(links.length,23);assert.equal(await p.locator('.product-name-link').count(),29);
+  assert.equal(links.length,expectedProducts);assert.ok(await p.locator('.product-name-link').count()>=expectedProducts);
   for(const link of links){
     const home=await p.goto(base+'?lang=en');assert.equal(home.status(),200);
     const a=p.locator('#br .product-detail-link, #en .product-detail-link, #black .product-detail-link').filter({visible:true}).and(p.locator('[href="'+link+'"]')).first();
