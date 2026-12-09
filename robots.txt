@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: https://bunkercoinofc-art.github.io/ai-skill-factory/sitemap.xml
+Sitemap: https://ai-skill-factory.pages.dev/sitemap.xml
+Sitemap: https://ai-skill-factory.pages.dev/loja/sitemap.xml
 
 User-agent: GPTBot
 User-agent: ChatGPT-User

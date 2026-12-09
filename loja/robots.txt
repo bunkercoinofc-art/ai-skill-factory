@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bunkercoinofc-art.github.io/ai-skill-factory/loja/sitemap.xml
+Sitemap: https://ai-skill-factory.pages.dev/loja/sitemap.xml

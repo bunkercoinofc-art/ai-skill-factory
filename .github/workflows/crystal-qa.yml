@@ -2,7 +2,7 @@ name: Crystal QA
 on:
   workflow_dispatch:
   push:
-    paths: ['index.html', 'assets/storefront.*', 'produtos/**', '.github/workflows/crystal-qa.yml']
+    paths: ['index.html', 'assets/storefront.*', 'produtos/**', 'loja/**', 'ferramentas/**', '.github/workflows/crystal-qa.yml']
   schedule:
     - cron: '17 9 * * *'
 permissions:
@@ -64,7 +64,8 @@ jobs:
           const root='http://127.0.0.1:8765/';
           await productPage.goto(root);
           const productPaths=await productPage.locator('a.product-detail-link,a.product-name-link').evaluateAll(links=>[...new Set(links.map(a=>new URL(a.href).pathname.replace(/pt\.html$/,'')))]);
-          if(productPaths.length!==23)throw Error('Expected 23 distinct product pages; found '+productPaths.length);
+          const expectedProducts=fs.readdirSync('produtos').filter(d=>fs.existsSync('produtos/'+d+'/index.html')).length;
+          if(productPaths.length!==expectedProducts)throw Error('Expected '+expectedProducts+' distinct product pages; found '+productPaths.length);
           for(const p of productPaths){
             for(const [suffix,lang] of [['','en'],['pt.html','pt-BR']]){
               const problems=[];
