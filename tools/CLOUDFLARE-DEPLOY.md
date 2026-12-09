@@ -1,11 +1,11 @@
 # AI Skill Factory — Cloudflare Pages migration
 
-Target: https://skillfactoryai.pages.dev (not confirmed allocated).
+Target: https://ai-skill-factory.pages.dev (assigned; dashboard deployment confirmed, public acceptance pending).
 
 ## Cloudflare dashboard configuration
 - Workers & Pages → create application → Pages → import existing Git repository.
 - Authorize only bunkercoinofc-art/ai-skill-factory if possible.
-- Project name: skillfactoryai; framework preset: None.
+- Project name: ai-skill-factory; framework preset: None.
 - Production branch: cloudflare-pages-migration; root: repository root.
 - Build command: python3 tools/build-cloudflare.py
 - Output directory: dist
