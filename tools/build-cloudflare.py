@@ -4,7 +4,7 @@ import os, re, shutil, subprocess, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OLD = "https://bunkercoinofc-art.github.io/ai-skill-factory"
-NEW = "https://skillfactoryai.pages.dev"
+NEW = "https://ai-skill-factory.pages.dev"
 ROOT_FILES = {"index.html","privacidade.html","termos.html","robots.txt","sitemap.xml","og-image.png"}
 PUBLIC_DIRS = {"assets","ferramentas","links","links-ai-skill-factory","loja","posts","produtos"}
 TEXT = {".html",".css",".js",".json",".xml",".txt"}
