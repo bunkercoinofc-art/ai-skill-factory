@@ -58,3 +58,5 @@ main[data-product] .offer{font-size:clamp(22px,3vw,34px);font-weight:750;color:#
 main[data-product] .kicker,main[data-product] .tag{color:#8dcaff;letter-spacing:1.5px}
 @media(max-width:760px){main[data-product] .hero{padding-block:28px}main[data-product] .layout{grid-template-columns:1fr}main[data-product] .visual img{max-height:300px}main[data-product] .box{padding:20px}}
 @media(prefers-reduced-motion:reduce){main[data-product] *{animation:none!important;transition:none!important}main[data-product] .box:hover,main[data-product] .button:hover,main[data-product] .visual:hover img{transform:none}}
+
+.quantum-feature-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-block:20px 40px}.quantum-feature-strip .box{margin:0}.quantum-feature-strip p{font-size:16px;line-height:1.65;color:#e0edff}.quantum-feature-strip .kicker{display:block;margin-bottom:12px}
