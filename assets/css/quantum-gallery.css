@@ -39,3 +39,15 @@ body.light section,body.light .toolbar,body.light .catalog-filters{background:tr
 
 /* Supreme: home publica so Capafy; /loja brasileira preservada */
 #br{display:none!important}
+
+/* Sapphire depth refinement */
+body .hero .hero-art{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;display:grid;place-items:center;min-height:320px}
+body .hero .hero-art>img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform:scale(1.12);transition:transform .45s ease;filter:drop-shadow(0 20px 28px #0006)}
+body .hero .hero-art:hover>img{transform:scale(1.17)}
+body article.card{border:0!important;border-radius:24px;background:radial-gradient(ellipse at 12% 0%,#3264a0aa,transparent 65%),linear-gradient(145deg,#203f66,#142d50 48%,#0a172c)!important;box-shadow:0 16px 30px -9px #000a,inset 0 2px 2px #ffffff20,inset 0 -4px 10px #0004!important;transition:transform .3s ease,box-shadow .3s ease}
+body article.card:nth-child(3n+2){background:radial-gradient(ellipse at 90% 0%,#326ca477,transparent 65%),linear-gradient(145deg,#23476b,#132b49 50%,#0b192e)!important}
+body article.card:nth-child(3n){background:radial-gradient(ellipse at 20% 0%,#405ba888,transparent 65%),linear-gradient(145deg,#263c68,#172b4e 50%,#0c172c)!important}
+body article.card:hover{transform:translateY(-5px);box-shadow:0 24px 38px -9px #000b,0 0 24px #347eff22,inset 0 2px 2px #ffffff30!important}
+body #destaques .car-track{padding-block:12px 28px}
+@media(max-width:760px){body .hero .hero-art{min-height:0}body .hero .hero-art>img{transform:none}body .hero .hero-art:hover>img{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){body .hero .hero-art>img,body article.card{transition:none!important;transform:none!important}}
