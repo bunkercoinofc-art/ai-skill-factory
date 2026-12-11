@@ -51,3 +51,7 @@ body article.card:hover{transform:translateY(-5px);box-shadow:0 24px 38px -9px #
 body #destaques .car-track{padding-block:12px 28px}
 @media(max-width:760px){body .hero .hero-art{min-height:0}body .hero .hero-art>img{transform:none}body .hero .hero-art:hover>img{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){body .hero .hero-art>img,body article.card{transition:none!important;transform:none!important}}
+.card img[src*="/marks/"]{object-fit:contain!important;background:transparent!important;border-radius:0!important;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.card:hover img[src*="/marks/"]{transform:scale(1.05)}
+.card img[src*="/marks/"]{border:none!important;background:transparent!important;width:132px!important;height:132px!important;padding:6px}
+.coin-row img[src*="/marks/"]{object-fit:contain;background:transparent;border:none!important}
