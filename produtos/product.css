@@ -11,3 +11,5 @@
 @media(hover:hover) and (pointer:fine){.button:hover,.langs a:hover,.back:hover{filter:brightness(1.12);box-shadow:0 6px 18px #627ad13b;color:inherit}.button.primary:hover{color:#17122b}.box a:hover,.footer a:hover{color:#bfe5ff}}
 @media(max-width:730px){.layout .buttons{display:grid;grid-template-columns:minmax(0,1fr)}.layout .buttons a,.layout .buttons button{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.button:hover,.langs a:hover{transform:none!important}}
+
+/* V2 focus */ a:focus-visible,button:focus-visible{outline:2px solid #c9a45c;outline-offset:2px}
