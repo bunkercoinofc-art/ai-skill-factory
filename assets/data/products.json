@@ -1,0 +1,545 @@
+{
+ "products": [
+  {
+   "id": "8110187044",
+   "slug": "storyforge-x",
+   "name": "STORYFORGE X",
+   "subtitle": "Master Edition",
+   "price": {
+    "amount": 5.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/storyforge-x.webp",
+    "detail": "assets/products/storyforge-x.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/storyforge-x.webp"
+   },
+   "description": {
+    "en": "Build consistent creative worlds, compile reusable prompts and export your production plans from a local workspace."
+   },
+   "features": [
+    "Consistent creative worlds across scenes and assets",
+    "Reusable prompt compilation",
+    "Production plans you can export",
+    "Works in your local workspace"
+   ],
+   "capafy": {
+    "productId": "8110187044",
+    "purchaseUrl": "https://capafy.ai/agent/storyforge-x-master-edition-1-0/8110187044/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "6037037542",
+   "slug": "envhandoff",
+   "name": "Envhandoff",
+   "subtitle": "Development Environment Bridge",
+   "price": {
+    "amount": 14.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/envhandoff.webp",
+    "detail": "assets/products/envhandoff.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/envhandoff.webp"
+   },
+   "description": {
+    "en": "Find configuration gaps across environments without passing around secret values."
+   },
+   "features": [
+    "Find configuration gaps across environments",
+    "Compare keys without passing around secret values",
+    "Checks and values packaged for handoff"
+   ],
+   "capafy": {
+    "productId": "6037037542",
+    "purchaseUrl": "https://capafy.ai/agent/envhandoff/6037037542/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "3772435828",
+   "slug": "releasenote-matrix",
+   "name": "Releasenote Matrix",
+   "subtitle": "Release Planning & Rollback",
+   "price": {
+    "amount": 12.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/releasenote-matrix.webp",
+    "detail": "assets/products/releasenote-matrix.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/releasenote-matrix.webp"
+   },
+   "description": {
+    "en": "Check whether release changes have the right customer and support handoffs. Flag missing migration, recovery, and owner details, then export separate notes from a local browser workspace."
+   },
+   "features": [
+    "Checks customer and support handoffs for each release",
+    "Flags missing migration, recovery and owner details",
+    "Exports separate notes per audience"
+   ],
+   "capafy": {
+    "productId": "3772435828",
+    "purchaseUrl": "https://capafy.ai/agent/releasenote-matrix/3772435828/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "9963470072",
+   "slug": "airread-packet",
+   "name": "Airread Packet",
+   "subtitle": "Podcast & Editorial Preparation",
+   "price": {
+    "amount": 12.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/airread-packet.webp",
+    "detail": "assets/products/airread-packet.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/airread-packet.webp"
+   },
+   "description": {
+    "en": "Compare booked podcast sponsor placements with timestamped evidence notes you enter, then export a local handoff checklist. Offline HTML download; no audio scanning or attribution."
+   },
+   "features": [
+    "Compare booked sponsor placements with timestamped evidence notes",
+    "Exports a local handoff checklist",
+    "Offline HTML — no audio scanning or attribution"
+   ],
+   "capafy": {
+    "productId": "9963470072",
+    "purchaseUrl": "https://capafy.ai/agent/airread-packet/9963470072/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "2915324687",
+   "slug": "sewrelease-gate",
+   "name": "Sewrelease Gate",
+   "subtitle": "Pattern Validation & Release",
+   "price": {
+    "amount": 9.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/sewrelease-gate.webp",
+    "detail": "assets/products/sewrelease-gate.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/sewrelease-gate.webp"
+   },
+   "description": {
+    "en": "Check the declared sizes, paper formats and PDF manifest of a digital sewing-pattern release before sharing the bundle. Offline HTML download; does not open PDFs."
+   },
+   "features": [
+    "Checks declared sizes and paper formats",
+    "Verifies the PDF manifest of a sewing-pattern release",
+    "Offline HTML — does not open your PDFs"
+   ],
+   "capafy": {
+    "productId": "2915324687",
+    "purchaseUrl": "https://capafy.ai/agent/sewrelease-gate/2915324687/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "3786092228",
+   "slug": "contractbridge",
+   "name": "Contractbridge",
+   "subtitle": "API Compatibility & Impact Analysis",
+   "price": {
+    "amount": 19.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/contractbridge.webp",
+    "detail": "assets/products/contractbridge.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/contractbridge.webp"
+   },
+   "description": {
+    "en": "Turn breaking changes in your declared API contracts into a migration checklist for each mapped consumer. Local JSON inputs; Markdown and CI-ready output."
+   },
+   "features": [
+    "Turns breaking API changes into a migration checklist",
+    "Maps impact per consumer",
+    "Local JSON in, Markdown and CI-ready output"
+   ],
+   "capafy": {
+    "productId": "3786092228",
+    "purchaseUrl": "https://capafy.ai/agent/contractbridge/3786092228/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "4863582833",
+   "slug": "hookroute-preflight",
+   "name": "Hookroute Preflight",
+   "subtitle": "Webhook & Route Validation",
+   "price": {
+    "amount": 12.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/hookroute-preflight.webp",
+    "detail": "assets/products/hookroute-preflight.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/hookroute-preflight.webp"
+   },
+   "description": {
+    "en": "Catch webhook method, test versus production routing, media type and status mismatches before the first live call. Offline synthetic checks; no listener, payload upload or network requests."
+   },
+   "features": [
+    "Catches method, routing, media-type and status mismatches before first live call",
+    "Offline synthetic checks",
+    "No listener, payload upload or network requests"
+   ],
+   "capafy": {
+    "productId": "4863582833",
+    "purchaseUrl": "https://capafy.ai/agent/hookroute-preflight/4863582833/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "7470226661",
+   "slug": "decktrace",
+   "name": "Decktrace Studio",
+   "subtitle": "Evidence-Driven Presentations",
+   "price": {
+    "amount": 19.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/decktrace.webp",
+    "detail": "assets/products/decktrace.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/decktrace.webp"
+   },
+   "description": {
+    "en": "Turn a structured JSON brief into an editable PowerPoint with an evidence register and explicit labels for unsupported claims."
+   },
+   "features": [
+    "Turns a structured JSON brief into an editable PowerPoint",
+    "Evidence register included",
+    "Explicit labels for unsupported claims"
+   ],
+   "capafy": {
+    "productId": "7470226661",
+    "purchaseUrl": "https://capafy.ai/agent/decktrace-studio-evidence-slides/7470226661/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "9020918321",
+   "slug": "catalogshot",
+   "name": "Catalogshot Studio",
+   "subtitle": "Image Quality & Preflight",
+   "price": {
+    "amount": 12.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/catalogshot.webp",
+    "detail": "assets/products/catalogshot.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/catalogshot.webp"
+   },
+   "description": {
+    "en": "Check local PNG and JPEG dimensions, crop targets and print pixel requirements. Export an offline production report without modifying the originals."
+   },
+   "features": [
+    "Checks PNG/JPEG dimensions and crop targets",
+    "Verifies print pixel requirements",
+    "Offline production report — originals untouched"
+   ],
+   "capafy": {
+    "productId": "9020918321",
+    "purchaseUrl": "https://capafy.ai/agent/catalogshot-studio-image-preflight/9020918321/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "8354944998",
+   "slug": "clipproof",
+   "name": "Clipproof Studio",
+   "subtitle": "Video Quality & Validation",
+   "price": {
+    "amount": 9.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/clipproof.webp",
+    "detail": "assets/products/clipproof.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/clipproof.webp"
+   },
+   "description": {
+    "en": "Catch caption timing issues, missing review evidence, and CTA problems before a short video goes live. Offline, deterministic metadata checks; no video upload or rendering."
+   },
+   "features": [
+    "Catches caption timing issues before publishing",
+    "Flags missing review evidence and CTA problems",
+    "Offline deterministic metadata checks — no upload or rendering"
+   ],
+   "capafy": {
+    "productId": "8354944998",
+    "purchaseUrl": "https://capafy.ai/agent/clipproof-studio-video-qa/8354944998/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "3112872015",
+   "slug": "immortal",
+   "name": "Immortal",
+   "subtitle": "Offline Checkpoint Lab",
+   "price": {
+    "amount": 9.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Security"
+   ],
+   "collection": "Black Edition",
+   "artwork": {
+    "card": "assets/products/immortal.webp",
+    "detail": "assets/products/immortal.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/immortal.webp"
+   },
+   "description": {
+    "en": "Test how a local workflow handles checkpoints, repeated receipts and uncertain outcomes. Examine a durable SQLite record with supplied synthetic examples. Python 3.11+; download and run locally. No replay, external action, network integration or credentials."
+   },
+   "features": [
+    "Tests checkpoint and receipt handling in local workflows",
+    "Durable SQLite record examined with synthetic examples",
+    "Python 3.11+ — download and run locally"
+   ],
+   "capafy": {
+    "productId": "3112872015",
+    "purchaseUrl": "https://capafy.ai/agent/immortal-offline-checkpoint-lab/3112872015/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "9632990941",
+   "slug": "merchant-x",
+   "name": "Merchant X",
+   "subtitle": "Consent-Aware Lead Review",
+   "price": {
+    "amount": 12.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Automation"
+   ],
+   "collection": "Black Edition",
+   "artwork": {
+    "card": "assets/products/merchant-x.webp",
+    "detail": "assets/products/merchant-x.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/merchant-x.webp"
+   },
+   "description": {
+    "en": "Turn sanitized lead events into a human review queue. Keep opt-outs and unverified consent out, and distinguish review acknowledgments from delivery or sales. Offline Python download; no WhatsApp integration and no outbound messages."
+   },
+   "features": [
+    "Turns sanitized lead events into a human review queue",
+    "Opt-outs and unverified consent stay out",
+    "Review acknowledgments kept distinct from delivery or sales"
+   ],
+   "capafy": {
+    "productId": "9632990941",
+    "purchaseUrl": "https://capafy.ai/agent/merchant-x-consent-aware-lead-review/9632990941/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "1878056776",
+   "slug": "genesis-lab",
+   "name": "Genesis Lab",
+   "subtitle": "Agent Regression Gate",
+   "price": {
+    "amount": 15.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": "Black Edition",
+   "artwork": {
+    "card": "assets/products/genesis-lab.webp",
+    "detail": "assets/products/genesis-lab.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/genesis-lab.webp"
+   },
+   "description": {
+    "en": "Compare existing benchmark receipts on correctness, p95 latency and recorded cost. Catch regressions with deterministic thresholds and a release verdict. Local Python download; no model calls or externally run benchmarks."
+   },
+   "features": [
+    "Compares benchmark receipts on correctness, p95 latency and recorded cost",
+    "Deterministic thresholds catch regressions",
+    "Clear release verdict — local Python, no model calls"
+   ],
+   "capafy": {
+    "productId": "1878056776",
+    "purchaseUrl": "https://capafy.ai/agent/genesis-lab-agent-regression-gate/1878056776/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "6043259687",
+   "slug": "aegis-x",
+   "name": "Aegis X",
+   "subtitle": "Offline Policy Linter",
+   "price": {
+    "amount": 12.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Security"
+   ],
+   "collection": "Black Edition",
+   "artwork": {
+    "card": "assets/products/aegis-x.webp",
+    "detail": "assets/products/aegis-x.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/aegis-x.webp"
+   },
+   "description": {
+    "en": "Compare a declarative action plan with explicit permission rules before anyone runs it. Get fixed findings and row numbers without sending the input anywhere. Local Python download, read-only; no scanning or action execution."
+   },
+   "features": [
+    "Compares a declarative action plan with explicit permission rules before execution",
+    "Fixed findings with row numbers",
+    "Read-only, offline — nothing is sent anywhere"
+   ],
+   "capafy": {
+    "productId": "6043259687",
+    "purchaseUrl": "https://capafy.ai/agent/aegis-x-offline-policy-linter/6043259687/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  },
+  {
+   "id": "3536887580",
+   "slug": "venue-replay-lab",
+   "name": "Venue Replay Lab",
+   "subtitle": "Quote Event Replay Lab",
+   "price": {
+    "amount": 9.0,
+    "currency": "USD"
+   },
+   "categories": [
+    "Development"
+   ],
+   "collection": "Black Edition",
+   "artwork": {
+    "card": "assets/products/venue-replay-lab.webp",
+    "detail": "assets/products/venue-replay-lab.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/venue-replay-lab.webp"
+   },
+   "description": {
+    "en": "Replay local quote events in arrival order. Separate gross spread, fees, slippage, timing and depth in a reproducible offline report. Synthetic example included. Research and simulation only; no exchange connection or orders."
+   },
+   "features": [
+    "Replays local quote events in arrival order",
+    "Separates gross spread, fees, slippage, timing and depth",
+    "Reproducible offline report; synthetic example included"
+   ],
+   "capafy": {
+    "productId": "3536887580",
+    "purchaseUrl": "https://capafy.ai/agent/venue-replay-lab/3536887580/open",
+    "availability": "public-online; new version under review (verified 11/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy API guest detail + seller publish-list (read-only)",
+    "checked_utc": "2026-12-11"
+   }
+  }
+ ]
+}

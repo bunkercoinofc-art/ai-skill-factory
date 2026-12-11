@@ -1,0 +1,41 @@
+/* QUANTUM GALLERY LITE — design system (Supreme §06-08) */
+:root{--q-bg:#050B18;--q-surface:#081426;--q-elev:#10223A;--q-sapphire:#1269D9;--q-blue:#258AFF;--q-cyan:#42C5F5;
+--q-titanium:#DCE4EF;--q-text:#F3F6FC;--q-muted:#A9B9CE;--q-border:rgba(130,180,240,.20);--q-glass:rgba(12,28,48,.72);color-scheme:dark}
+html[data-theme="light"]{--bg:#050B18!important;--ink:#F3F6FC!important;--mut:#A9B9CE!important;--card:rgba(12,28,48,.72)!important}
+body{background:#050B18!important;color:var(--q-text)}
+.store-nav,.top{background:rgba(8,20,38,.78)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--q-border)}
+.brand-logo-img{height:38px;width:auto;border-radius:8px}
+.brandmark-img{height:28px;width:28px;border-radius:6px;vertical-align:middle}
+.hero{background:radial-gradient(900px 480px at 78% 8%,rgba(18,105,217,.28),transparent 60%),radial-gradient(700px 420px at 8% 90%,rgba(66,197,245,.12),transparent 60%)!important}
+.hero h1{color:var(--q-text)} .hero .gemini{color:var(--q-cyan)}
+.q-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:1180px;margin:0 auto;padding:8px 16px 24px}
+.q-pillar{background:var(--q-glass);border:1px solid var(--q-border);border-radius:16px;padding:16px;backdrop-filter:blur(10px)}
+.q-pillar svg{width:26px;height:26px;stroke:var(--q-cyan);fill:none;stroke-width:1.8}
+.q-pillar h3{margin:8px 0 4px;font-size:15px;color:var(--q-text)} .q-pillar p{margin:0;color:var(--q-muted);font-size:13px}
+.q-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.q-chip{background:var(--q-surface);color:var(--q-text);border:1px solid var(--q-border);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
+.q-chip.on{background:linear-gradient(135deg,var(--q-sapphire),var(--q-blue));border-color:transparent;font-weight:700}
+.card{background:var(--q-glass)!important;border:1px solid var(--q-border)!important;backdrop-filter:blur(10px);
+ box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(66,197,245,.25),inset 0 1px 0 rgba(255,255,255,.1)}
+.card:focus-within{outline:2px solid var(--q-cyan);outline-offset:2px}
+.card img{transition:transform .35s ease}.card:hover img{transform:scale(1.03)}
+.cta,.button.primary{background:linear-gradient(135deg,var(--q-sapphire),var(--q-blue))!important;color:#fff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(18,105,217,.35)}
+.cta2,.button.secondary{background:transparent!important;border:1px solid var(--q-border)!important;color:var(--q-text)!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--q-cyan)!important;outline-offset:2px}
+[data-remember="pt"],[data-lang="pt"]{display:none!important}
+.q-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:1180px;margin:0 auto;padding:8px 16px 24px}
+.q-step{background:var(--q-glass);border:1px solid var(--q-border);border-radius:16px;padding:16px}
+.q-step b{color:var(--q-cyan)} .q-step p{color:var(--q-muted);font-size:13px}
+.q-trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 16px 26px;color:var(--q-muted);font-size:13px}
+.q-trust span{border:1px solid var(--q-border);border-radius:999px;padding:7px 14px;background:var(--q-surface)}
+.q-footer-brand{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.q-footer-brand img{height:44px;width:auto;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.card,.card img{transition:none!important}.card:hover,.card:hover img{transform:none!important}}
+body.light{--bg:#050B18!important;--ink:#F3F6FC!important;--mut:#A9B9CE!important;--card:rgba(12,28,48,.72)!important;--line:rgba(130,180,240,.20)!important;background:#050B18!important;color:#F3F6FC!important}
+body.light section,body.light .toolbar,body.light .catalog-filters{background:transparent!important}
+.q-cat-hide{display:none!important}
+
+/* Supreme: home publica so Capafy; /loja brasileira preservada */
+#br{display:none!important}
