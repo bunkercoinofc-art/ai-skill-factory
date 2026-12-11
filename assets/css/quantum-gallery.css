@@ -39,3 +39,22 @@ body.light section,body.light .toolbar,body.light .catalog-filters{background:tr
 
 /* Supreme: home publica so Capafy; /loja brasileira preservada */
 #br{display:none!important}
+
+/* Doop Quantum Supreme V3 — shared product detail finish */
+body:has(main[data-product]){background:radial-gradient(ellipse at 78% 12%,#17375b 0,transparent 45%),radial-gradient(ellipse at 12% 65%,#102b47 0,transparent 42%),#070e19!important;color:#f1f5fb}
+main[data-product] .hero{padding-block:48px 64px}
+main[data-product] .layout{gap:clamp(24px,5vw,72px);align-items:center}
+main[data-product] h1{font-size:clamp(36px,5vw,68px);line-height:1.08;letter-spacing:-.045em;background:linear-gradient(125deg,#fff,#9dcfff);background-clip:text;color:transparent}
+main[data-product] .box,main[data-product] .visual{border:0!important;border-radius:26px;background:linear-gradient(150deg,#22354c,#14243a 42%,#0d192a);box-shadow:0 24px 48px -16px #000b,inset 0 2px 2px #ffffff16;transition:transform .3s,box-shadow .3s}
+main[data-product] .box{padding:clamp(20px,3vw,32px)}
+main[data-product] .box:hover{transform:translateY(-4px);box-shadow:0 30px 50px -15px #000b,0 0 25px #348cff18}
+main[data-product] .visual{padding:18px;overflow:hidden}
+main[data-product] .visual img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 14px 22px #0008);transition:transform .4s}
+main[data-product] .visual:hover img{transform:scale(1.035)}
+main[data-product] .button{border:0!important;border-radius:12px;transition:transform .2s,box-shadow .2s;min-height:44px}
+main[data-product] .button.primary{background:linear-gradient(145deg,#82c8ff,#287bdc)!important;color:#06101d!important;font-weight:750}
+main[data-product] .button:hover{transform:translateY(-3px);box-shadow:0 12px 25px #247bff55}
+main[data-product] .offer{font-size:clamp(22px,3vw,34px);font-weight:750;color:#d6ebff}
+main[data-product] .kicker,main[data-product] .tag{color:#8dcaff;letter-spacing:1.5px}
+@media(max-width:760px){main[data-product] .hero{padding-block:28px}main[data-product] .layout{grid-template-columns:1fr}main[data-product] .visual img{max-height:300px}main[data-product] .box{padding:20px}}
+@media(prefers-reduced-motion:reduce){main[data-product] *{animation:none!important;transition:none!important}main[data-product] .box:hover,main[data-product] .button:hover,main[data-product] .visual:hover img{transform:none}}
