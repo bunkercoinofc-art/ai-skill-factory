@@ -376,3 +376,6 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 .nextStep{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;font-size:15px}
 .nextStep .goto{margin-top:12px}
 @media(max-width:800px){.trial{grid-template-columns:1fr;gap:20px;padding-block:28px}.trialCard .answer{font-size:16px}.trialFields{gap:10px}.getNotes{width:100%;padding-inline:8px}.trialCard h3{font-size:17px}.trial h2{margin:10px 0}.reelLinks small{font-size:11px}}
+.bioItems h2{font-size:18px;text-align:left;margin:28px 0 14px;color:var(--link)}
+.bioItems span{min-width:0;overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1100px){.reelLinks h2{max-width:135px}.reelLinks h2 a{gap:6px}}

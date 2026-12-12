@@ -144,7 +144,7 @@ def social_links():
         url=detail(k)+'?ref=instagram_panel'
         picks.append(f'<a href="{url}"><img src="{mark(k)}" width="900" height="900" alt=""><span>{name}<small>{price(k)} USD</small></span>{i("arrow-up-right")}</a>')
     return f"""<section id="instagram" aria-labelledby="instagramTitle"><div class="wrap reelLinks">
-<h2 id="instagramTitle"><a href="links-ai-skill-factory/">{i('instagram')}{t('From Instagram','Do Instagram')}{i('chevron-right')}</a></h2>
+<h2 id="instagramTitle"><a href="links-ai-skill-factory/">{i('instagram')}{t('From Instagram · All 12','Do Instagram · Ver os 12')}{i('chevron-right')}</a></h2>
 <div>{''.join(picks)}</div></div></section>"""
 def grid():
     buttons=''.join(f'<button data-category="{key}" aria-pressed="{str(key=="all").lower()}">{i(icon)}{t(a,b)}</button>' for key,(icon,a,b) in categories.items())
@@ -232,7 +232,8 @@ def product(k):
     points=[('box','What you provide','Dados de entrada','input'),('file-check-2','What you get','Resultado','output'),('monitor-play','Requirements & limits','Requisitos e limites','limit')]
     features=''.join(f'<li>{i(icon)}<h3>{t(a,b)}</h3><p>{esc(c[key])}</p></li>' for icon,a,b,key in points)
     film=''
-    if k in ('contractbridge','decktrace','storyforge-x'):
+    trial=k in ('contractbridge','decktrace','storyforge-x')
+    if trial or k in ('catalogshot','clipproof','envhandoff'):
         film=f"""<div class="film"><video controls playsinline preload="none" poster="../../assets/films/{k}.jpg" aria-label="{n} · English"><source src="../../assets/films/{k}.mp4" type="video/mp4"><track kind="captions" label="English" src="../../assets/films/{k}.vtt" srclang="en"></video></div>"""
     audio=f'<audio lang="en" aria-label="{n} · English" controls preload="none" src="../../assets/audio/{k}.mp3"></audio>' if not film else ''
     quick=t('English workspace · JSON backups','Área de trabalho em inglês · Backup em JSON') if k=='storyforge-x' else ('Python 3.10+ · '+('python-pptx 1.0.2' if k=='decktrace' else 'JSON'))
@@ -244,10 +245,10 @@ def product(k):
 <div><div class="eyebrow">{i(categories[section][0])}{t(*categories[section][1:])}</div>
 <h1>{n}</h1><p>{esc(c['line'])}</p>
 <p class="money">{price(k)} <small>USD</small></p>
-{f'<p class="prereq">{quick}</p>' if film else ''}<div class="actions"><a class="cta primary checkout" href="{v['url']}">{t('View on Capafy','Ver na Capafy')}{i('arrow-up-right')}</a>{cart(k)}{save(k)}</div>
+{f'<p class="prereq">{quick}</p>' if trial else ''}<div class="actions"><a class="cta primary checkout" href="{v['url']}">{t('View on Capafy','Ver na Capafy')}{i('arrow-up-right')}</a>{cart(k)}{save(k)}</div>
 <small>{t('Checkout and access via Capafy. Confirm the current terms before purchasing.','Pagamento e acesso pela Capafy. Confira as condições antes da compra.')}</small>
 <div class="actions textActions">
-{f'<a class="js jumpTrial" href="#try">{t("Try free sample","Testar grátis")}</a>' if film else ''}<a href="#requirements">{t('Check requirements','Ver requisitos')}{i('chevron-down')}</a><a href="#example">{i("play")}{t("Watch example","Ver exemplo") if film else t("Listen","Ouvir")}</a><button class="js share">{i('share-2')}{t('Share','Compartilhar')}</button></div></div></div>
+{f'<a class="js jumpTrial" href="#try">{t("Try free sample","Testar grátis")}</a>' if trial else ''}<a href="#requirements">{t('Check requirements','Ver requisitos')}{i('chevron-down')}</a><a href="#example">{i("play")}{t("Watch example","Ver exemplo") if film else t("Listen","Ouvir")}</a><button class="js share">{i('share-2')}{t('Share','Compartilhar')}</button></div></div></div>
 {sample(k)}<section id="requirements" class="steps"><h2>{t('Before you buy','Antes de comprar')}</h2><ol>{features}</ol></section>
 <section class="example" id="example"><div><div class="eyebrow">{i('layers')}{t('Example workflow','Exemplo de uso')}</div><h2>{t('How it works','Como funciona')}</h2><p>{esc(c['example'])}</p>
 {audio}<details class="transcript"><summary>{t("English transcript","Transcrição em inglês")} {i("plus")}</summary><p lang="en">{esc(transcripts[k])}</p></details>
@@ -257,18 +258,21 @@ def product(k):
 <section class="more"><h2>{t('More tools','Outras ferramentas')}</h2><div class="grid">{''.join(card(j) for j in related)}</div></section>
 </main>"""+end()
 def bio(black):
-    keys=order[10:] if black else ['decktrace','contractbridge','storyforge-x']
+    keys=order[10:] if black else ['storyforge-x','decktrace','contractbridge','airread-packet','sewrelease-gate','catalogshot','releasenote-matrix','merchant-x','clipproof','hookroute-preflight','venue-replay-lab','envhandoff']
     title='Black Edition' if black else 'AI Skill Factory'
     links=''
-    for k in keys:
+    for idx,k in enumerate(keys):
+        if not black and idx in (0,3):
+            links+='<h2>'+('Free samples' if idx==0 else 'More from Instagram')+'</h2>'
         links+=f'<a href="{detail(k)}?utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=tool_examples&amp;utm_content=bio_{k}"><img src="{mark(k)}" width="900" height="900" alt=""><span><strong>{catalog[k]["name"]} · {price(k)}</strong>{esc(copy[k]["en"]["line"])}</span>{i("arrow-right")}</a>'
     ig='blackeditioncapafy' if black else 'skillfactoryai'
     return head('links/' if black else 'links-ai-skill-factory/',title+' | Explore tools','Product examples, digital tools and order support.',schema={'@context':'https://schema.org','@type':'CollectionPage','name':title})+f"""
 <main class="bio">{brand()}<h1>{'Black Edition' if black else 'Find the tool you saw.'}</h1>
 <p>Prices in USD · Checkout on Capafy</p>
+{'' if black else '<a class="cta primary" href="../produtos/storyforge-x/?ref=ig_sample#try">Try the free story worksheet</a>'}
 <div class="bioItems">{links}</div>
 <a class="cta primary" href="../?lang=en&amp;utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=tool_examples&amp;utm_content=bio_catalog#en">Explore all 15 tools {i('arrow-right')}</a>
-<a class="cta" href="../#demo">{i('play')} Try the story demo</a>
+{f'<a class="cta" href="../#demo">{i("play")} Try the story demo</a>' if black else ''}
 <p><a href="../#conta">My orders</a> · <a href="../loja/">Loja Brasil</a> · <a href="../#suporte">Support</a></p>
 <p><a href="https://www.instagram.com/{ig}/">@{ig}</a> · <a href="https://www.tiktok.com/@skillfactoryai">TikTok</a></p></main></body></html>"""
 page='home'
