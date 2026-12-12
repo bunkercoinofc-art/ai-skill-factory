@@ -356,3 +356,23 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 .reelLinks img{width:40px;height:40px}
 .hero .wrap{padding-bottom:24px}
 }
+
+/* Free product worksheets */
+.reelLinks small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.feature p.prereq{font-size:14px;margin:-6px 0 18px;color:var(--sub)}
+.textActions a.jumpTrial,.startOver{color:var(--link);font-weight:630}
+.trial{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding-block:60px;border-bottom:1px solid var(--line)}
+.trial>div{min-width:0}
+.trial h2{font-size:clamp(28px,3vw,42px);margin:14px 0}
+.trialFields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 14px}
+.trialFields label{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;font-size:14px;font-weight:560}
+.trialFields label:first-child,.trial[data-tool=decktrace] label:last-child{grid-column:1/-1}
+.trial[data-tool=decktrace] label:first-child{grid-column:auto}
+.trialFields input{display:block;min-width:0;width:100%;padding:10px 13px;font-size:16px;background:var(--control);border:1px solid var(--line);border-radius:10px}
+.trialCard{border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,var(--chosen),var(--surface) 62%);padding:clamp(18px,3vw,36px)}
+.trialCard .row{justify-content:space-between;gap:8px}
+.startOver{font-size:14px;min-height:44px}
+.trialCard .answer{white-space:pre-line;overflow-wrap:anywhere;font-size:18px;color:var(--text);margin:16px 0 22px}
+.nextStep{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;font-size:15px}
+.nextStep .goto{margin-top:12px}
+@media(max-width:800px){.trial{grid-template-columns:1fr;gap:20px;padding-block:28px}.trialCard .answer{font-size:16px}.trialFields{gap:10px}.getNotes{width:100%;padding-inline:8px}.trialCard h3{font-size:17px}.trial h2{margin:10px 0}.reelLinks small{font-size:11px}}
