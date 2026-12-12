@@ -134,7 +134,7 @@ def hero():
 <div class="eyebrow"><span></span>{t('Digital tool store','Loja de ferramentas digitais')}</div>
 <h1 id="headline">{t('AI tools for','IA para')}<br><em>{t('real projects.','projetos reais.')}</em></h1>
 <p>{t('Catch plot holes, trace slide claims and check API changes. Try a free example before you buy.','Confira roteiros, fontes de slides e mudanças de API. Teste um exemplo grátis antes de comprar.')}</p>
-<div class="hero-actions"><a class="cta primary" href="#en">{t('Explore tools','Ver ferramentas')}{i('arrow-right')}</a><a class="cta glass" href="produtos/storyforge-x/?ref=hero#try">{i('play')}{t('Try STORYFORGE X','Testar STORYFORGE X')}</a></div></div></div>
+<div class="hero-actions"><a class="cta primary" href="#en">{t('Explore tools','Ver ferramentas')}{i('arrow-right')}</a><a class="cta glass" href="produtos/storyforge-x/?ref=hero#storyboard">{i('play')}{t('Create a storyboard','Criar storyboard')}</a></div></div></div>
 </section>"""
 def social_links():
     """Offer direct links even when an in-app browser omits the referring URL."""
@@ -223,6 +223,37 @@ def sample(k):
 <button class="cta getNotes">{t('Download free worksheet','Baixar ficha grátis')} · TXT</button>
 <div class="nextStep"><p>{payoff}</p><a class="goto" href="{catalog[k]['url']}?utm_source=ai_skill_factory&amp;utm_medium=referral&amp;utm_campaign=free_samples&amp;utm_content={k}">{t('View on Capafy','Ver na Capafy')} · {price(k)} USD {i('arrow-up-right')}</a></div></div></section>"""
 
+def storyboard():
+    shots=[
+      ('wide',t('Wide shot','Plano geral'),t('A traveler in an orange jacket on a pier beneath a full moon.','Uma pessoa de jaqueta laranja em um píer sob a lua cheia.')),
+      ('shoulder',t('Over the shoulder','Sobre o ombro'),t('Moonlight on the lake beyond the orange hood.','Luz da lua sobre o lago, vista por cima do capuz laranja.')),
+      ('detail',t('Insert shot','Plano detalhe'),t('A hand holding a wet brass compass.','Uma mão segura uma bússola de latão molhada.'))]
+    frames=''.join(f'<figure><img src="../../assets/storyboard/{key}.webp" loading="lazy" width="800" height="1000" alt="{alt}"><figcaption><span>0{n}</span>{label}</figcaption></figure>' for n,(key,label,alt) in enumerate(shots,1))
+    return f"""<section id="storyboard" class="board" aria-labelledby="boardTitle">
+<div class="eyebrow">{i('clapperboard')}{t('Free creative exercise','Exercício criativo grátis')}</div>
+<h2 id="boardTitle">{t('A story in three shots','Uma história em três planos')}</h2>
+<p>{t('Start with the setting. Show what the traveler sees. End on a clue.','Comece pelo cenário. Mostre o que a pessoa vê. Termine com uma pista.')}</p>
+<div class="frames">{frames}</div>
+<small>{t('AI-generated reference frames. Your choices change the written prompts below.','Imagens de referência geradas por IA. Suas escolhas mudam os prompts abaixo.')}</small>
+<a class="goto shotReference" href="../../assets/storyboard/wide.webp" download="AI-Skill-Factory-Reference.webp">{t('Download the first reference image','Baixar a primeira imagem de referência')}↓</a>
+<div class="shotwork js">
+<div><h3>{t('Direct your scene','Dirija sua cena')}</h3>
+<label for="storyPlace">{t('Setting','Cenário')}</label><input id="storyPlace" type="text" maxlength="90" autocomplete="off" value="{t('A pier on a mountain lake','Um píer em um lago entre montanhas')}">
+<label for="storyClue">{t('Clue','Pista')}</label><select id="storyClue">
+<option value="compass">{t('A brass compass','Uma bússola de latão')}</option>
+<option value="key">{t('A rusty key','Uma chave enferrujada')}</option>
+<option value="photograph">{t('A torn photograph','Uma fotografia rasgada')}</option>
+<option value="ticket">{t('A one-way ticket','Uma passagem só de ida')}</option>
+</select><label for="storyLight">{t('Lighting','Iluminação')}</label><select id="storyLight">
+<option>{t('Silver moonlight','Luar prateado')}</option><option>{t('Soft dawn light','Luz suave do amanhecer')}</option><option>{t('Amber light through fog','Luz âmbar na neblina')}</option>
+</select><button id="resetShots">{t('Restore example','Restaurar exemplo')}</button></div>
+<div class="shotPanel"><h3>{t('Your shot list','Seu roteiro visual')}</h3>
+<ol id="shotResult"></ol><p id="storyQuestion"></p>
+<div class="shotButtons"><button class="cta primary" id="saveShots">{t('Download TXT','Baixar TXT')}</button>
+<button class="cta" id="copyShots">{t('Copy prompts','Copiar prompts')}</button></div>
+<small>{t('Works on this device. Paste the prompts into your preferred image tool.','Os dados ficam neste dispositivo. Cole os prompts na ferramenta de imagem que preferir.')}</small></div>
+</div></section>"""
+
 def product(k):
     v=catalog[k]; n=v['name']; c=copy[k]['pt' if br else 'en']
     path='produtos/'+k+'/'+('pt.html' if br else '')
@@ -248,8 +279,8 @@ def product(k):
 {f'<p class="prereq">{quick}</p>' if trial else ''}<div class="actions"><a class="cta primary checkout" href="{v['url']}">{t('View on Capafy','Ver na Capafy')}{i('arrow-up-right')}</a>{cart(k)}{save(k)}</div>
 <small>{t('Checkout and access via Capafy. Confirm the current terms before purchasing.','Pagamento e acesso pela Capafy. Confira as condições antes da compra.')}</small>
 <div class="actions textActions">
-{f'<a class="js jumpTrial" href="#try">{t("Try free sample","Testar grátis")}</a>' if trial else ''}<a href="#requirements">{t('Check requirements','Ver requisitos')}{i('chevron-down')}</a><a href="#example">{i("play")}{t("Watch example","Ver exemplo") if film else t("Listen","Ouvir")}</a><button class="js share">{i('share-2')}{t('Share','Compartilhar')}</button></div></div></div>
-{sample(k)}<section id="requirements" class="steps"><h2>{t('Before you buy','Antes de comprar')}</h2><ol>{features}</ol></section>
+{f'<a class="js jumpTrial" href="#try">{t("Try free sample","Testar grátis")}</a>' if trial else ''}{f'<a href="#storyboard">{t("Create a storyboard","Criar storyboard")}</a>' if k=='storyforge-x' else ''}<a href="#requirements">{t('Check requirements','Ver requisitos')}{i('chevron-down')}</a><a href="#example">{i("play")}{t("Watch example","Ver exemplo") if film else t("Listen","Ouvir")}</a><button class="js share">{i('share-2')}{t('Share','Compartilhar')}</button></div></div></div>
+{sample(k)}{storyboard() if k=='storyforge-x' else ''}<section id="requirements" class="steps"><h2>{t('Before you buy','Antes de comprar')}</h2><ol>{features}</ol></section>
 <section class="example" id="example"><div><div class="eyebrow">{i('layers')}{t('Example workflow','Exemplo de uso')}</div><h2>{t('How it works','Como funciona')}</h2><p>{esc(c['example'])}</p>
 {audio}<details class="transcript"><summary>{t("English transcript","Transcrição em inglês")} {i("plus")}</summary><p lang="en">{esc(transcripts[k])}</p></details>
 {f'<a class="goto" href="../../#demo">{t("Try a sample","Testar exemplo")}{i("arrow-right")}</a>' if k=="storyforge-x" else ''}
@@ -269,7 +300,7 @@ def bio(black):
     return head('links/' if black else 'links-ai-skill-factory/',title+' | Explore tools','Product examples, digital tools and order support.',schema={'@context':'https://schema.org','@type':'CollectionPage','name':title})+f"""
 <main class="bio">{brand()}<h1>{'Black Edition' if black else 'Find the tool you saw.'}</h1>
 <p>Prices in USD · Checkout on Capafy</p>
-{'' if black else '<a class="cta primary" href="../produtos/storyforge-x/?ref=ig_sample#try">Try the free story worksheet</a>'}
+{'' if black else '<a class="cta primary" href="../produtos/storyforge-x/?ref=ig_studio#storyboard">Create a storyboard · Free</a><a class="cta" href="../produtos/storyforge-x/?ref=ig_sample#try">Try the free story worksheet</a>'}
 <div class="bioItems">{links}</div>
 <a class="cta primary" href="../?lang=en&amp;utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=tool_examples&amp;utm_content=bio_catalog#en">Explore all 15 tools {i('arrow-right')}</a>
 {f'<a class="cta" href="../#demo">{i("play")} Try the story demo</a>' if black else ''}

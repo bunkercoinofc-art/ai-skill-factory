@@ -242,7 +242,41 @@
       await copyText(url);
     };
   }
+  function storyboard(){
+    const scene=$('#storyPlace'), clue=$('#storyClue'), light=$('#storyLight');
+    const questions={
+      compass:tr('If the compass points back home, would the traveler follow it?','Se a bússola apontasse para casa, a pessoa voltaria?'),
+      key:tr('What could this key unlock here?','O que essa chave poderia abrir aqui?'),
+      photograph:tr('Who is missing from the other half?','Quem ficou na outra metade da foto?'),
+      ticket:tr('Where does the traveler plan to go next?','Qual é o próximo destino dessa viagem?')
+    };
+    const renderShots=()=>{
+      const place=scene.value.trim() || scene.defaultValue;
+      const object=clue.selectedOptions[0].label.toLocaleLowerCase(document.documentElement.lang);
+      const lighting=light.selectedOptions[0].label;
+      const prompts=[
+        tr('Wide shot. ','Plano geral. ')+place+'. '+lighting+tr('. A lone traveler in an orange jacket stands small against the landscape. Vertical 4:5 frame.','. Uma pessoa de jaqueta laranja ocupa uma pequena parte da paisagem. Quadro vertical 4:5.'),
+        tr('Over the shoulder. ','Sobre o ombro. ')+place+'. '+lighting+tr('. Keep the same traveler in the left third. Follow their gaze into the distance. Vertical 4:5 frame.','. Mantenha a mesma pessoa no terço esquerdo. Acompanhe seu olhar até o horizonte. Quadro vertical 4:5.'),
+        tr('Insert shot. Show ','Plano detalhe. Mostre ')+object+tr(' in the traveler’s hand. Keep the orange cuff visible and soften the background. ',' na mão da pessoa. Deixe o punho laranja visível e desfoque o fundo. ')+lighting+tr('. Vertical 4:5 frame.','. Quadro vertical 4:5.')
+      ];
+      $('#shotResult').replaceChildren(...prompts.map(p=>node('li',p)));
+      $('#storyQuestion').textContent=questions[clue.value];
+    };
+    const sheet=()=>[$('#boardTitle').textContent,'',tr('Use shot 1 as the visual reference for shots 2 and 3.','Use o primeiro plano como referência visual para os outros dois.'),'',...all('#shotResult li').map((li,i)=>(i+1)+'. '+li.textContent),'',$('#storyQuestion').textContent,'','AI Skill Factory · '+$('link[rel=canonical]').href+'#storyboard'].join('\n');
+    scene.oninput=clue.onchange=light.onchange=renderShots;
+    scene.onblur=()=>{if(!scene.value.trim())scene.value=scene.defaultValue};
+    $('#resetShots').onclick=()=>{scene.value=scene.defaultValue;clue.selectedIndex=light.selectedIndex=0;renderShots();scene.focus()};
+    $('#copyShots').onclick=()=>copyText(sheet());
+    $('#saveShots').onclick=()=>{
+      const url=URL.createObjectURL(new Blob([sheet()],{type:'text/plain;charset=utf-8'}));
+      const a=link(url,'');a.download='AI-Skill-Factory-Storyboard-'+(pt?'PT':'EN')+'.txt';
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    };
+    renderShots();
+  }
+  if($('#storyboard'))storyboard();
   body.classList.add('ready');
+  if(location.hash==='#storyboard')$('#storyboard')?.scrollIntoView({behavior:'instant'});
 })();
 
 (() => {
