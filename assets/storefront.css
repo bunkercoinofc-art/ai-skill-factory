@@ -328,3 +328,31 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 @media(min-width:721px) and (max-width:1100px){.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#020615a8 36%,#02061599 46%,transparent 61%);z-index:-1}}
 @media(max-width:720px){.visual{width:min(170%,807px);margin-left:max(-69.5%,-330px);margin-bottom:-3%}}
 @media(prefers-reduced-motion:no-preference){.emblem{animation:reveal .7s ease-out both}@keyframes reveal{from{opacity:.35;transform:translate(-50%,-43%) scale(.94)}}}
+/* An optional path from the existing Instagram link. */
+#instagram{background:var(--surface);border-bottom:1px solid var(--line)}
+.reelLinks,.reelLinks>div,.reelLinks a{display:flex;align-items:center}
+.reelLinks{padding:13px 0;gap:4%}
+.reelLinks h2{flex:none;font-size:15px;color:var(--link);letter-spacing:-.01em}
+.reelLinks>div{flex:1}
+.reelLinks a{min-height:44px;gap:10px}
+.reelLinks>div a{flex:1;justify-content:center;position:relative;font-size:15px;font-weight:570}
+.reelLinks>div a:before{content:"";position:absolute;left:0;height:26px;width:1px;background:var(--line)}
+.reelLinks .ic:last-child{width:16px;color:var(--muted)}
+.reelLinks img{width:42px;height:42px;object-fit:contain}
+@media(max-width:980px){
+.reelLinks,.reelLinks a{gap:6px}
+.reelLinks h2,.reelLinks>div a{font-size:13px}
+.reelLinks img{width:34px;height:34px}
+.reelLinks>div .ic{display:none}
+}
+@media(max-width:760px){
+.reelLinks{display:block;padding:5px 0 16px}
+.reelLinks h2 a{justify-content:center}
+.reelLinks h2 .ic{width:16px}
+.reelLinks>div{gap:0;align-items:stretch}
+.reelLinks>div a{flex-direction:column;text-align:center;line-height:1.25;font-size:clamp(11px,3vw,14px);justify-content:flex-start;min-width:0}
+.reelLinks>div a:first-child:before{display:none}
+.reelLinks>div a:before{top:15px}
+.reelLinks img{width:40px;height:40px}
+.hero .wrap{padding-bottom:24px}
+}

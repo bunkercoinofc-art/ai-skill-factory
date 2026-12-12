@@ -136,6 +136,16 @@ def hero():
 <p>{t('Build editable slides, check API changes and catch video caption errors before you publish.','Crie slides editáveis, valide mudanças de API e confira legendas antes de publicar.')}</p>
 <div class="hero-actions"><a class="cta primary" href="#en">{t('Explore tools','Ver ferramentas')}{i('arrow-right')}</a><a class="cta glass" href="#demo">{i('play')}{t('Try a demo','Testar demonstração')}</a></div></div></div>
 </section>"""
+def social_links():
+    """Offer direct links even when an in-app browser omits the referring URL."""
+    picks=[]
+    for k in ('decktrace','contractbridge','storyforge-x'):
+        name=catalog[k]['name']
+        url=detail(k)+'?ref=instagram_panel'
+        picks.append(f'<a href="{url}"><img src="{mark(k)}" width="900" height="900" alt=""><span>{name}</span>{i("arrow-up-right")}</a>')
+    return f"""<section id="instagram" aria-labelledby="instagramTitle"><div class="wrap reelLinks">
+<h2 id="instagramTitle"><a href="links-ai-skill-factory/">{i('instagram')}{t('From Instagram','Do Instagram')}{i('chevron-right')}</a></h2>
+<div>{''.join(picks)}</div></div></section>"""
 def grid():
     buttons=''.join(f'<button data-category="{key}" aria-pressed="{str(key=="all").lower()}">{i(icon)}{t(a,b)}</button>' for key,(icon,a,b) in categories.items())
     return f"""<section class="wrap catalog" id="en" aria-labelledby="listTitle"><div id="toolbar">
@@ -234,7 +244,7 @@ pre=''
 br=False
 listing={'@context':'https://schema.org','@type':'ItemList','itemListElement':[{'@type':'ListItem','position':j,'url':BASE+detail(k),'name':catalog[k]['name']} for j,k in enumerate(order,1)]}
 home=head('','AI Skill Factory | Tools for creators and developers','Explore 15 digital tools for presentations, API development, video and workflows. Compare requirements, try a story demo and see prices in USD.',schema=listing)
-write('index.html',home+nav()+'<main id="conteudo">'+hero()+grid()+extra()+'</main>'+end())
+write('index.html',home+nav()+'<main id="conteudo">'+hero()+social_links()+grid()+extra()+'</main>'+end())
 page='bio'
 pre='../'
 for hub in ['links','links-ai-skill-factory']:
