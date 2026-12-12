@@ -8,7 +8,7 @@
    nav.classList.toggle('menu-open',open);
    menu.setAttribute('aria-expanded',String(open));
  };
- nav.classList.add('js-nav');menu.hidden=false;
+ window.__storeNavReady=true;nav.classList.add('js-nav');menu.hidden=false;
  menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
  nav.addEventListener('click',ev=>{if(ev.target.closest('#storeLinks a,.authbtn'))setMenu(false,true);});
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&nav.classList.contains('menu-open'))setMenu(false,true);});
