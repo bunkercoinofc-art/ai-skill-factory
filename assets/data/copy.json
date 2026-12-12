@@ -1,0 +1,287 @@
+{
+  "storyforge-x": {
+    "category": "media",
+    "en": {
+      "line": "Keep characters and story rules consistent across scenes.",
+      "input": "Your characters, scenes and the rules of your fictional world.",
+      "output": "Continuity checks, five prompt formats and project exports in JSON, Markdown or CSV.",
+      "example": "A character loses a key in scene two. Check the draft of scene four before she uses it to open the gate.",
+      "limit": "The local workspace is in English. Export JSON backups to keep your projects. Generating images or video requires a separate tool.",
+      "keywords": "writing story script storytelling worldbuilding continuity creative direction character scene prompt planning storyboard production"
+    },
+    "pt": {
+      "line": "Mantenha personagens e regras da história coerentes entre cenas.",
+      "input": "Seus personagens, as cenas e as regras do universo da história.",
+      "output": "Checagens de continuidade, cinco formatos de prompt e exportação do projeto em JSON, Markdown ou CSV.",
+      "example": "A personagem perde uma chave na segunda cena. Revise o roteiro da quarta cena antes que ela use a mesma chave para abrir o portão.",
+      "limit": "A ferramenta roda localmente e tem interface em inglês. Exporte uma cópia em JSON para preservar o projeto. A geração de imagens ou vídeos exige outra ferramenta.",
+      "keywords": "roteiro escrita narrativa história continuidade criação universo personagem cena prompt planejamento produção"
+    }
+  },
+  "envhandoff": {
+    "category": "dev",
+    "en": {
+      "line": "Find missing configuration keys without sharing secrets.",
+      "input": "An inventory of configuration keys by environment and a schema that describes what each one needs.",
+      "output": "A report of missing keys and schema differences across development, staging and production.",
+      "example": "The staging inventory lists API_BASE_URL. Check whether the production inventory includes it before you hand over the setup.",
+      "limit": "The offline check uses the files you supply. It never reads the running environment, retrieves credentials or deploys changes.",
+      "keywords": "config keys variables env schema staging production development setup environment handoff secrets offline"
+    },
+    "pt": {
+      "line": "Encontre chaves de configuração ausentes sem expor segredos.",
+      "input": "Um inventário de chaves por ambiente e um esquema com os requisitos de cada um.",
+      "output": "Relatório de chaves ausentes e diferenças de esquema entre desenvolvimento, homologação e produção.",
+      "example": "O inventário de homologação lista API_BASE_URL. Confira se a chave também aparece no inventário de produção antes de entregar a configuração.",
+      "limit": "A checagem offline usa os arquivos fornecidos. A ferramenta não lê o ambiente em execução, busca credenciais nem faz implantações.",
+      "keywords": "configuração chaves variáveis env esquema homologação produção desenvolvimento ambiente credenciais offline"
+    }
+  },
+  "releasenote-matrix": {
+    "category": "dev",
+    "en": {
+      "line": "Write separate release notes for customers and support.",
+      "input": "Changes in your release, who owns them and any migration or recovery steps.",
+      "output": "Flags for missing details and two TXT exports, one for customers and one for the support team.",
+      "example": "An export format changes. Tell customers which column moved and give support the steps to restore the previous format.",
+      "limit": "Open the downloaded HTML in a modern browser. It uses your entries without connecting to a repository, checking deployments or publishing updates.",
+      "keywords": "release notes migration rollback changelog customer support documentation owner recovery TXT HTML browser"
+    },
+    "pt": {
+      "line": "Crie notas de versão distintas para clientes e suporte.",
+      "input": "Mudanças da versão, responsáveis e etapas de migração ou recuperação.",
+      "output": "Alertas sobre informações ausentes e dois arquivos TXT, um para clientes e outro para a equipe de suporte.",
+      "example": "O formato de exportação mudou. Informe aos clientes qual coluna mudou de lugar e explique ao suporte como restaurar o formato anterior.",
+      "limit": "Abra o HTML baixado em um navegador moderno. A ferramenta usa os dados informados sem acessar o repositório, verificar implantações ou publicar atualizações.",
+      "keywords": "notas versão lançamento migração reversão changelog cliente suporte documentação responsável recuperação TXT HTML navegador"
+    }
+  },
+  "airread-packet": {
+    "category": "media",
+    "en": {
+      "line": "Match podcast sponsor bookings to timestamped notes.",
+      "input": "Booked sponsor spots, episode labels, timestamps and HTTPS evidence links from your records.",
+      "output": "A TXT checklist that separates documented placements from missing or duplicate notes.",
+      "example": "A sponsor booked two mentions in one episode. You logged the opening read. Find the midroll that still needs a timestamp.",
+      "limit": "Open the offline HTML in a modern browser. It compares your notes without playing audio, fetching links or measuring audience reach.",
+      "keywords": "podcast audio sponsor advertising ad read midroll bookings evidence timestamp episode checklist HTML TXT"
+    },
+    "pt": {
+      "line": "Confira as inserções de patrocinadores no seu podcast.",
+      "input": "Inserções contratadas, identificação do episódio, marcações de tempo e links HTTPS para as evidências.",
+      "output": "Uma lista em TXT que separa inserções documentadas de registros ausentes ou duplicados.",
+      "example": "O patrocinador contratou duas menções no episódio. Você registrou a abertura. Identifique a inserção do meio que ainda precisa de uma marcação de tempo.",
+      "limit": "Abra o HTML offline em um navegador moderno. A ferramenta compara seus registros sem escutar o áudio, abrir links ou medir o alcance.",
+      "keywords": "podcast áudio patrocínio patrocinador publicidade anúncio inserção evidência tempo episódio checklist HTML TXT"
+    }
+  },
+  "sewrelease-gate": {
+    "category": "ops",
+    "en": {
+      "line": "Catch missing sizes and paper formats in a sewing pattern kit.",
+      "input": "The sizes and paper formats you promised, plus the list of PDF files in the bundle.",
+      "output": "A TXT checklist of gaps between the promised options and the files you listed.",
+      "example": "Your listing offers A4 and US Letter in three sizes. Check whether the file list includes the largest size in both formats.",
+      "limit": "The offline HTML checks the list you enter in your browser. It cannot open PDFs or confirm print scale, layers or grading.",
+      "keywords": "sewing patterns sizes paper bundle PDF print A4 US Letter manifest packaging checklist HTML TXT"
+    },
+    "pt": {
+      "line": "Confira tamanhos e formatos de papel nos moldes de costura.",
+      "input": "Os tamanhos e formatos de papel anunciados e a lista dos PDFs do pacote.",
+      "output": "Uma lista em TXT com as diferenças entre as opções anunciadas e os arquivos informados.",
+      "example": "Seu anúncio oferece A4 e Carta em três tamanhos. Confira se a lista inclui o maior tamanho nos dois formatos.",
+      "limit": "O HTML offline confere a lista digitada no navegador. A ferramenta não abre PDFs nem valida escala de impressão, camadas ou gradação de tamanhos.",
+      "keywords": "costura moldes tamanho papel pacote PDF impressão A4 Carta manifesto arquivos checklist HTML TXT"
+    }
+  },
+  "contractbridge": {
+    "category": "dev",
+    "en": {
+      "line": "See which apps need to migrate when your API changes.",
+      "input": "Three local JSON files describing the current API contract, the proposed contract and which apps use each part.",
+      "output": "A migration checklist for each affected consumer, with Markdown and output for continuous integration.",
+      "example": "The next API requires account_id. The mobile app still sends customer_id. Flag the change for the mobile team before release.",
+      "limit": "Requires Python 3.10 or later. It checks its own JSON format and only the consumers you map. It cannot read OpenAPI files or test live services.",
+      "keywords": "API contract JSON breaking changes migration consumers compatibility Markdown CI integration Python schema endpoints"
+    },
+    "pt": {
+      "line": "Veja quais aplicativos precisam migrar quando a API muda.",
+      "input": "Três arquivos JSON locais com o contrato de API atual, a proposta de alteração e o mapa dos aplicativos que usam cada parte.",
+      "output": "Uma lista de migração por consumidor afetado, em Markdown e com saída para integração contínua.",
+      "example": "A nova API exige account_id. O aplicativo ainda envia customer_id. Sinalize a mudança para a equipe do app antes do lançamento.",
+      "limit": "Requer Python 3.10 ou superior. A ferramenta usa um formato JSON próprio e analisa apenas os consumidores mapeados. Não lê OpenAPI nem testa serviços em produção.",
+      "keywords": "API contrato JSON mudanças incompatibilidade migração consumidores Markdown CI integração contínua Python esquema endpoints"
+    }
+  },
+  "hookroute-preflight": {
+    "category": "dev",
+    "en": {
+      "line": "Catch webhook routing mistakes before the first live call.",
+      "input": "Local JSON test cases with the HTTP method, path, media type and reported status.",
+      "output": "A report of mismatches, including routes that mix up test and production paths.",
+      "example": "An integration is ready for production, but its webhook path still points to the test route. Catch the mismatch before sending an event.",
+      "limit": "Requires Python 3.9 or later. The checks use synthetic cases offline and cannot confirm live connectivity or authentication.",
+      "keywords": "webhook route endpoint HTTP method test production status path media type offline JSON Python integration"
+    },
+    "pt": {
+      "line": "Detecte erros de rota no webhook antes da primeira chamada.",
+      "input": "Casos de teste em JSON local com método HTTP, caminho, tipo de mídia e status informado.",
+      "output": "Um relatório de divergências, inclusive entre rotas de teste e de produção.",
+      "example": "A integração está pronta para produção, mas o webhook ainda aponta para a rota de teste. Identifique a troca antes de enviar o evento.",
+      "limit": "Requer Python 3.9 ou superior. Os testes usam casos simulados offline e não confirmam conectividade ou autenticação em serviços reais.",
+      "keywords": "webhook rota endpoint HTTP método teste produção status caminho tipo mídia offline JSON Python integração"
+    }
+  },
+  "decktrace": {
+    "category": "media",
+    "en": {
+      "line": "Build editable PowerPoint slides with a record of every source.",
+      "input": "A structured JSON brief with your arguments, claims and source references.",
+      "output": "A widescreen presentation with a title slide, a slide per argument and an evidence register. Unsupported claims carry an UNKNOWN label.",
+      "example": "A slide says retention reached 62%. The brief has no source for that figure. The UNKNOWN label tells the reviewer where to look.",
+      "limit": "Requires Python 3.10 or later and python-pptx 1.0.2. It builds from JSON only. It cannot edit existing decks or verify whether a claim is true.",
+      "keywords": "PowerPoint PPTX deck slide presentation evidence source citation reference claim JSON Python research pitch"
+    },
+    "pt": {
+      "line": "Crie slides editáveis em PowerPoint com registro das fontes.",
+      "input": "Um briefing estruturado em JSON com argumentos, afirmações e referências.",
+      "output": "Uma apresentação em tela ampla com capa, um slide por argumento e registro das evidências. Afirmações sem respaldo recebem a marca UNKNOWN.",
+      "example": "Um slide informa que a retenção atingiu 62%. O briefing não indica a fonte desse número. A marca UNKNOWN mostra onde o revisor deve conferir.",
+      "limit": "Requer Python 3.10 ou superior e python-pptx 1.0.2. A entrada é apenas em JSON. A ferramenta não edita apresentações existentes nem verifica a veracidade dos fatos.",
+      "keywords": "PowerPoint PPTX slide apresentação evidência fonte citação referência afirmação JSON Python pesquisa pitch"
+    }
+  },
+  "catalogshot": {
+    "category": "media",
+    "en": {
+      "line": "Check product photos against crop and print requirements.",
+      "input": "Local PNG or JPEG photos and a square, 4:5 or print pixel target.",
+      "output": "HTML, JSON and CSV reports with warnings, crop suggestions, proposed filenames and a shot checklist.",
+      "example": "A product shoot needs both square thumbnails and 4:5 listings. Check which images have enough pixels for each crop before delivery.",
+      "limit": "Requires Python 3. The check runs locally and leaves originals untouched. It cannot upscale, recolor or guarantee marketplace approval.",
+      "keywords": "catalog product photography image photo crop size dimensions PNG JPEG JPG print pixels aspect ratio Python CSV"
+    },
+    "pt": {
+      "line": "Confira se as fotos atendem aos requisitos de corte e impressão.",
+      "input": "Fotos locais em PNG ou JPEG e a meta de pixels para corte quadrado, 4:5 ou impressão.",
+      "output": "Relatórios em HTML, JSON e CSV com alertas, sugestões de corte e nomes de arquivo e uma lista de fotos a conferir.",
+      "example": "O catálogo precisa de miniaturas quadradas e fotos em 4:5. Verifique quais imagens têm pixels suficientes para cada corte antes da entrega.",
+      "limit": "Requer Python 3. A checagem local preserva os originais. A ferramenta não amplia imagens, altera cores nem garante aprovação em marketplaces.",
+      "keywords": "catálogo produto fotografia imagem foto corte tamanho dimensões PNG JPEG JPG impressão pixels proporção Python CSV"
+    }
+  },
+  "clipproof": {
+    "category": "media",
+    "en": {
+      "line": "Find overlapping captions and missing cues before publishing.",
+      "input": "A local JSON file with caption timings, calls to action and references for claims and usage rights.",
+      "output": "Timestamped notes for the editor in Markdown or JSON, with timing issues and missing references flagged.",
+      "example": "The first caption ends at 8.5 seconds and the next starts at 8.2. Give the editor the exact overlap to fix before export.",
+      "limit": "Runs locally with Python. It checks metadata only. It cannot inspect footage, render a video, verify claims or publish a post.",
+      "keywords": "video reel short captions subtitles timing overlap timestamp editor CTA metadata quality review rights Markdown JSON Python"
+    },
+    "pt": {
+      "line": "Encontre legendas sobrepostas antes de publicar seu vídeo.",
+      "input": "Um JSON local com a duração de cada legenda, chamadas para ação e referências de afirmações e direitos de uso.",
+      "output": "Notas para a edição em Markdown ou JSON com marcações de tempo, falhas de sincronização e referências ausentes.",
+      "example": "A primeira legenda termina aos 8,5 segundos e a seguinte começa aos 8,2. Mostre à equipe de edição onde corrigir a sobreposição antes de exportar.",
+      "limit": "Roda localmente com Python e confere apenas metadados. A ferramenta não assiste ao vídeo, renderiza, verifica fatos nem publica postagens.",
+      "keywords": "vídeo reels curta legenda tempo sobreposição edição CTA metadados qualidade revisão direitos Markdown JSON Python"
+    }
+  },
+  "immortal": {
+    "category": "research",
+    "en": {
+      "line": "Test what happens when a workflow receives the same receipt twice.",
+      "input": "The included sample workflow with checkpoints, duplicate receipts and an uncertain outcome.",
+      "output": "A local SQLite record showing which receipts were accepted and where automatic replay stopped.",
+      "example": "A task records a receipt twice, then loses confirmation of its next step. Inspect the record before deciding whether to retry.",
+      "limit": "Requires Python 3.11 or later and SQLite WAL on a writable local disk. The lab records simulated outcomes without executing or replaying external work.",
+      "keywords": "workflow checkpoint duplicate receipt recovery interruption replay SQLite WAL Python offline test reliability simulation"
+    },
+    "pt": {
+      "line": "Teste como um fluxo reage ao receber o mesmo comprovante duas vezes.",
+      "input": "O fluxo de exemplo incluído, com pontos de controle, comprovantes duplicados e um resultado incerto.",
+      "output": "Um registro local em SQLite que mostra quais comprovantes foram aceitos e onde a repetição automática parou.",
+      "example": "Uma tarefa registra duas vezes o mesmo comprovante e perde a confirmação da etapa seguinte. Examine o histórico antes de decidir se vale repetir a tarefa.",
+      "limit": "Requer Python 3.11 ou superior e SQLite em modo WAL num disco local com permissão de escrita. O laboratório registra simulações sem executar ou repetir ações externas.",
+      "keywords": "fluxo checkpoint duplicidade comprovante recibo recuperação interrupção repetição SQLite WAL Python offline teste simulação"
+    }
+  },
+  "merchant-x": {
+    "category": "ops",
+    "en": {
+      "line": "Keep opted-out leads out of your outreach review queue.",
+      "input": "Lead histories with personal details removed, including consent and opt-out events.",
+      "output": "A queue for human review that excludes opt-outs and leads without verified consent under the starter policy.",
+      "example": "A lead opted out last week and appears in a new list today. The starter policy keeps that lead out of the review queue.",
+      "limit": "Runs locally with Python. It sends no messages and has no WhatsApp, Meta or CRM connection. Review acknowledgments do not establish a sale.",
+      "keywords": "sales leads consent opt out permission outreach review queue customer history marketing offline Python"
+    },
+    "pt": {
+      "line": "Retire da fila de revisão quem já recusou contato.",
+      "input": "Histórico de leads sem dados pessoais, com eventos de consentimento e pedidos para interromper o contato.",
+      "output": "Uma fila para revisão humana. A política inicial exclui quem recusou contato e quem não tem consentimento confirmado.",
+      "example": "Uma pessoa pediu para sair da lista na semana passada e reapareceu hoje. A política inicial mantém esse contato fora da fila de revisão.",
+      "limit": "Roda localmente com Python, sem enviar mensagens ou conectar WhatsApp, Meta ou CRM. Uma confirmação de revisão não comprova uma venda.",
+      "keywords": "vendas leads consentimento recusa permissão contato revisão fila cliente histórico marketing offline Python"
+    }
+  },
+  "genesis-lab": {
+    "category": "research",
+    "en": {
+      "line": "Compare agent accuracy, latency and cost before a release.",
+      "input": "Recorded results for the same scenarios in two versions of an agent, plus your acceptance thresholds.",
+      "output": "A release verdict based on correctness, 95th percentile latency and recorded cost.",
+      "example": "A new version answers just as accurately but exceeds your p95 latency limit. See which threshold held up the release.",
+      "limit": "Runs locally with Python. Supply existing benchmark results or use the samples. The tool never calls a model or runs benchmarks.",
+      "keywords": "agent AI benchmark regression accuracy correctness latency p95 cost threshold release evaluation comparison performance Python"
+    },
+    "pt": {
+      "line": "Compare acertos, latência e custo antes de lançar um agente.",
+      "input": "Resultados já registrados nos mesmos cenários para duas versões do agente e seus limites de aceitação.",
+      "output": "Uma recomendação de liberação baseada nos acertos, no percentil 95 da latência e no custo registrado.",
+      "example": "A nova versão mantém a taxa de acerto, mas excede seu limite de latência p95. Veja qual critério impediu a liberação.",
+      "limit": "Roda localmente com Python. Use resultados existentes ou os exemplos incluídos. A ferramenta não chama modelos nem executa benchmarks.",
+      "keywords": "agente IA benchmark regressão acertos precisão latência p95 custo limite versão avaliação comparação desempenho Python"
+    }
+  },
+  "aegis-x": {
+    "category": "ops",
+    "en": {
+      "line": "Flag actions outside your approved permissions before a run.",
+      "input": "A list of proposed actions and the permission rules you have approved.",
+      "output": "A report with reason codes and row numbers that lets you locate policy conflicts without displaying raw fields.",
+      "example": "The policy allows a report to be read. A planned step also requests a write. Find the row that needs review before the run.",
+      "limit": "Runs offline with Python in read-only mode. It cannot scan systems, run the plan or establish human authorization.",
+      "keywords": "security policy permission rules linter audit plan access actions compliance review read only offline Python"
+    },
+    "pt": {
+      "line": "Identifique ações fora das permissões antes da execução.",
+      "input": "Uma lista das ações planejadas e as regras de permissão aprovadas pela equipe.",
+      "output": "Um relatório com códigos de motivo e números de linha para localizar conflitos sem exibir os campos originais.",
+      "example": "A política permite ler um relatório. Uma etapa também pede permissão de escrita. Localize a linha que exige revisão antes da execução.",
+      "limit": "Roda offline com Python em modo de leitura. A ferramenta não faz varreduras, executa o plano nem comprova autorização humana.",
+      "keywords": "segurança política permissão regras linter auditoria plano acesso ações conformidade revisão leitura offline Python"
+    }
+  },
+  "venue-replay-lab": {
+    "category": "research",
+    "en": {
+      "line": "See how fees and slippage change a simulated price spread.",
+      "input": "Local quote events in arrival order or the included sample file.",
+      "output": "A repeatable report that breaks down gross spread, fees, slippage, timing and depth for each hypothetical route.",
+      "example": "In the sample, a 20¢ spread falls to 13¢ after 5¢ in fees and 2¢ in slippage, before any other costs.",
+      "limit": "This offline HTML lab is for research and simulation only. It has no exchange connection, live signals or order execution. Figures are hypothetical.",
+      "keywords": "market data quotes events spread fees slippage timing depth route replay simulation research offline HTML"
+    },
+    "pt": {
+      "line": "Veja como taxas e deslizamento afetam o spread simulado.",
+      "input": "Eventos de cotação locais em ordem de chegada ou o arquivo de exemplo incluído.",
+      "output": "Um relatório reproduzível que detalha spread bruto, taxas, deslizamento, tempo e profundidade de cada rota hipotética.",
+      "example": "Na simulação, um spread de 20 centavos cai para 13 após descontar 5 de taxas e 2 de deslizamento, antes de outros custos.",
+      "limit": "Este laboratório em HTML offline serve apenas para pesquisa e simulação. Não se conecta a corretoras, emite sinais ao vivo nem envia ordens. Os valores são hipotéticos.",
+      "keywords": "mercado cotações eventos spread taxas slippage deslizamento tempo profundidade rota simulação pesquisa offline HTML"
+    }
+  }
+}

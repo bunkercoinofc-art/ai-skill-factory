@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.770 line:84%
+You renamed one field.
+
+00:00:01.770 --> 00:00:03.530 line:84%
+Whose app just broke?
+
+00:00:03.530 --> 00:00:06.470 line:84%
+ContractBridge compares
+your API contracts
+
+00:00:06.470 --> 00:00:07.940 line:84%
+and maps the impact.
+
+00:00:07.940 --> 00:00:10.570 line:84%
+Get a migration checklist
+for each mapped consumer,
+
+00:00:10.570 --> 00:00:11.855 line:84%
+before you ship.
+
+00:00:11.855 --> 00:00:14.833 line:84%
+Find ContractBridge on Capafy.

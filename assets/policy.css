@@ -1,0 +1,126 @@
+@font-face {
+  font-family: Inter;
+  src: url('brand/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --canvas: #050913;
+  --line: #203048;
+  --copy: #c1cede;
+  --muted: #9fadc5;
+  --blue: #80baff;
+  font: 100%/1.7 Inter, system-ui, sans-serif;
+  color: #f7faff;
+  background: var(--canvas);
+  scroll-padding-top: 1.5rem;
+}
+* { box-sizing: border-box }
+[hidden], html[lang="en"].js [data-content="pt"], html[lang="pt-BR"].js [data-content="en"] { display: none !important }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-wrap: anywhere }
+a { color: var(--blue); text-underline-offset: .25em; text-decoration-thickness: .06em }
+a:hover { color: white }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #92d6ff; outline-offset: 4px; border-radius: 3px }
+button, summary { font: inherit; color: inherit; cursor: pointer }
+button { border: none; padding: 0; background: none }
+.skip { position: absolute; left: 1rem; top: -200%; padding: .6rem 1.2rem; z-index: 2; background: white; color: #111b34 }
+.skip:focus { top: 1rem; color: #111b34 }
+.wrap { width: min(1120px, 89%); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.top { display: flex; align-items: center; gap: 1.7rem; min-height: 76px; padding-block: .65rem; font-size: .875rem }
+.top a, footer a, .index a, .action { text-decoration: none }
+.brand { display: inline-flex; align-items: center; gap: .9rem; color: white; font-weight: 760; font-size: 1.02rem; letter-spacing: .04em; line-height: 1.2; margin-right: auto }
+.symbol { width: 37px; aspect-ratio: 1; position: relative; display: block; flex: none }
+.symbol img { width: 250%; height: 250%; position: absolute; top: -60%; left: -75%; pointer-events: none }
+.back { color: var(--copy); font-weight: 520 }
+.switch { display: flex; border-radius: .75rem; border: 1px solid #334660; background: #0c1524; padding: 3px; font-size: .8rem; font-weight: 620 }
+.switch a { display: grid; place-items: center; color: var(--copy); border-radius: .55rem; padding: .38rem .76rem }
+.switch a[aria-current] { background: #174dae; color: white }
+.switch a:hover { background: #245bba; color: white }
+main { flex: 1 }
+.hero { background: radial-gradient(ellipse 64% 110% at 81% -24%, #153972, transparent 82%), linear-gradient(#0a1529, #070f1e); border-bottom: 1px solid var(--line); isolation: isolate; position: relative; overflow: hidden }
+.hero::after {
+  content: ""; z-index: -1; position: absolute; inset: 0;
+  background: repeating-linear-gradient(120deg, transparent 0 28px, #5e98ef33 28px 29px);
+  mask-image: radial-gradient(ellipse 50% 100% at 95% 0, #000, transparent);
+}
+.hero .wrap { padding-block: clamp(2.3rem, 5vw, 4.2rem) }
+.hero p { max-width: 56ch; margin: 1rem 0 0; color: var(--copy); font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.56 }
+.eyebrow { display: flex; gap: .75rem; align-items: center; color: var(--blue); font-weight: 670; letter-spacing: .14em; font-size: .73rem; text-transform: uppercase }
+.eyebrow::before { content: ""; width: 2rem; height: 2px; background: #378bff }
+h1 { font-size: clamp(2.25rem, 5.5vw, 4.55rem); line-height: 1.08; letter-spacing: -.06em; font-weight: 690; margin: .9rem 0 0; text-wrap: balance }
+.revision { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.3rem; color: var(--muted); margin-top: 1.3rem; font-size: .82rem }
+.print { display: none; gap: .45rem; align-items: center; color: var(--blue); min-height: 30px; font-weight: 600 }
+.js .print { display: inline-flex }
+.print:hover { color: white }
+.layout { display: grid; grid-template-columns: minmax(195px, 26%) minmax(0, 1fr); gap: 7%; margin-block: clamp(2rem, 5vw, 4rem) 5rem }
+.index { align-self: start; position: sticky; top: 2rem }
+.index .label { font-size: .73rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.index ol { list-style: none; padding: 0; margin-block: 1.1rem 1.7rem }
+.index a { display: block; padding: .47rem 1rem; font-size: .91rem; color: var(--copy); line-height: 1.5; border-left: 2px solid var(--line) }
+.index a[aria-current] { color: var(--blue); border-color: #3287ff; background: linear-gradient(90deg, #348bff15, transparent) }
+.index a:hover { color: white; border-color: #aaceff }
+.index .other { display: inline-flex; align-items: center; gap: .75rem; font-weight: 580; color: var(--blue); border: none; padding-left: 0 }
+.index .other:hover { color: white }
+article { max-width: 730px }
+section + section { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 2rem }
+h2 { font-size: clamp(1.25rem, 2vw, 1.53rem); font-weight: 630; line-height: 1.3; letter-spacing: -.025em; margin: 0 }
+h2 span { vertical-align: .25em; margin-right: .9rem; font-size: .81rem; letter-spacing: .03em; color: var(--blue); font-weight: 550; font-variant-numeric: tabular-nums }
+article p { font-size: 1.02rem; color: var(--copy); margin: .8rem 0 0; line-height: 1.76 }
+article strong { color: #f7faff; font-weight: 570 }
+summary { padding-block: .5rem; width: fit-content; color: var(--blue); font-weight: 570 }
+details { margin-top: 1.8rem }
+details p { font-size: .92rem; margin-top: .5rem }
+.up { display: inline-block; margin-top: 2rem; font-size: .91rem }
+footer { background: #080f1b; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: .8rem 2rem; flex-wrap: wrap; padding-block: 2rem }
+.foot div { display: flex; gap: .6rem 1.6rem; flex-wrap: wrap }
+.foot a { color: var(--copy); display: inline-block; padding-block: .25rem }
+.foot a:hover { color: white; text-decoration: underline }
+.missing { text-align: center; display: grid; align-items: center; padding-block: clamp(2rem, 8vh, 8rem); background: radial-gradient(ellipse 45% 55% at 50% 40%, #092153, transparent) }
+.error-code { display: flex; align-items: center; justify-content: center; gap: .09em; line-height: 1; font-weight: 700; font-size: clamp(6rem, 16vw, 13rem); color: #ccddff; letter-spacing: -.03em; margin-bottom: .16em }
+.error-code .symbol { width: .79em; filter: drop-shadow(0 0 .12em #147bff47) }
+.missing h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 600 }
+.missing p { margin: 1.15rem auto 2rem; max-width: 42ch; color: var(--copy); line-height: 1.6 }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .85rem }
+.action { background: #0a1426; border: 1px solid #435677; padding: .85rem 1.4rem; line-height: 1.45; font-size: .93rem; border-radius: .8rem; font-weight: 620; color: white }
+.action:first-child { background: #145edb; border-color: #3688ff }
+.action:hover { background: #204a8a; border-color: #8cc6ff }
+@media (max-height: 590px) { .index { position: static } }
+@media (max-width: 780px) {
+  .layout { display: block; margin-bottom: 3rem }
+  .index { position: static; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); margin-bottom: 1.6rem }
+  .index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .8rem; margin: .8rem 0 }
+  .index a { font-size: .86rem; padding: .26rem .55rem }
+  .index .other { padding-top: .55rem }
+  .back { display: none }
+  .top { min-height: 64px; gap: .85rem }
+  .brand { font-size: .83rem; gap: .56rem }
+  .symbol { width: 30px }
+  .switch a { padding: .32rem .62rem }
+  .foot { flex-direction: column; align-items: flex-start; padding-block: 1.6rem }
+  article p { font-size: 1rem }
+  section + section { margin-top: 1.5rem; padding-top: 1.5rem }
+}
+@media (max-width: 410px) {
+  .brand { font-size: .73rem; letter-spacing: .02em }
+  .switch { font-size: .75rem }
+  .top { flex-wrap: wrap }
+  .action { width: 100% }
+  .missing { background-size: 180% 100%; background-position: center }
+}
+@media print {
+  :root { color-scheme: light }
+  :root, body, .hero, article p, h2 span, a, .revision, article strong, .eyebrow { color: black; background: white }
+  .layout { display: block; margin: 0 auto }
+  header, footer, .js .print, .index, .up, .hero::after { display: none }
+  .hero { border: 0 }
+  .hero .wrap { padding-block: 0 1rem }
+  .wrap { width: 100% }
+  article { max-width: none }
+  section + section { padding-top: .75rem; margin-top: .75rem }
+  h2 { break-after: avoid; font-size: 14pt }
+  p, article p { font-size: 11pt; line-height: 1.5 }
+  h1 { font-size: 23pt }
+}

@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo — 13 produtos — AI Skill Factory</title>
 <meta name="description" content="Catálogo AI Skill Factory: 13 produtos na Hotmart, de R$ 5,80 a R$ 49,00, pagamento único à vista e garantia de 7 dias.">
-<!-- SEO tecnico — BASE /loja/: https://ai-skill-factory.pages.dev/loja/ —
-     subpasta do repositorio bunkercoinofc-art/ai-skill-factory (GitHub Pages).
-     Nao sobrescreve a vitrine ao vivo na raiz (ver DEPLOY.md, achado de colisao).
-     Pacote gerado 2026-12-08, ordem "Aplica pode prosseguir com forca total". -->
+
 <link rel="canonical" href="https://ai-skill-factory.pages.dev/loja/">
 <link rel="alternate" hreflang="pt-BR" href="https://ai-skill-factory.pages.dev/loja/">
 <link rel="alternate" hreflang="x-default" href="https://ai-skill-factory.pages.dev/loja/">
@@ -23,7 +20,9 @@
 <meta name="twitter:title" content="Catálogo — 13 produtos — AI Skill Factory">
 <meta name="twitter:description" content="Catálogo AI Skill Factory: 13 produtos na Hotmart, de R$ 5,80 a R$ 49,00, pagamento único à vista e garantia de 7 dias.">
 <meta name="twitter:image" content="https://ai-skill-factory.pages.dev/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090F21'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='28' font-weight='bold' fill='%2323AD88' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="../assets/brand/favicon-64.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/brand/inter.woff2" crossorigin>
+<meta name="theme-color" content="#050913">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -38,26 +37,31 @@
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-  <a class="marca" href="index.html">AI SKILL FACTORY</a>
+  <a class="marca" href="./"><span class="simbolo"><img width="1024" height="1024" src="../assets/brand/symbol.webp" alt=""></span> SKILL FACTORY AI</a>
+  <a class="internacional" href="../?lang=pt">Loja global <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   <nav class="topo-nav" aria-label="Navegação principal">
-    <a href="index.html" aria-current="page">Catálogo</a>
+    <a href="./" aria-current="page">Catálogo</a>
     <a href="como-funciona.html">Como funciona</a>
     <a href="garantia.html">Garantia</a>
-    <a href="https://ai-skill-factory.pages.dev/">← Voltar à vitrine</a>
   </nav>
 </header>
 <main id="conteudo">
   <div class="hero">
-    <h1>Catálogo AI Skill Factory</h1>
-    <p>Ferramentas que resolvem de verdade, sem enrolação.</p>
-    <p class="faixa-precos">13 produtos — de R$ 5,80 a R$ 49,00 — pagamento único à vista.</p>
-    <p>Pagamento seguro pela Hotmart · Garantia de 7 dias</p>
-    <div class="acoes">
-      <a class="btn-comprar" href="#grade">Ver os 13 produtos</a>
-      <a class="btn-secundario" href="como-funciona.html">Como funciona a compra</a>
+    <div class="palco" aria-hidden="true">
+      <img width="1024" height="1024" src="../assets/brand/symbol.webp" alt="">
+    </div>
+    <div class="chamada">
+      <span class="regiao">Loja Brasil</span>
+      <h1>Ferramentas e guias em português</h1>
+      <p>Compare imóveis, planeje suas vendas ou pratique para uma entrevista. Escolha entre 13 produtos de R$ 5,80 a R$ 49,00.</p>
+      <div class="acoes">
+        <a class="btn-comprar" href="#filtros">Ver catálogo <span aria-hidden="true">↓</span></a>
+        <a class="btn-secundario" href="como-funciona.html">Como comprar</a>
+      </div>
+      <p class="faixa-precos">Pagamento único na Hotmart · Garantia de 7 dias</p>
     </div>
   </div>
-  <div class="ferramentas" role="search">
+  <div class="ferramentas" id="filtros" role="search" hidden>
     <div class="campo busca">
       <label for="busca">Buscar produto</label>
       <input type="search" id="busca" placeholder="Ex.: festa, HTML, precificação…" autocomplete="off">
@@ -91,174 +95,177 @@
       </select>
     </div>
   </div>
-  <p class="contador" id="contador" aria-live="polite">13 produtos de 13</p>
+  <div class="resultados">
+    <p class="contador" id="contador" aria-live="polite">13 produtos</p>
+    <button type="button" id="limpar" hidden>Limpar filtros</button>
+  </div>
   <ul class="grade" id="grade">
     <li class="cartao" data-nome="Visita Clara" data-sub="Comparador de imóveis" data-preco="47.00" data-categoria="organizacao" data-ordem="1">
-      <a class="cartao-imagem" href="visita-clara.html"><picture><source srcset="assets/img/53e5d00561f9970673ea.webp" type="image/webp"><img src="assets/img/3e7f9d2fed620374243d.jpg" alt="Arte do produto Visita Clara" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="visita-clara.html"><picture><source srcset="assets/img/53e5d00561f9970673ea.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/3e7f9d2fed620374243d.jpg" alt="Arte do produto Visita Clara" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="visita-clara.html">Visita Clara</a></h2>
         <p class="sub">Comparador de imóveis</p>
         <p class="preco">R$ 47,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/E108641671I" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="visita-clara.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/E108641671I" target="_blank" rel="noopener" aria-label="Comprar Visita Clara na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="visita-clara.html" aria-label="Ver produto Visita Clara">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Como Fazer Sua Primeira Venda na Hotmart em 24 Horas" data-sub="Guia direto ao ponto para iniciantes" data-preco="14.90" data-categoria="negocios" data-ordem="2">
-      <a class="cartao-imagem" href="primeira-venda-24h.html"><picture><source srcset="assets/img/bb0ac03dcc1969dfdbe2.webp" type="image/webp"><img src="assets/img/aa20325a08609b856949.jpg" alt="Arte do produto Como Fazer Sua Primeira Venda na Hotmart em 24 Horas" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="primeira-venda-24h.html"><picture><source srcset="assets/img/bb0ac03dcc1969dfdbe2.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/aa20325a08609b856949.jpg" alt="Arte do produto Como Fazer Sua Primeira Venda na Hotmart em 24 Horas" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Negócios e vendas</span>
         <h2><a href="primeira-venda-24h.html">Como Fazer Sua Primeira Venda na Hotmart em 24 Horas</a></h2>
         <p class="sub">Guia direto ao ponto para iniciantes</p>
         <p class="preco">R$ 14,90<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/J102278528H" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="primeira-venda-24h.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/J102278528H" target="_blank" rel="noopener" aria-label="Comprar Como Fazer Sua Primeira Venda na Hotmart em 24 Horas na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="primeira-venda-24h.html" aria-label="Ver produto Como Fazer Sua Primeira Venda na Hotmart em 24 Horas">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Agenda de Conteúdo" data-sub="Organização do mês em um só lugar" data-preco="27.00" data-categoria="organizacao" data-ordem="3">
-      <a class="cartao-imagem" href="agenda-de-conteudo.html"><picture><source srcset="assets/img/827ef6f2637438ed30fc.webp" type="image/webp"><img src="assets/img/3e9d6c50cf5cbb5e7e34.jpg" alt="Arte do produto Agenda de Conteúdo" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="agenda-de-conteudo.html"><picture><source srcset="assets/img/827ef6f2637438ed30fc.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/3e9d6c50cf5cbb5e7e34.jpg" alt="Arte do produto Agenda de Conteúdo" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="agenda-de-conteudo.html">Agenda de Conteúdo</a></h2>
         <p class="sub">Organização do mês em um só lugar</p>
         <p class="preco">R$ 27,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/T108774178F" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="agenda-de-conteudo.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/T108774178F" target="_blank" rel="noopener" aria-label="Comprar Agenda de Conteúdo na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="agenda-de-conteudo.html" aria-label="Ver produto Agenda de Conteúdo">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Giro Pronto" data-sub="Calculadora de Turnaround" data-preco="39.00" data-categoria="organizacao" data-ordem="4">
-      <a class="cartao-imagem" href="giro-pronto.html"><picture><source srcset="assets/img/1a7d08ff131cb6aec0dc.webp" type="image/webp"><img src="assets/img/bde9500ead6d97721929.jpg" alt="Arte do produto Giro Pronto" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="giro-pronto.html"><picture><source srcset="assets/img/1a7d08ff131cb6aec0dc.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/bde9500ead6d97721929.jpg" alt="Arte do produto Giro Pronto" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="giro-pronto.html">Giro Pronto</a></h2>
         <p class="sub">Calculadora de Turnaround</p>
         <p class="preco">R$ 39,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/S108782027P" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="giro-pronto.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/S108782027P" target="_blank" rel="noopener" aria-label="Comprar Giro Pronto na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="giro-pronto.html" aria-label="Ver produto Giro Pronto">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Banho em Dia" data-sub="Rotina de banho, tosa e higienização do pet" data-preco="39.00" data-categoria="organizacao" data-ordem="5">
-      <a class="cartao-imagem" href="banho-em-dia.html"><picture><source srcset="assets/img/fec1e2eb5a9ef8b0791f.webp" type="image/webp"><img src="assets/img/8ea4bf069b9c22558340.jpg" alt="Arte do produto Banho em Dia" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="banho-em-dia.html"><picture><source srcset="assets/img/fec1e2eb5a9ef8b0791f.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/8ea4bf069b9c22558340.jpg" alt="Arte do produto Banho em Dia" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="banho-em-dia.html">Banho em Dia</a></h2>
         <p class="sub">Rotina de banho, tosa e higienização do pet</p>
         <p class="preco">R$ 39,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/L108782073J" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="banho-em-dia.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/L108782073J" target="_blank" rel="noopener" aria-label="Comprar Banho em Dia na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="banho-em-dia.html" aria-label="Ver produto Banho em Dia">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Lote sem Retrabalho" data-sub="Controle de entrada de lotes na cozinha" data-preco="49.00" data-categoria="organizacao" data-ordem="6">
-      <a class="cartao-imagem" href="lote-sem-retrabalho.html"><picture><source srcset="assets/img/f3084636201291f50b52.webp" type="image/webp"><img src="assets/img/727f120b439dabbe2d79.jpg" alt="Arte do produto Lote sem Retrabalho" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="lote-sem-retrabalho.html"><picture><source srcset="assets/img/f3084636201291f50b52.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/727f120b439dabbe2d79.jpg" alt="Arte do produto Lote sem Retrabalho" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="lote-sem-retrabalho.html">Lote sem Retrabalho</a></h2>
         <p class="sub">Controle de entrada de lotes na cozinha</p>
         <p class="preco">R$ 49,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/K108782071Y" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="lote-sem-retrabalho.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/K108782071Y" target="_blank" rel="noopener" aria-label="Comprar Lote sem Retrabalho na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="lote-sem-retrabalho.html" aria-label="Ver produto Lote sem Retrabalho">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Festa no Controle" data-sub="Organização da festa infantil" data-preco="29.00" data-categoria="organizacao" data-ordem="7">
-      <a class="cartao-imagem" href="festa-no-controle.html"><picture><source srcset="assets/img/0bdef8c8e716947e7f55.webp" type="image/webp"><img src="assets/img/34f9b8e206a19cac749d.jpg" alt="Arte do produto Festa no Controle" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="festa-no-controle.html"><picture><source srcset="assets/img/0bdef8c8e716947e7f55.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/34f9b8e206a19cac749d.jpg" alt="Arte do produto Festa no Controle" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="festa-no-controle.html">Festa no Controle</a></h2>
         <p class="sub">Organização da festa infantil</p>
         <p class="preco">R$ 29,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/B108774179K" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="festa-no-controle.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/B108774179K" target="_blank" rel="noopener" aria-label="Comprar Festa no Controle na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="festa-no-controle.html" aria-label="Ver produto Festa no Controle">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Precifica Claro" data-sub="Precificação com conta clara" data-preco="39.00" data-categoria="negocios" data-ordem="8">
-      <a class="cartao-imagem" href="precifica-claro.html"><picture><source srcset="assets/img/eed1abc9ecb20684db76.webp" type="image/webp"><img src="assets/img/f4a5c5ef7df5cabb82b1.jpg" alt="Arte do produto Precifica Claro" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="precifica-claro.html"><picture><source srcset="assets/img/eed1abc9ecb20684db76.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/f4a5c5ef7df5cabb82b1.jpg" alt="Arte do produto Precifica Claro" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Negócios e vendas</span>
         <h2><a href="precifica-claro.html">Precifica Claro</a></h2>
         <p class="sub">Precificação com conta clara</p>
         <p class="preco">R$ 39,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/V108774127D" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="precifica-claro.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/V108774127D" target="_blank" rel="noopener" aria-label="Comprar Precifica Claro na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="precifica-claro.html" aria-label="Ver produto Precifica Claro">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Ensaio STAR" data-sub="Preparação para entrevistas pelo método STAR" data-preco="29.00" data-categoria="carreira" data-ordem="9">
-      <a class="cartao-imagem" href="ensaio-star.html"><picture><source srcset="assets/img/b33f090ac740055655c7.webp" type="image/webp"><img src="assets/img/18da23d92ad60581408d.jpg" alt="Arte do produto Ensaio STAR" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="ensaio-star.html"><picture><source srcset="assets/img/b33f090ac740055655c7.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/18da23d92ad60581408d.jpg" alt="Arte do produto Ensaio STAR" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Carreira</span>
         <h2><a href="ensaio-star.html">Ensaio STAR</a></h2>
         <p class="sub">Preparação para entrevistas pelo método STAR</p>
         <p class="preco">R$ 29,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/W108774171Q" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="ensaio-star.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/W108774171Q" target="_blank" rel="noopener" aria-label="Comprar Ensaio STAR na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="ensaio-star.html" aria-label="Ver produto Ensaio STAR">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Revisa Já" data-sub="Organização da revisão dos estudos" data-preco="27.00" data-categoria="organizacao" data-ordem="10">
-      <a class="cartao-imagem" href="revisa-ja.html"><picture><source srcset="assets/img/60455e9b65e48a12160e.webp" type="image/webp"><img src="assets/img/9c8a9dcaba296ba34490.jpg" alt="Arte do produto Revisa Já" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="revisa-ja.html"><picture><source srcset="assets/img/60455e9b65e48a12160e.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/9c8a9dcaba296ba34490.jpg" alt="Arte do produto Revisa Já" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Organização</span>
         <h2><a href="revisa-ja.html">Revisa Já</a></h2>
         <p class="sub">Organização da revisão dos estudos</p>
         <p class="preco">R$ 27,00<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/W108774177T" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="revisa-ja.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/W108774177T" target="_blank" rel="noopener" aria-label="Comprar Revisa Já na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="revisa-ja.html" aria-label="Ver produto Revisa Já">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Guia Completo para Escolher Sua Carreira em Tecnologia" data-sub="Escolha o caminho certo em tecnologia" data-preco="5.80" data-categoria="carreira" data-ordem="11">
-      <a class="cartao-imagem" href="guia-carreira-tecnologia.html"><picture><source srcset="assets/img/455f020fbc16373e6c99.webp" type="image/webp"><img src="assets/img/9560f1f623416406ca9e.jpg" alt="Arte do produto Guia Completo para Escolher Sua Carreira em Tecnologia" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="guia-carreira-tecnologia.html"><picture><source srcset="assets/img/455f020fbc16373e6c99.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/9560f1f623416406ca9e.jpg" alt="Arte do produto Guia Completo para Escolher Sua Carreira em Tecnologia" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Carreira</span>
         <h2><a href="guia-carreira-tecnologia.html">Guia Completo para Escolher Sua Carreira em Tecnologia</a></h2>
         <p class="sub">Escolha o caminho certo em tecnologia</p>
         <p class="preco">R$ 5,80<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/L102005257N" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="guia-carreira-tecnologia.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/L102005257N" target="_blank" rel="noopener" aria-label="Comprar Guia Completo para Escolher Sua Carreira em Tecnologia na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="guia-carreira-tecnologia.html" aria-label="Ver produto Guia Completo para Escolher Sua Carreira em Tecnologia">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Guia para Programadores" data-sub="Aprenda programação do zero" data-preco="7.90" data-categoria="tecnologia" data-ordem="12">
-      <a class="cartao-imagem" href="guia-programadores.html"><picture><source srcset="assets/img/a2f9fb630700b716317b.webp" type="image/webp"><img src="assets/img/08c1af6734b6f0b03459.jpg" alt="Arte do produto Guia para Programadores" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="guia-programadores.html"><picture><source srcset="assets/img/a2f9fb630700b716317b.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/08c1af6734b6f0b03459.jpg" alt="Arte do produto Guia para Programadores" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Tecnologia</span>
         <h2><a href="guia-programadores.html">Guia para Programadores</a></h2>
         <p class="sub">Aprenda programação do zero</p>
         <p class="preco">R$ 7,90<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/C102005101O" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="guia-programadores.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/C102005101O" target="_blank" rel="noopener" aria-label="Comprar Guia para Programadores na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="guia-programadores.html" aria-label="Ver produto Guia para Programadores">Ver produto</a>
         </div>
       </div>
     </li>
     <li class="cartao" data-nome="Curso de HTML para Iniciantes – Crie Seu Primeiro Site do Zero!" data-sub="Aprenda HTML do absoluto zero" data-preco="9.50" data-categoria="tecnologia" data-ordem="13">
-      <a class="cartao-imagem" href="curso-html-iniciantes.html"><picture><source srcset="assets/img/7e5023fe81015488655a.webp" type="image/webp"><img src="assets/img/fd39c215b0c4577c577f.jpg" alt="Arte do produto Curso de HTML para Iniciantes – Crie Seu Primeiro Site do Zero!" loading="lazy"></picture></a>
+      <a class="cartao-imagem" href="curso-html-iniciantes.html"><picture><source srcset="assets/img/7e5023fe81015488655a.webp" type="image/webp"><img width="1080" height="1350" src="assets/img/fd39c215b0c4577c577f.jpg" alt="Arte do produto Curso de HTML para Iniciantes – Crie Seu Primeiro Site do Zero!" loading="lazy"></picture></a>
       <div class="cartao-corpo">
         <span class="etiqueta">Tecnologia</span>
         <h2><a href="curso-html-iniciantes.html">Curso de HTML para Iniciantes – Crie Seu Primeiro Site do Zero!</a></h2>
         <p class="sub">Aprenda HTML do absoluto zero</p>
         <p class="preco">R$ 9,50<small>à vista · pagamento único</small></p>
         <div class="acoes">
-          <a class="btn-comprar" href="https://pay.hotmart.com/H102278213C" target="_blank" rel="noopener">Comprar</a>
-          <a class="btn-secundario" href="curso-html-iniciantes.html">Ver produto</a>
+          <a class="btn-comprar" href="https://pay.hotmart.com/H102278213C" target="_blank" rel="noopener" aria-label="Comprar Curso de HTML para Iniciantes – Crie Seu Primeiro Site do Zero! na Hotmart">Comprar</a>
+          <a class="btn-secundario" href="curso-html-iniciantes.html" aria-label="Ver produto Curso de HTML para Iniciantes – Crie Seu Primeiro Site do Zero!">Ver produto</a>
         </div>
       </div>
     </li>
@@ -281,30 +288,35 @@
 <footer class="rodape">
   <div class="rodape-conteudo">
     <div>
-      <h2>AI Skill Factory</h2>
-      <p>Ferramentas que resolvem de verdade, sem enrolação.</p>
-      <p>Pagamentos processados com segurança pela Hotmart. Garantia de 7 dias, conforme as condições da Hotmart.</p>
-      <p>Preços em reais (BRL), pagamento único à vista. Sem parcelamento e sem assinatura.</p>
+      <h2>AI Skill Factory · Brasil</h2>
+      <p>Ferramentas e guias digitais em português.</p>
+      <p>Pagamento único em reais e garantia de sete dias conforme as condições da Hotmart.</p>
+      <p><a href="mailto:skillfactoryai@gmail.com">skillfactoryai@gmail.com</a></p>
     </div>
     <div>
-      <h3>Navegação</h3>
+      <h2>Navegação</h2>
       <ul>
-        <li><a href="index.html">Catálogo — 13 produtos</a></li>
+        <li><a href="./">Catálogo — 13 produtos</a></li>
         <li><a href="como-funciona.html">Como funciona a compra</a></li>
         <li><a href="garantia.html">Garantia de 7 dias</a></li>
       </ul>
     </div>
     <div>
-      <h3>Categorias</h3>
+      <h2>Categorias</h2>
       <ul>
-        <li><a href="index.html">Organização</a></li>
-        <li><a href="index.html">Negócios e vendas</a></li>
-        <li><a href="index.html">Carreira</a></li>
-        <li><a href="index.html">Tecnologia</a></li>
+        <li><a href="./?categoria=organizacao#filtros">Organização</a></li>
+        <li><a href="./?categoria=negocios#filtros">Negócios e vendas</a></li>
+        <li><a href="./?categoria=carreira#filtros">Carreira</a></li>
+        <li><a href="./?categoria=tecnologia#filtros">Tecnologia</a></li>
       </ul>
     </div>
   </div>
-  <p class="aviso-paleta">Paleta e marca provisórias — não oficiais (ver GUIA_MARCA.md). Site estático, sem coleta de dados.</p>
+  <div class="legal">
+    <span>© 2026 Arcanora · CNPJ 66.949.885/0001-88</span>
+    <a href="../termos.html?lang=pt">Termos de uso</a>
+    <a href="../privacidade.html?lang=pt">Privacidade</a>
+    <a href="https://www.instagram.com/skillfactoryai/">@skillfactoryai</a>
+  </div>
 </footer>
 <script src="assets/app.js"></script>
 <script defer data-site-id="" src="../assets/analytics.js"></script>

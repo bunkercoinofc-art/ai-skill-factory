@@ -8,7 +8,7 @@ NEW = "https://ai-skill-factory.pages.dev"
 ROOT_FILES = {"index.html","privacidade.html","termos.html","robots.txt","sitemap.xml","og-image.png","404.html","_headers"}
 PUBLIC_DIRS = {"assets","ferramentas","links","links-ai-skill-factory","loja","posts","produtos"}
 TEXT = {".html",".css",".js",".json",".xml",".txt"}
-EXT = TEXT | {".png",".jpg",".jpeg",".webp",".svg",".ico",".woff",".woff2"}
+EXT = TEXT | {".png",".jpg",".jpeg",".webp",".svg",".ico",".woff",".woff2",".mp4",".vtt",".mp3"}
 def rewrite(value):
     value = re.sub(re.escape(OLD) + r"(?=[/\s\"'?#<]|$)", NEW, value)
     return re.sub(r'(?<=[\"\'])/ai-skill-factory/', '/', value)

@@ -16,7 +16,7 @@ if(add && main.dataset.product){
      let list;
      try {list=JSON.parse(localStorage.getItem('aisf_cart')||'[]');} catch (_) {list=[];}
      if(!Array.isArray(list)) list=[];
-     const keep=new Map(list.filter(x=>x&&ids.has(x.id)&&Number(x.qty)>0).map(x=>[x.id,{id:x.id,qty:1}]));
+     const keep=new Map(list.filter(x=>x&&(ids.has(x.id)||/^capafy-[0-9]+$/.test(x.id))&&Number(x.qty)>0).map(x=>[x.id,{id:x.id,qty:1}]));
      keep.set(main.dataset.product,{id:main.dataset.product,qty:1});
      localStorage.setItem('aisf_cart',JSON.stringify([...keep.values()]));
      document.getElementById('view-cart').hidden=false;
