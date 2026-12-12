@@ -379,3 +379,31 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 .bioItems h2{font-size:18px;text-align:left;margin:28px 0 14px;color:var(--link)}
 .bioItems span{min-width:0;overflow-wrap:anywhere}
 @media(min-width:761px) and (max-width:1100px){.reelLinks h2{max-width:135px}.reelLinks h2 a{gap:6px}}
+
+/* Three-shot study */
+.board{padding:46px 0;border-bottom:1px solid var(--line)}
+.board h2{margin:12px 0}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.frames figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:#061327}
+.frames img{display:block;width:100%;height:auto}
+.frames figcaption{position:absolute;bottom:0;inset-inline:0;padding:64px 18px 18px;color:white;font-size:17px;font-weight:570;background:linear-gradient(transparent,#030918f2)}
+.frames span,.board li::marker{font-weight:700;color:var(--link)}
+.frames span{margin-right:12px;color:#ffc88e}
+.board small{display:block;margin-top:12px}
+.shotwork{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5%;margin-top:35px}
+.shotwork label{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
+.shotwork input,.shotwork select{width:100%;font-size:16px;padding:12px;background:var(--control);border:1px solid var(--line);border-radius:10px;min-height:48px}
+.shotPanel{padding:24px;background:linear-gradient(145deg,var(--chosen),var(--surface) 62%);border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere}
+.shotPanel ol{list-style:decimal-leading-zero;padding-left:30px}
+.shotPanel li{margin:12px 0;padding-left:6px}
+#storyQuestion{font-style:italic;margin-block:18px}
+.shotButtons{display:flex;gap:12px;flex-wrap:wrap}
+#resetShots{color:var(--link);font-size:14px;min-height:44px}
+@media(max-width:850px){
+.shotwork{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+.frames{gap:6px}.frames figure{border-radius:7px;background:transparent}
+.frames figcaption{font-size:clamp(12px,3vw,15px);padding:8px 0 0;position:static;background:none;color:var(--text);line-height:1.3}
+.frames span{display:block;color:var(--link)}
+.board{padding:24px 0}.shotPanel{padding:16px}.shotButtons .cta{flex:auto;padding:10px 12px}
+}
+.board .shotReference{display:inline-flex;margin-top:8px;font-size:14px;min-height:44px}
