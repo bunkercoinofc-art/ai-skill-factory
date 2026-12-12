@@ -2,7 +2,7 @@ name: Crystal QA
 on:
   workflow_dispatch:
   push:
-    paths: ['index.html', 'assets/storefront.*', 'produtos/**', 'loja/**', 'ferramentas/**', '.github/workflows/crystal-qa.yml']
+    paths: ['index.html', 'assets/**', 'tools/test-products.cjs', 'links*/**', 'privacidade.html', 'termos.html', 'produtos/**', 'loja/**', 'ferramentas/**', '.github/workflows/crystal-qa.yml']
   schedule:
     - cron: '17 9 * * *'
 permissions:
@@ -24,77 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: python3 -m http.server 8765 > /tmp/crystal-server.log 2>&1 &
       - name: Browser audit
-        run: |
-          mkdir -p qa-report
-          node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
-          import {createRequire} from 'node:module';
-          const require=createRequire(import.meta.url);
-          import fs from 'node:fs';
-          const browser=await chromium.launch();
-          const report=[];
-          for(const width of [360,390,768,1440]){
-            const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
-            const page=await context.newPage();
-            const errors=[];
-            page.on('pageerror',e=>errors.push(e.message));
-            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-            await page.evaluate(()=>document.fonts.ready);
-            const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.alt),sections:[...document.querySelectorAll('section[id]')].map(e=>e.id)}));
-            await page.screenshot({path:'qa-report/'+width+'.png',fullPage:true});
-            await page.locator('.hero').screenshot({path:'qa-report/hero-'+width+'.png'});
-            await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-            const axe=await page.evaluate(async()=>await window.axe.run(document));
-            const checks=[];
-            for(const [name,fn] of [
-              ['default English',async()=>{if(await page.locator('html').getAttribute('lang')!=='en')throw Error('Default language is not English');}],
-              ['language switch',async()=>{const menu=page.locator('#storeMenu');if(await menu.isVisible())await menu.click();await page.locator('button[data-lang="pt"]').click();if(!(await page.locator('html').getAttribute('lang')).startsWith('pt'))throw Error('Portuguese switch failed');await page.reload();if(!(await page.locator('html').getAttribute('lang')).startsWith('pt'))throw Error('Preference not retained');if(await menu.isVisible())await menu.click();await page.locator('button[data-lang="en"]').click();}],
-              ['hero spacing',async()=>{const a=await page.locator('.hero-actions .cta').first().boundingBox(),b=await page.locator('.hero-actions .cta').last().boundingBox();if(!a||!b)throw Error('Missing hero buttons');if(width<=600&&(b.y-a.y-a.height<15||Math.abs(a.width-b.width)>1))throw Error('Mobile CTA spacing or widths incorrect');}],
-              ['orders button',async()=>{const a=page.locator('nav a.authbtn');if(await a.getAttribute('href')!=='#conta')throw Error('Orders link broken');if(await a.evaluate(e=>e.scrollWidth>e.clientWidth))throw Error('Orders label clipped');}],
-              ['demo',async()=>{await page.locator('#demoTide').selectOption('low');await page.locator('#demoCheck').click();if(!(await page.locator('#demoResult').innerText()).trim())throw Error('No result');}],
-              ['search',async()=>{await page.locator('#searchInput').fill('STORYFORGE');await page.locator('#clearSearch').click();if(await page.locator('#searchInput').inputValue())throw Error('Clear failed');}],
-              ['theme',async()=>{const theme=page.locator('#themeBtn'),menu=page.locator('#storeMenu');if(!(await theme.isVisible())&&await menu.isVisible())await menu.click();await theme.waitFor({state:'visible',timeout:5000});const before=await page.locator('body').evaluate(e=>e.classList.contains('light'));await theme.click();const after=await page.locator('body').evaluate(e=>e.classList.contains('light'));if(before===after)throw Error('Theme unchanged');await page.reload();if(after!==await page.locator('body').evaluate(e=>e.classList.contains('light')))throw Error('Theme preference not retained');}]
-            ]){try{await fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:e.message});}}
-            report.push({width,layout,errors,checks,accessibility:axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))});
-            await context.close();
-          }
-          const productReport=[];
-          const productContext=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});
-          const productPage=await productContext.newPage();
-          const root='http://127.0.0.1:8765/';
-          await productPage.goto(root);
-          const productPaths=await productPage.locator('a.product-detail-link,a.product-name-link').evaluateAll(links=>[...new Set(links.map(a=>new URL(a.href).pathname.replace(/pt\.html$/,'')))]);
-          const expectedProducts=fs.readdirSync('produtos').filter(d=>fs.existsSync('produtos/'+d+'/index.html')).length;
-          if(productPaths.length!==expectedProducts)throw Error('Expected '+expectedProducts+' distinct product pages; found '+productPaths.length);
-          for(const p of productPaths){
-            for(const [suffix,lang] of [['','en'],['pt.html','pt-BR']]){
-              const problems=[];
-              const target=new URL(p+suffix,root);
-              const response=await productPage.goto(target.href,{waitUntil:'load'});
-              if(!response?.ok())problems.push('HTTP '+response?.status());
-              if(await productPage.locator('html').getAttribute('lang')!==lang)problems.push('Wrong language');
-              if(await productPage.locator('h1').count()!==1)problems.push('Missing or duplicate h1');
-              const layout=await productPage.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length}));
-              if(layout.overflow||layout.broken)problems.push('Layout or image failure');
-              const checkout=await productPage.locator('a.checkout').evaluateAll(links=>links.map(a=>a.href));
-              for(const href of checkout){
-                const url=new URL(href);
-                if(url.protocol!=='https:'||!['capafy.ai','pay.hotmart.com','hotmart.com','pay.kiwify.com.br'].some(h=>url.hostname===h||url.hostname.endsWith('.'+h)))problems.push('Unexpected checkout host: '+url.hostname);
-              }
-              if(!checkout.length&&!/\/(immortal|merchant-x|aegis-x|genesis-lab|nexus)\/$/.test(p))problems.push('Missing checkout');
-              if(checkout.length&&/\/(immortal|merchant-x|aegis-x|genesis-lab|nexus)\/$/.test(p))problems.push('Pending product exposes checkout');
-              productReport.push({path:p+suffix,lang,checkout,problems});
-            }
-          }
-          await productContext.close();
-          fs.writeFileSync('qa-report/products.json',JSON.stringify(productReport,null,2));
-          console.log(JSON.stringify(productReport,null,2));
-          if(productReport.some(p=>p.problems.length))process.exitCode=1;
-          await browser.close();
-          fs.writeFileSync('qa-report/report.json',JSON.stringify(report,null,2));
-          console.log(JSON.stringify(report,null,2));
-          if(report.some(r=>r.layout.overflow||r.layout.brokenImages.length||r.errors.length||r.checks.some(c=>!c.pass)||r.accessibility.some(v=>v.impact==='critical'||v.impact==='serious')))process.exitCode=1;
-          JS
+        run: node tools/test-products.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
