@@ -133,8 +133,8 @@ def hero():
 <div class="wrap"><div class="intro">
 <div class="eyebrow"><span></span>{t('Digital tool store','Loja de ferramentas digitais')}</div>
 <h1 id="headline">{t('AI tools for','IA para')}<br><em>{t('real projects.','projetos reais.')}</em></h1>
-<p>{t('Build editable slides, check API changes and catch video caption errors before you publish.','Crie slides editáveis, valide mudanças de API e confira legendas antes de publicar.')}</p>
-<div class="hero-actions"><a class="cta primary" href="#en">{t('Explore tools','Ver ferramentas')}{i('arrow-right')}</a><a class="cta glass" href="#demo">{i('play')}{t('Try a demo','Testar demonstração')}</a></div></div></div>
+<p>{t('Catch plot holes, trace slide claims and check API changes. Try a free example before you buy.','Confira roteiros, fontes de slides e mudanças de API. Teste um exemplo grátis antes de comprar.')}</p>
+<div class="hero-actions"><a class="cta primary" href="#en">{t('Explore tools','Ver ferramentas')}{i('arrow-right')}</a><a class="cta glass" href="produtos/storyforge-x/?ref=hero#try">{i('play')}{t('Try STORYFORGE X','Testar STORYFORGE X')}</a></div></div></div>
 </section>"""
 def social_links():
     """Offer direct links even when an in-app browser omits the referring URL."""
@@ -142,7 +142,7 @@ def social_links():
     for k in ('decktrace','contractbridge','storyforge-x'):
         name=catalog[k]['name']
         url=detail(k)+'?ref=instagram_panel'
-        picks.append(f'<a href="{url}"><img src="{mark(k)}" width="900" height="900" alt=""><span>{name}</span>{i("arrow-up-right")}</a>')
+        picks.append(f'<a href="{url}"><img src="{mark(k)}" width="900" height="900" alt=""><span>{name}<small>{price(k)} USD</small></span>{i("arrow-up-right")}</a>')
     return f"""<section id="instagram" aria-labelledby="instagramTitle"><div class="wrap reelLinks">
 <h2 id="instagramTitle"><a href="links-ai-skill-factory/">{i('instagram')}{t('From Instagram','Do Instagram')}{i('chevron-right')}</a></h2>
 <div>{''.join(picks)}</div></div></section>"""
@@ -192,6 +192,37 @@ def extra():
 <a href="https://capafy.ai/" class="goto">{t('Open Capafy','Abrir Capafy')} {i('arrow-up-right')}</a></section>
 <section id="suporte"><h2>{t('Need help?','Precisa de ajuda?')}</h2><a href="mailto:skillfactoryai@gmail.com" class="goto">{i('mail')} skillfactoryai@gmail.com</a>
 <button class="js copyEmail">{t('Copy email','Copiar e-mail')}</button></section></div></section>"""
+def sample(k):
+    if k not in ('decktrace','contractbridge','storyforge-x'):return ''
+    if k=='storyforge-x':
+        title=t('Catch a plot hole','Encontre uma falha no roteiro')
+        hint=t('Mara opens the vault before she learns the code. Change either scene number to fix the timeline.','Mara abre o cofre antes de saber a senha. Altere uma das cenas para corrigir a sequência.')
+        fields=[(t('Character','Personagem'),'Mara'),(t('Learns the code in scene','Aprende a senha na cena'),'4'),(t('Opens the vault in scene','Abre o cofre na cena'),'2')]
+        payoff=t('Keep track of more characters and world rules with STORYFORGE X.','Organize mais personagens e regras do seu universo com STORYFORGE X.')
+    elif k=='decktrace':
+        title=t('Check a slide claim','Confira uma afirmação')
+        hint=t('Compare two values for the same metric. Add a source so a reviewer can trace your calculation.','Compare dois valores do mesmo indicador. Inclua a fonte para que outra pessoa possa conferir a conta.')
+        fields=[(t('Previous sales (units)','Vendas anteriores (unidades)'),'100'),(t('Current sales (units)','Vendas atuais (unidades)'),'112'),(t('Source reference (optional)','Referência da fonte (opcional)'),'' )]
+        payoff=t('Turn a structured JSON brief into an editable deck and evidence register with DeckTrace Studio.','Transforme um roteiro em JSON em slides editáveis com registro de fontes no DeckTrace Studio.')
+    else:
+        title=t('Test a field rename','Teste a troca de um campo')
+        hint=t('Checkout still sends user_id. Change the field it sends to match the new contract.','O Checkout ainda envia user_id. Altere o campo enviado para atender ao novo contrato.')
+        fields=[(t('App','Aplicativo'),'Checkout'),(t('Field sent','Campo enviado'),'user_id'),(t('Field required','Campo obrigatório'),'customer_id')]
+        payoff=t('Map multiple consumers and generate migration checklists from local JSON with ContractBridge.','Mapeie consumidores e gere listas de migração a partir de JSON local com ContractBridge.')
+    inputs=''
+    for j,(label,value) in enumerate(fields):
+        number=(k=='decktrace' and j<2) or (k=='storyforge-x' and j>0)
+        kind=('type="number" step="1" max="999999999" min="'+('0' if k=='decktrace' and j==1 else '1')+'"') if number else 'type="text" maxlength="85"'
+        inputs+=f'<label>{label}<input {kind} autocomplete="off" value="{value}"></label>'
+    return f"""<section class="trial js" id="try" data-tool="{k}" aria-labelledby="tryTitle">
+<div><div class="eyebrow">{i('sparkle')}{t('Free interactive sample','Exemplo interativo gratuito')}</div>
+<h2 id="tryTitle">{title}</h2><p>{hint}</p><div class="trialFields">{inputs}</div>
+<small>{t('Runs in your browser. Your entries stay on this device.','Os dados ficam no seu dispositivo. A simulação roda no navegador.')}</small></div>
+<div class="trialCard"><div class="row"><h3>{t('Your worksheet','Sua ficha')}</h3><button class="startOver">{t('Reset','Restaurar')}</button></div>
+<p role="status" aria-atomic="true" class="answer"></p>
+<button class="cta getNotes">{t('Download free worksheet','Baixar ficha grátis')} · TXT</button>
+<div class="nextStep"><p>{payoff}</p><a class="goto" href="{catalog[k]['url']}?utm_source=ai_skill_factory&amp;utm_medium=referral&amp;utm_campaign=free_samples&amp;utm_content={k}">{t('View on Capafy','Ver na Capafy')} · {price(k)} USD {i('arrow-up-right')}</a></div></div></section>"""
+
 def product(k):
     v=catalog[k]; n=v['name']; c=copy[k]['pt' if br else 'en']
     path='produtos/'+k+'/'+('pt.html' if br else '')
@@ -204,6 +235,7 @@ def product(k):
     if k in ('contractbridge','decktrace','storyforge-x'):
         film=f"""<div class="film"><video controls playsinline preload="none" poster="../../assets/films/{k}.jpg" aria-label="{n} · English"><source src="../../assets/films/{k}.mp4" type="video/mp4"><track kind="captions" label="English" src="../../assets/films/{k}.vtt" srclang="en"></video></div>"""
     audio=f'<audio lang="en" aria-label="{n} · English" controls preload="none" src="../../assets/audio/{k}.mp3"></audio>' if not film else ''
+    quick=t('English workspace · JSON backups','Área de trabalho em inglês · Backup em JSON') if k=='storyforge-x' else ('Python 3.10+ · '+('python-pptx 1.0.2' if k=='decktrace' else 'JSON'))
     return head(path,n+' | AI Skill Factory',c['line'],items[k]['artwork']['og'],schema)+nav()+f"""
 <main class="wrap product" id="conteudo" style="--hue:{v['color']}">
 <a href="../../?lang={'pt' if br else 'en'}#en" class="back">{i('arrow-left')} {t('All tools','Todas as ferramentas')}</a>
@@ -212,11 +244,11 @@ def product(k):
 <div><div class="eyebrow">{i(categories[section][0])}{t(*categories[section][1:])}</div>
 <h1>{n}</h1><p>{esc(c['line'])}</p>
 <p class="money">{price(k)} <small>USD</small></p>
-<div class="actions"><a class="cta primary checkout" href="{v['url']}">{t('View on Capafy','Ver na Capafy')}{i('arrow-up-right')}</a>{cart(k)}{save(k)}</div>
+{f'<p class="prereq">{quick}</p>' if film else ''}<div class="actions"><a class="cta primary checkout" href="{v['url']}">{t('View on Capafy','Ver na Capafy')}{i('arrow-up-right')}</a>{cart(k)}{save(k)}</div>
 <small>{t('Checkout and access via Capafy. Confirm the current terms before purchasing.','Pagamento e acesso pela Capafy. Confira as condições antes da compra.')}</small>
 <div class="actions textActions">
-<a href="#requirements">{t('Check requirements','Ver requisitos')}{i('chevron-down')}</a><a href="#example">{i("play")}{t("Watch example","Ver exemplo") if film else t("Listen","Ouvir")}</a><button class="js share">{i('share-2')}{t('Share','Compartilhar')}</button></div></div></div>
-<section id="requirements" class="steps"><h2>{t('Before you buy','Antes de comprar')}</h2><ol>{features}</ol></section>
+{f'<a class="js jumpTrial" href="#try">{t("Try free sample","Testar grátis")}</a>' if film else ''}<a href="#requirements">{t('Check requirements','Ver requisitos')}{i('chevron-down')}</a><a href="#example">{i("play")}{t("Watch example","Ver exemplo") if film else t("Listen","Ouvir")}</a><button class="js share">{i('share-2')}{t('Share','Compartilhar')}</button></div></div></div>
+{sample(k)}<section id="requirements" class="steps"><h2>{t('Before you buy','Antes de comprar')}</h2><ol>{features}</ol></section>
 <section class="example" id="example"><div><div class="eyebrow">{i('layers')}{t('Example workflow','Exemplo de uso')}</div><h2>{t('How it works','Como funciona')}</h2><p>{esc(c['example'])}</p>
 {audio}<details class="transcript"><summary>{t("English transcript","Transcrição em inglês")} {i("plus")}</summary><p lang="en">{esc(transcripts[k])}</p></details>
 {f'<a class="goto" href="../../#demo">{t("Try a sample","Testar exemplo")}{i("arrow-right")}</a>' if k=="storyforge-x" else ''}

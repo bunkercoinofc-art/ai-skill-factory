@@ -244,3 +244,41 @@
   }
   body.classList.add('ready');
 })();
+
+(() => {
+  const box=document.querySelector('[data-tool].trial');
+  if(!box)return;
+  const [a,b,c]=box.querySelectorAll('input'), answer=box.querySelector('.answer');
+  const pt=document.documentElement.lang.startsWith('pt'), tr=(x,y)=>pt?y:x;
+  const download=box.querySelector('.getNotes'), tool=box.dataset.tool;
+  function render(){
+    const [x,y,z]=[a,b,c].map(f=>f.value.trim());
+    download.disabled=true;
+    if([a,b,c].some(f=>f.type==='number'&&(!f.value||!f.validity.valid))){
+      answer.textContent=tr('Use whole numbers from 1 to 999,999,999.','Use inteiros de 1 a 999.999.999.')+(tool==='decktrace'?tr(' Current sales can also be zero.',' As vendas atuais também podem ser zero.'):'');return;
+    }
+    if(!x||!y||(!z&&tool!=='decktrace')){
+      answer.textContent=tr('Complete the fields to see your result.','Preencha os campos para ver o resultado.');return;
+    }
+    if(tool==='decktrace'){
+      const change=(Number(y)-Number(x))/Number(x);
+      const rate=change.toLocaleString(pt?'pt-BR':'en-US',{style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero'});
+      answer.textContent=tr('Sales change','Variação nas vendas')+' · '+(change!==0&&Math.abs(change)<.00005?(change<0?'−':'+')+'<0.01%':rate)+'\n'+x+' → '+y+' '+tr('units','unidades')+'\n'+(z?tr('Source to verify','Fonte a conferir')+' · '+z:tr('UNKNOWN · Add the report name and period before presenting.','SEM FONTE · Inclua o relatório e o período antes de apresentar.'));
+    }else if(tool==='storyforge-x'){
+      answer.textContent=x+' · '+tr('Scene ','Cena ')+z+'\n'+(+y>+z?tr('Continuity gap. Reveal the code by scene ','Falha de continuidade. Revele a senha até a cena ')+z+tr(' or move the opening after scene ',' ou adie a abertura para depois da cena ')+y+'.':+y===+z?tr('Same scene. Show the code before the vault opens.','Mesma cena. Mostre a senha antes de abrir o cofre.'):tr('Timeline fits. The code is known from scene ','Sequência coerente. A senha é conhecida desde a cena ')+y+'.');
+    }else{
+      answer.textContent=x+' · '+(y===z?tr('Names match. Check field type and required values next.','Os nomes coincidem. Confira o tipo e os valores obrigatórios.'):tr('Name mismatch','Nomes diferentes')+'\n1. '+tr('Update the mapping','Atualize o mapeamento')+' '+y+' → '+z+'\n2. '+tr('Test a request with the new name.','Teste uma requisição com o novo nome.')+'\n3. '+tr('Check older clients before release.','Confira clientes antigos antes de publicar.'));
+    }
+    download.disabled=false;
+  }
+  box.addEventListener('input',render);
+  box.querySelector('.startOver').onclick=()=>{for(const f of [a,b,c])f.value=f.defaultValue;render();a.focus()};
+  download.onclick=()=>{
+    const rows=[document.querySelector('h1').textContent,box.querySelector('h2').textContent,'',...[a,b,c].map(f=>f.parentElement.textContent+' · '+(f.value.trim()||'—')),'',answer.textContent,'',tr('Free practice worksheet · AI Skill Factory','Ficha de prática gratuita · AI Skill Factory'),document.querySelector('link[rel=canonical]').href+'#try'];
+    const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download=tool+(pt?'-ficha':'-worksheet')+'.txt';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  render();
+  if(location.hash==='#try')box.scrollIntoView({behavior:'instant'});
+})();
