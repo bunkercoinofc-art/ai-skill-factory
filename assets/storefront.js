@@ -170,7 +170,10 @@
     if(home){
       document.documentElement.lang=pt?'pt-BR':'en';
       all('[data-pt]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=pt?el.dataset.pt:el.dataset.en});
-      all('a[href^="produtos/"]').forEach(a=>a.href=a.getAttribute('href').replace(/pt\.html$/,'')+(pt?'pt.html':''));
+      all('a[href^="produtos/"]').forEach(a=>{
+        const [route,query]=a.getAttribute('href').split('?');
+        a.setAttribute('href',route.replace(/pt\.html$/,'')+(pt?'pt.html':'')+(query?'?'+query:''));
+      });
       search.placeholder=tr('Search tools…','Buscar ferramentas…');
       search.setAttribute('aria-label',search.placeholder);
       title($('#clearSearch'),tr('Clear search','Limpar busca'));title(sort,tr('Sort tools','Ordenar'));
