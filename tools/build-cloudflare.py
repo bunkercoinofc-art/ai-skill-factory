@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OLD = "https://bunkercoinofc-art.github.io/ai-skill-factory"
 NEW = "https://ai-skill-factory.pages.dev"
-ROOT_FILES = {"index.html","privacidade.html","termos.html","robots.txt","sitemap.xml","og-image.png"}
+ROOT_FILES = {"index.html","privacidade.html","termos.html","robots.txt","sitemap.xml","og-image.png","404.html","_headers"}
 PUBLIC_DIRS = {"assets","ferramentas","links","links-ai-skill-factory","loja","posts","produtos"}
 TEXT = {".html",".css",".js",".json",".xml",".txt"}
 EXT = TEXT | {".png",".jpg",".jpeg",".webp",".svg",".ico",".woff",".woff2"}
@@ -20,7 +20,7 @@ def build():
         p=Path(name)
         if p.is_absolute() or ".." in p.parts or any(x.startswith(".") for x in p.parts): continue
         if not (name in ROOT_FILES or p.parts[0] in PUBLIC_DIRS): continue
-        if p.suffix.lower() not in EXT: continue
+        if p.suffix.lower() not in EXT and name != "_headers": continue
         src=ROOT/p
         if not src.is_file() or src.is_symlink(): raise ValueError("Unsafe source: "+name)
         files.append(p)
