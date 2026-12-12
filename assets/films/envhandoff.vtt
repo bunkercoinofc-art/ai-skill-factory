@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.605 line:84%
+It worked in staging.
+What changed?
+
+00:00:02.605 --> 00:00:05.400 line:84%
+Start with your list
+of configuration keys.
+
+00:00:05.400 --> 00:00:08.335 line:84%
+EnvHandoff compares
+your inventories offline
+
+00:00:08.335 --> 00:00:09.900 line:84%
+and flags missing keys.
+
+00:00:09.900 --> 00:00:12.620 line:84%
+Keep the secret values
+out of the handoff.
+
+00:00:12.620 --> 00:00:15.733 line:84%
+Explore EnvHandoff on Capafy.
