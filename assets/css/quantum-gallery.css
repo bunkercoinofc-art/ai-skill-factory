@@ -55,3 +55,6 @@ body #destaques .car-track{padding-block:12px 28px}
 .card:hover img[src*="/marks/"]{transform:scale(1.05)}
 .card img[src*="/marks/"]{border:none!important;background:transparent!important;width:132px!important;height:132px!important;padding:6px}
 .coin-row img[src*="/marks/"]{object-fit:contain;background:transparent;border:none!important}
+
+/* Supreme: How It Works substitui a secao legada na home (URLs /loja e pt preservados) */
+#como-comprar{display:none!important}
