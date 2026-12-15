@@ -431,3 +431,50 @@
   document.querySelector('.feature .textActions').prepend(link);
   if(location.hash==='#try')block.scrollIntoView({behavior:'instant'});
 })();
+
+// Keep a clear path from illustrative exercises to requirements and the actual product.
+(() => {
+  if(document.body.dataset.page!=='product')return;
+  const k=document.querySelector('.feature [data-cart]')?.dataset.cart;
+  const gallery={
+    "genesis-lab": "https://capafy.ai/agent/genesis-lab-agent-regression-gate/1878056776?ct=asf_web_genesis_lab_dez26",
+    "immortal": "https://capafy.ai/agent/immortal-offline-checkpoint-lab/3112872015?ct=asf_web_immortal_dez26",
+    "storyforge-x": "https://capafy.ai/agent/storyforge-x-master-edition-1-0/8110187044?ct=asf_web_storyforge_x_dez26",
+    "clipproof": "https://capafy.ai/agent/clipproof-studio-video-qa/8354944998?ct=asf_web_clipproof_dez26"
+};
+  const trial=document.getElementById('try');
+  const product=JSON.parse(document.getElementById('catalogData').textContent)[k];
+  if(!trial||!product||!product.id.startsWith('capafy-'))return;
+  const pt=document.documentElement.lang.startsWith('pt');
+  const tr=(en,br)=>pt?br:en;
+  const url=gallery[k]||product.url;
+  if(trial.classList.contains('trial')){
+    const link=trial.querySelector('a.goto');
+    if(gallery[k]&&link)link.href=url;
+    return;
+  }
+  const copy={
+    'genesis-lab':tr('Use the local Python tool to compare recorded cost, accuracy and latency on the same cases. No model calls.','Compare custo, acerto e latência nos mesmos casos com a ferramenta local em Python. Use resultados já registrados, sem chamar modelos.'),
+    'immortal':tr('Trace duplicate receipts in a local SQLite simulation. Requires Python 3.11 or later. No external actions run.','Rastreie recibos duplicados em uma simulação local com SQLite. Requer Python 3.11 ou superior. Nenhuma ação externa é executada.'),
+    'clipproof':tr('Turn your timing data into editing notes in Markdown or JSON. The Python tool reads metadata only.','Gere notas de edição em Markdown ou JSON a partir dos tempos das legendas. A ferramenta usa Python e lê apenas metadados.'),
+    'aegis-x':tr('Check a full plan against your declared rules offline with Python. No actions are executed.','Confira um plano completo com as regras que você definiu. A análise em Python é offline e não executa as ações.'),
+    'merchant-x':tr('Use local Python to build a consent review queue. No messages are sent.','Gere uma fila para revisar o consentimento em Python local. A ferramenta não envia mensagens.'),
+    'venue-replay-lab':tr('Replay fictional quotes and explore costs in an offline HTML simulation. No live trading.','Reproduza cotações fictícias e estude custos em uma simulação HTML offline. Sem operações reais.'),
+    'envhandoff':tr('Compare supplied files across environments and see missing keys in a report. No live systems are accessed.','Compare os arquivos fornecidos e veja as chaves ausentes em um relatório. Sem acesso aos ambientes em execução.'),
+    'releasenote-matrix':tr('Get separate TXT notes for customers and support from your release details. Runs offline in a browser.','Crie dois arquivos TXT com os dados da versão, um para clientes e outro para suporte. Funciona offline no navegador.'),
+    'airread-packet':tr('Create a TXT checklist of missing or duplicate ad records from your notes. Works offline without listening to audio.','Exporte uma lista em TXT com registros ausentes ou duplicados. A análise offline usa suas anotações, sem ouvir o áudio.'),
+    'sewrelease-gate':tr('Compare your file list with the formats promised and export a TXT checklist. The tool does not open PDFs.','Compare os formatos anunciados com sua lista de arquivos e exporte as diferenças em TXT. A ferramenta não abre PDFs.'),
+    'catalogshot':tr('Check local photos against listing requirements using Python 3. The original images stay intact.','Confira as fotos locais com os requisitos da loja usando Python 3. Os originais ficam intactos.'),
+    'hookroute-preflight':tr('Compare offline route examples with the expected methods using Python 3.9 or later. No live requests.','Compare exemplos de rotas com os métodos esperados em Python 3.9 ou superior. Nenhuma requisição real é enviada.')
+  };
+  if(!copy[k]||trial.querySelector('.nextStep'))return;
+  const bar=document.createElement('div');bar.className='nextStep';
+  const body=document.createElement('div'),label=document.createElement('strong'),desc=document.createElement('p');
+  label.textContent=tr('What you get with ','O que você recebe com ')+product.name;
+  desc.textContent=copy[k];body.append(label,desc);
+  const actions=document.createElement('div'),offer=document.createElement('a'),limits=document.createElement('a');
+  offer.href=url;offer.className='nextOffer';
+  offer.textContent=tr('View on Capafy · US$','Ver na Capafy · US$ ')+product.price;
+  limits.href='#requirements';limits.textContent=tr('Check requirements','Conferir requisitos');
+  actions.append(offer,limits);bar.append(body,actions);trial.append(bar);
+})();
