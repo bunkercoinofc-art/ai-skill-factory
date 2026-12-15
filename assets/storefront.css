@@ -423,3 +423,11 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 .practice button{font-size:.95rem;color:var(--link);min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .practice input:focus-visible,.practice select:focus-visible,.practice button:focus-visible{outline:2px solid var(--link);outline-offset:4px}
 @media(max-width:740px){.practice{grid-template-columns:minmax(0,1fr);gap:18px}.feature .textActions{flex-wrap:wrap;gap:12px 19px}}
+
+.practice .nextStep{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 32px;background:var(--surface);padding:clamp(17px,3vw,30px);border:1px solid var(--line);border-radius:18px}
+.nextStep p{margin:7px 0 0}.practice .nextStep strong{color:var(--text);font-size:1.07rem}
+.nextStep a{display:flex;min-height:45px;align-items:center;justify-content:center;font-size:.96rem;font-weight:630;color:var(--link);text-align:center}
+.nextStep .nextOffer{background:#275ccb;color:white;padding:10px 17px;border-radius:12px}
+.nextStep a:hover{text-decoration:underline;text-underline-offset:4px}
+.nextStep a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media(max-width:760px){.practice .nextStep{grid-template-columns:minmax(0,1fr);padding-bottom:7px;gap:16px}}
