@@ -81,7 +81,7 @@
       const p=db[k],row=node('div','','bagline'), info=node('div'),heading=node('h3');
       subtotal[p.br?'BRL':'USD']+=p.price;
       heading.append(link(path(k),p.name));
-      info.append(heading,link(pt&&!p.br?p.url.replace('capafy.ai/agent/','capafy.ai/pt/agent/'):p.url,money(k)+' · '+(p.br?'Hotmart':'Capafy')+' →','buy'));
+      info.append(heading,link(p.url,money(k)+' · '+(p.br?'Hotmart':'Capafy')+' →','buy'));
       const remove=node('button','×','sq');
       remove.dataset.remove=k;title(remove,tr('Remove ','Remover ')+p.name);
       remove.onclick=()=>{cart.delete(k);saveCart();renderBag();(area.querySelector('button')||modal.querySelector('[data-close]')).focus()};
@@ -241,7 +241,6 @@
     locale(pt?'pt':'en');
     if(pt){
       all('a[href^="../../#"],a[href="../../"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace('../../','../../?lang=pt')));
-      all('a[href^="https://capafy.ai/agent/"]').forEach(a=>a.href=a.href.replace('capafy.ai/agent/','capafy.ai/pt/agent/'));
     }
     saved.onclick=()=>location.assign(root+'?saved=1&lang='+(pt?'pt':'en')+'#en');
     $('.share').onclick=async()=>{
