@@ -407,3 +407,19 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 .board{padding:24px 0}.shotPanel{padding:16px}.shotButtons .cta{flex:auto;padding:10px 12px}
 }
 .board .shotReference{display:inline-flex;margin-top:8px;font-size:14px;min-height:44px}
+
+
+/* Illustrative product exercises */
+.practice{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,74px);padding:clamp(28px,5vw,60px) 0;border-bottom:1px solid var(--line)}
+.practice h2{margin:9px 0 14px;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.035em}
+.practice strong{font-size:.91rem;color:var(--link)}
+.practice p{font-size:1rem;color:var(--sub);line-height:1.6}
+.practiceTask{padding:clamp(17px,3.4vw,33px);border:1px solid var(--line);border-radius:20px;background:var(--surface);min-width:0}
+.practice label{display:flex;gap:5px;justify-content:space-between;flex-wrap:wrap;font-weight:600}
+.practice b{color:var(--link);font-variant-numeric:tabular-nums}
+.practice input,.practice select{display:block;min-height:46px;width:100%;font-size:1rem;margin:10px 0;accent-color:var(--ring)}
+.practice select{border:1px solid var(--muted);border-radius:10px;background:var(--control);padding:9px;color:var(--text)}
+.practice .practiceResult{padding:14px 0 8px;border-top:1px solid var(--line);min-height:5em;color:var(--text)}
+.practice button{font-size:.95rem;color:var(--link);min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.practice input:focus-visible,.practice select:focus-visible,.practice button:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+@media(max-width:740px){.practice{grid-template-columns:minmax(0,1fr);gap:18px}.feature .textActions{flex-wrap:wrap;gap:12px 19px}}

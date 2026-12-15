@@ -81,7 +81,7 @@
       const p=db[k],row=node('div','','bagline'), info=node('div'),heading=node('h3');
       subtotal[p.br?'BRL':'USD']+=p.price;
       heading.append(link(path(k),p.name));
-      info.append(heading,link(p.url,money(k)+' · '+(p.br?'Hotmart':'Capafy')+' →','buy'));
+      info.append(heading,link(pt&&!p.br?p.url.replace('capafy.ai/agent/','capafy.ai/pt/agent/'):p.url,money(k)+' · '+(p.br?'Hotmart':'Capafy')+' →','buy'));
       const remove=node('button','×','sq');
       remove.dataset.remove=k;title(remove,tr('Remove ','Remover ')+p.name);
       remove.onclick=()=>{cart.delete(k);saveCart();renderBag();(area.querySelector('button')||modal.querySelector('[data-close]')).focus()};
@@ -169,6 +169,10 @@
     pt=lang==='pt';
     if(home){
       document.documentElement.lang=pt?'pt-BR':'en';
+      document.title=tr('AI Skill Factory | Tools for creators and developers','AI Skill Factory | Ferramentas para criação e desenvolvimento');
+      const hub=$('#instagramHub');
+      if(hub)hub.href='links-ai-skill-factory/?lang='+lang;
+      $('#storeNav').setAttribute('aria-label',tr('Main','Principal'));
       all('[data-pt]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=pt?el.dataset.pt:el.dataset.en});
       all('a[href^="produtos/"]').forEach(a=>{
         const [route,query]=a.getAttribute('href').split('?');
@@ -235,6 +239,10 @@
     modal.addEventListener('close',()=>{if(location.hash==='#cart')history.replaceState(null,'',location.pathname+location.search)});
   }else{
     locale(pt?'pt':'en');
+    if(pt){
+      all('a[href^="../../#"],a[href="../../"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace('../../','../../?lang=pt')));
+      all('a[href^="https://capafy.ai/agent/"]').forEach(a=>a.href=a.href.replace('capafy.ai/agent/','capafy.ai/pt/agent/'));
+    }
     saved.onclick=()=>location.assign(root+'?saved=1&lang='+(pt?'pt':'en')+'#en');
     $('.share').onclick=async()=>{
       const url=$('link[rel=canonical]').href;
@@ -315,4 +323,112 @@
   };
   render();
   if(location.hash==='#try')box.scrollIntoView({behavior:'instant'});
+})();
+
+
+// Each practice case only changes an illustrative, in-page example.
+(() => {
+  if (document.body.dataset.page !== 'product' || document.getElementById('try')) return;
+  const pt = document.documentElement.lang.startsWith('pt');
+  const tr = (en, br) => pt ? br : en;
+  const item = document.querySelector('.feature [data-cart]')?.dataset.cart;
+  const examples = {
+    'genesis-lab': [
+      tr('Would you approve this model?', 'Você aprovaria este modelo?'),
+      tr('Cost falls from $0.04 to $0.03 per run. Recorded p95 latency rises from 380 to 525 ms. Change the limit to check the time criterion.','O custo cai de US$ 0,04 para US$ 0,03 por execução. A latência p95 registrada sobe de 380 para 525 ms. Ajuste o limite para testar o critério de tempo.'),
+      tr('Latency limit','Limite de latência'),[350,650,450,5,'ms'],
+      v=>v<525?tr('Over the limit by ','Acima do limite em ')+(525-v)+' ms.':tr('Within the time limit. Check cost and accuracy separately.','Dentro do limite de tempo. Confira o custo e os acertos separadamente.')],
+    'clipproof': [
+      tr('Do the captions overlap?', 'As legendas se sobrepõem?'),
+      tr('The first caption ends at 5 seconds. Move the second caption to see where the overlap disappears.','A primeira legenda termina aos 5 segundos. Mude a entrada da segunda e veja quando a sobreposição desaparece.'),
+      tr('Second caption starts at','Início da segunda legenda'),[2,7,4,1,'s'],
+      v=>v===5?tr('Clean transition at 5 s.','Troca sem sobreposição aos 5 s.'):(v<5?tr('Overlap of ','Sobreposição de '):tr('Gap of ','Intervalo de '))+Math.abs(5-v)+' s.'],
+    'catalogshot': [
+      tr('Will the crop fit?', 'O corte tem pixels suficientes?'),
+      tr('You need 1080 × 1350 px. Keep a width of 2400 px and vary the source height to test a 4:5 crop.','A loja pede 1080 × 1350 px. Mantenha a largura de 2400 px e altere a altura da imagem de origem para testar um corte 4:5.'),
+      tr('Original height','Altura original'),[750,2000,1000,50,'px'],
+      v=>v*.8+' × '+v+' px. '+(v>=1350?tr('Enough pixels for this listing.','Atende às dimensões da loja.'):tr('Choose a larger original.','Escolha um original maior.'))],
+    'venue-replay-lab': [
+      tr('What remains after costs?','Quanto sobra após os custos?'),
+      tr('Fictional simulation. The spread is 20 cents and fees cost 5. Vary the slippage. Other costs are excluded.','Simulação fictícia. A diferença é de 20 centavos e as taxas somam 5. Varie o deslizamento. Outros custos ficam de fora.'),
+      tr('Slippage','Deslizamento'),[0,20,2,1,'¢'],
+      v=>'20 − 5 − '+v+' = '+(15-v)+' ¢. '+tr('Illustration only. No trades or actual returns.','Só uma simulação, sem ordens nem retorno real.')],
+    'immortal':[
+      tr('Should you retry the task?','Vale repetir a tarefa?'),
+      tr('Receipt R17 appears twice. The next step has no confirmed outcome. Choose how to handle the uncertainty.','O recibo R17 aparece duas vezes. Falta a confirmação da próxima etapa. Escolha como lidar com a dúvida.'),
+      tr('Next action','Próxima ação'),[tr('Retry immediately','Repetir agora'),tr('Inspect the record','Ver o registro')],
+      [tr('The second receipt does not prove failure. A retry could duplicate work.','O segundo recibo não comprova falha. Repetir pode duplicar o trabalho.'),tr('Check what was accepted. Keep the next step unconfirmed until you have evidence.','Confira o que foi aceito. Mantenha a próxima etapa como incerta até ter evidência.')]],
+    'aegis-x':[
+      tr('Which row needs review?','Qual linha precisa de revisão?'),
+      tr('The folder allows read access only. Choose the action in row 07.','A pasta permite apenas leitura. Escolha a ação da linha 07.'),
+      tr('Row 07','Linha 07'),[tr('Write a file','Gravar arquivo'),tr('Read a file','Ler arquivo')],
+      [tr('Mismatch. Writing exceeds the declared permission. Review row 07.','Conflito. A gravação excede a permissão declarada. Revise a linha 07.'),tr('Reading matches the rule. No files were accessed.','A leitura está de acordo com a regra. Nenhum arquivo foi acessado.')]],
+    'merchant-x':[
+      tr('Who goes to review?','Quem segue para revisão?'),
+      tr('Contact A opted out. B has verified consent and no recorded opt-out. Choose a record to check.','O contato A pediu para sair. B tem consentimento verificado e nenhuma recusa registrada. Escolha um registro.'),
+      tr('Contact','Contato'),['A','B'],
+      [tr('Exclude A from the review queue. Honor the opt-out.','Retire A da fila de revisão. Respeite o pedido de saída.'),tr('B can go to human review. No message is sent.','B pode passar por revisão humana. Nenhuma mensagem é enviada.')]],
+    'releasenote-matrix':[
+      tr('Who owns the rollback?','Quem coordena a reversão?'),
+      tr('The import format changed. Your notes already describe how to restore the previous version. What would you add?','O formato de importação mudou. As notas já explicam como voltar à versão anterior. O que falta incluir?'),
+      tr('Select a detail','Escolha um detalhe'),[tr('File format','Formato do arquivo'),tr('Person responsible','Responsável')],
+      [tr('This explains the change but leaves support without an owner.','Isso explica a mudança, mas o suporte ainda não sabe quem acionar.'),tr('The support team now knows whom to contact. Keep migration steps in the customer notes.','O suporte agora sabe quem acionar. Inclua os passos de migração nas notas ao cliente.')]],
+    'envhandoff':[
+      tr('Where is the key missing?','Onde falta a chave?'),
+      tr('The schema requires REGION in each environment. Development and staging list it. Production omits it.','O esquema exige REGION em todos os ambientes. Desenvolvimento e homologação listam a chave. Produção omite a entrada.'),
+      tr('Inventory','Inventário'),[tr('Staging','Homologação'),tr('Production','Produção')],
+      [tr('REGION is listed here. No value is needed for this check.','REGION está na lista. Não é preciso informar o valor.'),tr('REGION is missing from the supplied list. Confirm with the owner before changing anything.','Falta REGION na lista recebida. Confirme com o responsável antes de mudar algo.')]],
+    'hookroute-preflight':[
+      tr('Right route, wrong method?','Rota certa, método errado?'),
+      tr('The local rule expects POST on /notify. Change the method in this synthetic case. No request is sent.','A regra local espera POST em /notify. Mude o método no caso fictício. Nenhuma requisição será enviada.'),
+      tr('Request method','Método'),['GET','POST'],
+      [tr('The route matches, but the method does not. Check the sample.','A rota coincide, mas o método diverge. Revise o exemplo.'),tr('Both match. Status and media type still need checking.','Ambos coincidem. Ainda falta conferir o status e o tipo de mídia.')]],
+    'airread-packet':[
+      tr('Is the episode log complete?','O registro do episódio está completo?'),
+      tr('Episode 18 has a booked mid-roll ad. Choose which notes to share with the producer.','Há um anúncio reservado para o meio do episódio 18. Escolha a anotação para o produtor.'),
+      tr('Evidence','Evidência'),[tr('Episode link','Link do episódio'),tr('Link and 12:00','Link e 12:00')],
+      [tr('The time is missing. Ask the producer to check the recording.','Falta o horário. Peça ao produtor que confira a gravação.'),tr('The timestamp is documented. A person still needs to verify the audio.','A marca de tempo está registrada. Uma pessoa ainda precisa conferir o áudio.')]],
+    'sewrelease-gate':[
+      tr('Is the pattern bundle complete?','O pacote do molde está completo?'),
+      tr('You promised size M on A4 and US Letter paper. Choose the list of files to check.','Você prometeu o tamanho M nos formatos A4 e Carta dos EUA. Escolha a lista para conferir.'),
+      tr('Formats listed','Formatos na lista'),['A4',tr('A4 and US Letter','A4 e Carta')],
+      [tr('US Letter is missing from the list. Check the bundle.','Falta o formato Carta na lista. Confira o pacote.'),tr('Both formats are listed. The PDFs still need a visual check.','Os dois formatos constam na lista. Ainda falta revisar o conteúdo dos PDFs.')]]
+  };
+  const data=examples[item];
+  if(!data) return;
+  const [question,intro,label,options,answer]=data;
+  const range=typeof answer==='function';
+  function make(tag,text,cls){
+    const n=document.createElement(tag);
+    if(text) n.textContent=text;
+    if(cls) n.className=cls;
+    return n;
+  }
+  const block=make('section','','practice');
+  block.id='try';block.setAttribute('aria-labelledby','practiceTitle');
+  const heading=make('h2',question);heading.id='practiceTitle';
+  const copy=make('div'), act=make('div','','practiceTask');
+  copy.append(make('strong',tr('Illustrative example','Exemplo ilustrativo')),heading,make('p',intro));
+  const caption=make('label',label), result=make('p','','practiceResult');
+  caption.htmlFor='practiceInput';result.setAttribute('role','status');
+  const control=make(range?'input':'select');control.id='practiceInput';
+  const value=make('b');caption.append(value);
+  if(range){
+    const [min,max,start,step]=options;
+    Object.assign(control,{type:'range',min,max,step,value:start});
+  }else options.forEach((s,i)=>control.add(new Option(s,i)));
+  function update(){
+    const v=Number(control.value);
+    if(range){value.textContent=v+' '+options[4];control.setAttribute('aria-valuetext',value.textContent)}
+    result.textContent=range?answer(v):answer[v];
+  }
+  control.addEventListener('input',update);control.addEventListener('change',update);update();
+  let reset=make('button',tr('Reset example','Reiniciar exemplo'));
+  reset.type='button';reset.onclick=()=>{control.value=range?options[2]:0;update();control.focus()};
+  act.append(caption,control,result,reset);
+  block.append(copy,act);
+  document.getElementById('requirements').before(block);
+  let link=make('a',tr('Try the example','Testar exemplo'));link.href='#try';
+  document.querySelector('.feature .textActions').prepend(link);
+  if(location.hash==='#try')block.scrollIntoView({behavior:'instant'});
 })();
