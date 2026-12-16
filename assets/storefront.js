@@ -1,5 +1,34 @@
 'use strict';
 (() => {
+  const campaigns={
+    "genesis-lab": "https://capafy.ai/agent/genesis-lab-agent-regression-gate/1878056776?ct=asf_web_genesis_lab_dez26",
+    "immortal": "https://capafy.ai/agent/immortal-offline-checkpoint-lab/3112872015?ct=asf_web_immortal_dez26",
+    "storyforge-x": "https://capafy.ai/agent/storyforge-x-master-edition-1-0/8110187044?ct=asf_web_storyforge_x_dez26",
+    "clipproof": "https://capafy.ai/agent/clipproof-studio-video-qa/8354944998?ct=asf_web_clipproof_dez26"
+};
+  // Only decorate known Capafy destinations. Never forward query strings from visitors.
+  const catalog=JSON.parse(document.getElementById('catalogData').textContent);
+  const byPath=new Map();
+  for(const [slug,listing] of Object.entries(campaigns)){
+    const target=new URL(listing);
+    const product=catalog[slug];
+    if(!product || product.id!=='capafy-'+target.pathname.split('/').pop())continue;
+    if(product.url!==target.origin+target.pathname+'/open')continue;
+    byPath.set(product.url,target);
+  }
+  function tagOffer(link){
+    const original=new URL(link.href);
+    const target=byPath.get(original.origin+original.pathname);
+    if(!target || original.searchParams.has('ct'))return;
+    if(link.classList.contains('goto')){
+      link.href=target.href;
+    }else{
+      // Keep the direct purchase route and existing parameters in checkout and cart.
+      original.searchParams.set('ct',target.searchParams.get('ct'));
+      link.href=original.href;
+    }
+  }
+(() => {
   const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)];
   const body=document.body, home=body.dataset.page==='home', root=body.dataset.root;
   const db=JSON.parse($('#catalogData').textContent);
@@ -19,7 +48,7 @@
   const path=k=>root+'produtos/'+k+'/'+(pt?'pt.html':'');
   const title=(node,s)=>{node.title=s;node.setAttribute('aria-label',s)};
   const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
-  const link=(url,s,cls)=>{const a=node('a',s,cls);a.href=url;return a};
+  const link=(url,s,cls)=>{const a=node('a',s,cls);a.href=url;if(cls==='buy')tagOffer(a);return a};
   function picture(k){
     const img=node('img');img.alt='';
     img.src=root+(db[k].br?'assets/brand/favicon-64.png':'assets/products/marks/'+k+'.webp');
@@ -244,7 +273,8 @@
     }
     saved.onclick=()=>location.assign(root+'?saved=1&lang='+(pt?'pt':'en')+'#en');
     $('.share').onclick=async()=>{
-      const url=$('link[rel=canonical]').href;
+      const section=['#try','#storyboard'].includes(location.hash)&&document.getElementById(location.hash.slice(1))?location.hash:'';
+      const url=$('link[rel=canonical]').href+section;
       if(navigator.share)try{await navigator.share({url,title:document.title});return}catch(e){if(e.name==='AbortError')return}
       await copyText(url);
     };
@@ -434,25 +464,16 @@
 
 // Keep a clear path from illustrative exercises to requirements and the actual product.
 (() => {
+  document.querySelectorAll('a.checkout[href], a.goto[href]').forEach(tagOffer);
   if(document.body.dataset.page!=='product')return;
   const k=document.querySelector('.feature [data-cart]')?.dataset.cart;
-  const gallery={
-    "genesis-lab": "https://capafy.ai/agent/genesis-lab-agent-regression-gate/1878056776?ct=asf_web_genesis_lab_dez26",
-    "immortal": "https://capafy.ai/agent/immortal-offline-checkpoint-lab/3112872015?ct=asf_web_immortal_dez26",
-    "storyforge-x": "https://capafy.ai/agent/storyforge-x-master-edition-1-0/8110187044?ct=asf_web_storyforge_x_dez26",
-    "clipproof": "https://capafy.ai/agent/clipproof-studio-video-qa/8354944998?ct=asf_web_clipproof_dez26"
-};
   const trial=document.getElementById('try');
-  const product=JSON.parse(document.getElementById('catalogData').textContent)[k];
+  const product=catalog[k];
   if(!trial||!product||!product.id.startsWith('capafy-'))return;
   const pt=document.documentElement.lang.startsWith('pt');
   const tr=(en,br)=>pt?br:en;
-  const url=gallery[k]||product.url;
-  if(trial.classList.contains('trial')){
-    const link=trial.querySelector('a.goto');
-    if(gallery[k]&&link)link.href=url;
-    return;
-  }
+  const url=byPath.get(product.url)?.href||product.url;
+  if(trial.classList.contains('trial'))return;
   const copy={
     'genesis-lab':tr('Use the local Python tool to compare recorded cost, accuracy and latency on the same cases. No model calls.','Compare custo, acerto e latência nos mesmos casos com a ferramenta local em Python. Use resultados já registrados, sem chamar modelos.'),
     'immortal':tr('Trace duplicate receipts in a local SQLite simulation. Requires Python 3.11 or later. No external actions run.','Rastreie recibos duplicados em uma simulação local com SQLite. Requer Python 3.11 ou superior. Nenhuma ação externa é executada.'),
@@ -477,4 +498,5 @@
   offer.textContent=tr('View on Capafy · US$','Ver na Capafy · US$ ')+product.price;
   limits.href='#requirements';limits.textContent=tr('Check requirements','Conferir requisitos');
   actions.append(offer,limits);bar.append(body,actions);trial.append(bar);
+})();
 })();
