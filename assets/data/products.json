@@ -14,9 +14,9 @@
    ],
    "collection": null,
    "artwork": {
-    "card": "assets/products/quotesplice.webp",
-    "detail": "assets/products/quotesplice.webp",
-    "og": "https://ai-skill-factory.pages.dev/assets/products/quotesplice.webp"
+    "card": "assets/products/quotesplice.svg",
+    "detail": "assets/products/quotesplice.svg",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/quotesplice.svg"
    },
    "description": {
     "en": "Search your SRT captions for a phrase and cut that exact moment from your MP4, with a synchronized SRT."
@@ -51,9 +51,9 @@
    ],
    "collection": null,
    "artwork": {
-    "card": "assets/products/shelfmotion.webp",
-    "detail": "assets/products/shelfmotion.webp",
-    "og": "https://ai-skill-factory.pages.dev/assets/products/shelfmotion.webp"
+    "card": "assets/products/shelfmotion.svg",
+    "detail": "assets/products/shelfmotion.svg",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/shelfmotion.svg"
    },
    "description": {
     "en": "Turn three product photos into two silent 15-second vertical videos so you can compare two openings."
@@ -88,9 +88,9 @@
    ],
    "collection": null,
    "artwork": {
-    "card": "assets/products/vitrabloom.webp",
-    "detail": "assets/products/vitrabloom.webp",
-    "og": "https://ai-skill-factory.pages.dev/assets/products/vitrabloom.webp"
+    "card": "assets/products/vitrabloom.svg",
+    "detail": "assets/products/vitrabloom.svg",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/vitrabloom.svg"
    },
    "description": {
     "en": "Design a botanical coloring book with 1-12 printable pages in one PDF, plus an SVG for every page."
