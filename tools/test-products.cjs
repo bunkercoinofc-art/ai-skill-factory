@@ -244,7 +244,8 @@ async function checkProduct(p, product, pt) {
   assert.ok(urls.length, 'Checkout link not visible for ' + slug);
   for (const href of urls) {
     const destination = new URL(href);
-    assert.equal(destination.origin + destination.pathname, capafy.purchaseUrl);
+    assert.equal(destination.origin + destination.pathname, new URL(capafy.purchaseUrl).origin + new URL(capafy.purchaseUrl).pathname);
+    assert.equal(destination.search, new URL(capafy.purchaseUrl).search);
     assert.equal(destination.protocol, 'https:');
     assert.equal(destination.hostname, 'capafy.ai');
   }
@@ -263,7 +264,7 @@ async function bag(p, product) {
   const remove = dialog.locator('[data-remove="' + slug + '"]');
   assert.equal(await remove.count(), 1);
   assert.ok((await dialog.locator('a.buy:visible').evaluateAll(list =>
-    list.map(a => a.origin + a.pathname))).includes(capafy.purchaseUrl));
+    list.map(a => a.origin + a.pathname + a.search))).includes(capafy.purchaseUrl));
   await p.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});
   await p.reload();
@@ -373,7 +374,7 @@ async function fallback(browser) {
   fs.mkdirSync(reportDir,{recursive:true});
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
   try {
-    assert.equal(slugs.length,15,'Review product coverage when changing catalog size');
+    assert.equal(slugs.length,18,'Review product coverage when changing catalog size');
     assert.equal(new Set(slugs).size,slugs.length);
     for (const width of widths) await suite(browser,width);
     await fallback(browser);

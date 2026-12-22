@@ -17,13 +17,13 @@ def data(obj):
 products=read('products.json')['products']
 copy=read('copy.json')
 transcripts=read('transcripts.json')
-names='STORYFORGE X|EnvHandoff|ReleaseNote Matrix|AirRead Packet|SewRelease Gate|ContractBridge|HookRoute Preflight|DeckTrace Studio|CatalogShot Studio|ClipProof Studio|IMMORTAL|MERCHANT X|GENESIS LAB|AEGIS X|Venue Replay Lab'.split('|')
-slugs='storyforge-x envhandoff releasenote-matrix airread-packet sewrelease-gate contractbridge hookroute-preflight decktrace catalogshot clipproof immortal merchant-x genesis-lab aegis-x venue-replay-lab'.split()
-colors='3176f5 10c9ae 837af7 23c591 ec7c67 238bf7 8248f0 ba4bcc ec9127 189ed6 f01552 0cb783 b39ae7 70bdef f3943c'.split()
+names='QuoteSplice|ShelfMotion|VitraBloom|STORYFORGE X|EnvHandoff|ReleaseNote Matrix|AirRead Packet|SewRelease Gate|ContractBridge|HookRoute Preflight|DeckTrace Studio|CatalogShot Studio|ClipProof Studio|IMMORTAL|MERCHANT X|GENESIS LAB|AEGIS X|Venue Replay Lab'.split('|')
+slugs='quotesplice shelfmotion vitrabloom storyforge-x envhandoff releasenote-matrix airread-packet sewrelease-gate contractbridge hookroute-preflight decktrace catalogshot clipproof immortal merchant-x genesis-lab aegis-x venue-replay-lab'.split()
+colors='7c5cff 2fbf9b e08a3c 3176f5 10c9ae 837af7 23c591 ec7c67 238bf7 8248f0 ba4bcc ec9127 189ed6 f01552 0cb783 b39ae7 70bdef f3943c'.split()
 items={p['slug']:p for p in products}
-assert len(products)==15 and set(slugs)==set(copy)==set(items)
+assert len(products)==18 and set(slugs)==set(copy)==set(items)
 categories={'all':('grid-2x2','All tools','Todas'),'media':('clapperboard','Content & media','Criação e mídia'),'dev':('code-xml','Development','Desenvolvimento'),'ops':('workflow','Operations','Operações'),'research':('flask-conical','Research','Pesquisa'),'black':('gem','Black Edition','Black Edition')}
-order='storyforge-x contractbridge decktrace catalogshot envhandoff hookroute-preflight clipproof releasenote-matrix airread-packet sewrelease-gate immortal merchant-x genesis-lab aegis-x venue-replay-lab'.split()
+order='quotesplice shelfmotion vitrabloom storyforge-x contractbridge decktrace catalogshot envhandoff hookroute-preflight clipproof releasenote-matrix airread-packet sewrelease-gate immortal merchant-x genesis-lab aegis-x venue-replay-lab'.split()
 assert sorted(order)==sorted(slugs)
 catalog={}
 for k,n,c in zip(slugs,names,colors):
@@ -31,7 +31,7 @@ for k,n,c in zip(slugs,names,colors):
     href=item['capafy']['purchaseUrl']
     price=item['price']['amount']
     assert item['price']['currency']=='USD' and price>0
-    assert urlparse(href).netloc=='capafy.ai' and href.endswith('/'+item['id']+'/open') and href.startswith('https:')
+    assert urlparse(href).netloc=='capafy.ai' and urlparse(href).path.endswith('/'+item['id']) and '?ct=asf_web_' in href and href.startswith('https:')
     assert (ROOT/f'assets/products/marks/{k}.webp').is_file()
     catalog[k]=dict(name=n,price=price,id='capafy-'+item['id'],url=href,color='#'+c,cat=copy[k]['category'],black=bool(item['collection']))
 # Preserve bag entries from the Brazilian storefront without merging currencies.
@@ -125,7 +125,7 @@ def card(k):
 {save(k)}{'<small class="edition">'+i('gem')+' Black Edition</small>' if v['black'] else ''}</div>
 <div class="copy"><div class="row"><h3><a class="product-name-link" href="{detail(k)}">{n}</a></h3><b>{price(k)}</b></div>
 <p>{t(c['en']['line'],c['pt']['line'])}</p>
-<div class="actions"><a href="{detail(k)}" class="view">{t('View tool','Ver detalhes')} {i('arrow-right')}</a>{cart(k)}</div>
+<div class="actions"><a href="{detail(k)}" class="view">{t('View tool','Ver detalhes')} {i('arrow-right')}</a><a href="{v['url']}" class="view primary"><span data-pt="Comprar na Capafy · {price(k)}">Buy on Capafy · {price(k)}</span></a>{cart(k)}</div>
 <button data-compare="{k}" aria-pressed="false" class="compare js">{i('scale')} {t('Compare','Comparar')}</button></div></article>"""
 def hero():
     return f"""<section class="hero" aria-labelledby="headline">
@@ -149,7 +149,7 @@ def social_links():
 def grid():
     buttons=''.join(f'<button data-category="{key}" aria-pressed="{str(key=="all").lower()}">{i(icon)}{t(a,b)}</button>' for key,(icon,a,b) in categories.items())
     return f"""<section class="wrap catalog" id="en" aria-labelledby="listTitle"><div id="toolbar">
-<div class="row heading"><h2 id="listTitle">{t('Tool catalog','Catálogo')} <span id="count" aria-live="polite">15</span></h2>
+<div class="row heading"><h2 id="listTitle">{t('Tool catalog','Catálogo')} <span id="count" aria-live="polite">18</span></h2>
 <div class="searchbox js"><div class="search">{i('search')}<input id="searchInput" type="search" maxlength="100" autocomplete="off" aria-label="Search tools" placeholder="Search tools…"><button type="button" aria-label="Clear search" id="clearSearch" hidden>{i('x')}</button></div>
 <label class="sort">{i('arrow-up-down')}<select id="sort" aria-label="Sort tools"><option value="featured" data-pt="Destaques">Featured</option><option value="low" data-pt="Menor preço">Price ↑</option><option value="high" data-pt="Maior preço">Price ↓</option><option value="alpha">A–Z</option></select></label></div></div>
 <div class="categories js">{buttons}</div>
@@ -266,7 +266,7 @@ def product(k):
     trial=k in ('contractbridge','decktrace','storyforge-x')
     if trial or k in ('catalogshot','clipproof','envhandoff'):
         film=f"""<div class="film"><video controls playsinline preload="none" poster="../../assets/films/{k}.jpg" aria-label="{n} · English"><source src="../../assets/films/{k}.mp4" type="video/mp4"><track kind="captions" label="English" src="../../assets/films/{k}.vtt" srclang="en"></video></div>"""
-    audio=f'<audio lang="en" aria-label="{n} · English" controls preload="none" src="../../assets/audio/{k}.mp3"></audio>' if not film else ''
+    audio=f'<audio lang="en" aria-label="{n} · English" controls preload="none" src="../../assets/audio/{k}.mp3"></audio>' if not film and (ROOT/f'assets/audio/{k}.mp3').is_file() else ''
     quick=t('English workspace · JSON backups','Área de trabalho em inglês · Backup em JSON') if k=='storyforge-x' else ('Python 3.10+ · '+('python-pptx 1.0.2' if k=='decktrace' else 'JSON'))
     return head(path,n+' | AI Skill Factory',c['line'],items[k]['artwork']['og'],schema)+nav()+f"""
 <main class="wrap product" id="conteudo" style="--hue:{v['color']}">
@@ -289,7 +289,7 @@ def product(k):
 <section class="more"><h2>{t('More tools','Outras ferramentas')}</h2><div class="grid">{''.join(card(j) for j in related)}</div></section>
 </main>"""+end()
 def bio(black):
-    keys=order[10:] if black else ['storyforge-x','decktrace','contractbridge','airread-packet','sewrelease-gate','catalogshot','releasenote-matrix','merchant-x','clipproof','hookroute-preflight','venue-replay-lab','envhandoff']
+    keys=order[13:] if black else ['quotesplice','shelfmotion','vitrabloom','storyforge-x','decktrace','contractbridge','airread-packet','sewrelease-gate','catalogshot','releasenote-matrix','merchant-x','clipproof','hookroute-preflight','venue-replay-lab','envhandoff']
     title='Black Edition' if black else 'AI Skill Factory'
     links=''
     for idx,k in enumerate(keys):
@@ -302,7 +302,7 @@ def bio(black):
 <p>Prices in USD · Checkout on Capafy</p>
 {'' if black else '<a class="cta primary" href="../produtos/storyforge-x/?ref=ig_studio#storyboard">Create a storyboard · Free</a><a class="cta" href="../produtos/storyforge-x/?ref=ig_sample#try">Try the free story worksheet</a>'}
 <div class="bioItems">{links}</div>
-<a class="cta primary" href="../?lang=en&amp;utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=tool_examples&amp;utm_content=bio_catalog#en">Explore all 15 tools {i('arrow-right')}</a>
+<a class="cta primary" href="../?lang=en&amp;utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=tool_examples&amp;utm_content=bio_catalog#en">Explore all 18 tools {i('arrow-right')}</a>
 {f'<a class="cta" href="../#demo">{i("play")} Try the story demo</a>' if black else ''}
 <p><a href="../#conta">My orders</a> · <a href="../loja/">Loja Brasil</a> · <a href="../#suporte">Support</a></p>
 <p><a href="https://www.instagram.com/{ig}/">@{ig}</a> · <a href="https://www.tiktok.com/@skillfactoryai">TikTok</a></p></main></body></html>"""
@@ -310,7 +310,7 @@ page='home'
 pre=''
 br=False
 listing={'@context':'https://schema.org','@type':'ItemList','itemListElement':[{'@type':'ListItem','position':j,'url':BASE+detail(k),'name':catalog[k]['name']} for j,k in enumerate(order,1)]}
-home=head('','AI Skill Factory | Tools for creators and developers','Explore 15 digital tools for presentations, API development, video and workflows. Compare requirements, try a story demo and see prices in USD.',schema=listing)
+home=head('','AI Skill Factory | Tools for creators and developers','Explore 18 digital tools for presentations, API development, video and workflows. Compare requirements, try a story demo and see prices in USD.',schema=listing)
 write('index.html',home+nav()+'<main id="conteudo">'+hero()+social_links()+grid()+extra()+'</main>'+end())
 page='bio'
 pre='../'

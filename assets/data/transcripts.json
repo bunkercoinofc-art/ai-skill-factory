@@ -1,4 +1,7 @@
 {
+  "quotesplice": "Find the quote. Cut the clip. QuoteSplice searches your SRT captions for the phrase, cuts that exact moment from the MP4, and gives you the clip with a synced SRT. It does not transcribe: it uses the captions you already have. Find QuoteSplice on Capafy.",
+  "shelfmotion": "Three photos in. Product video out. ShelfMotion turns three product photos into two vertical 15-second videos. The videos are silent, so you add your own audio and style on top. Find ShelfMotion on Capafy.",
+  "vitrabloom": "Botanical coloring pages, ready to print. VitraBloom generates 1 to 12 botanical coloring pages per run, and every page comes as PDF and SVG. No image API needed: it runs locally with Python. Find VitraBloom on Capafy.",
   "envhandoff": "It worked in staging. What changed? Start with your list of configuration keys. EnvHandoff compares your inventories offline and flags missing keys. Keep the secret values out of the handoff. Explore EnvHandoff on Capafy.",
   "storyforge-x": "She lost the key in scene two. So how did she open the gate in scene four? Use STORYFORGE X to check your characters, scenes and story rules for continuity. Catch the loose ends before you shoot. Find STORYFORGE X on Capafy.",
   "genesis-lab": "Your new agent is just as accurate. But what if it takes twice as long? Give GENESIS LAB the results from both versions. See how accuracy, latency and cost compare against your release limits. Explore GENESIS LAB on Capafy.",

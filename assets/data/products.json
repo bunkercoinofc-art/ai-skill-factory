@@ -1,6 +1,117 @@
 {
  "products": [
   {
+   "id": "8593100170",
+   "slug": "quotesplice",
+   "name": "QuoteSplice",
+   "subtitle": "Captioned Video Clips",
+   "price": {
+    "amount": 7.99,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/quotesplice.webp",
+    "detail": "assets/products/quotesplice.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/quotesplice.webp"
+   },
+   "description": {
+    "en": "Search your SRT captions for a phrase and cut that exact moment from your MP4, with a synchronized SRT."
+   },
+   "features": [
+    "Find a phrase in your existing SRT captions",
+    "Cut that exact moment from your MP4",
+    "Synchronized SRT for the clip",
+    "Runs locally; no transcription"
+   ],
+   "capafy": {
+    "productId": "8593100170",
+    "purchaseUrl": "https://capafy.ai/agent/quotesplice-captioned-video-clips/8593100170?ct=asf_web_quotesplice_dez26",
+    "availability": "public-online (verified 22/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy public listing + storefront audit (read-only)",
+    "checked_utc": "2026-12-22"
+   }
+  },
+  {
+   "id": "3066577337",
+   "slug": "shelfmotion",
+   "name": "ShelfMotion",
+   "subtitle": "Product Video Maker",
+   "price": {
+    "amount": 5.99,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/shelfmotion.webp",
+    "detail": "assets/products/shelfmotion.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/shelfmotion.webp"
+   },
+   "description": {
+    "en": "Turn three product photos into two silent 15-second vertical videos so you can compare two openings."
+   },
+   "features": [
+    "Three product photos in",
+    "Two silent 15-second vertical videos out",
+    "Compare two openings before posting",
+    "Runs locally; add your own audio"
+   ],
+   "capafy": {
+    "productId": "3066577337",
+    "purchaseUrl": "https://capafy.ai/agent/shelfmotion-product-video-maker/3066577337?ct=asf_web_shelfmotion_dez26",
+    "availability": "public-online (verified 22/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy public listing + storefront audit (read-only)",
+    "checked_utc": "2026-12-22"
+   }
+  },
+  {
+   "id": "8764509533",
+   "slug": "vitrabloom",
+   "name": "VitraBloom",
+   "subtitle": "Botanical Coloring Pages",
+   "price": {
+    "amount": 6.99,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/vitrabloom.webp",
+    "detail": "assets/products/vitrabloom.webp",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/vitrabloom.webp"
+   },
+   "description": {
+    "en": "Design a botanical coloring book with 1-12 printable pages in one PDF, plus an SVG for every page."
+   },
+   "features": [
+    "1-12 botanical coloring pages per run",
+    "One printable PDF with every page",
+    "An SVG file for every page",
+    "Runs locally; no image API"
+   ],
+   "capafy": {
+    "productId": "8764509533",
+    "purchaseUrl": "https://capafy.ai/agent/vitrabloom-botanical-coloring-pages/8764509533?ct=asf_web_vitrabloom_dez26",
+    "availability": "public-online (verified 22/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy public listing + storefront audit (read-only)",
+    "checked_utc": "2026-12-22"
+   }
+  },
+  {
    "id": "8110187044",
    "slug": "storyforge-x",
    "name": "STORYFORGE X",
@@ -29,7 +140,7 @@
    ],
    "capafy": {
     "productId": "8110187044",
-    "purchaseUrl": "https://capafy.ai/agent/storyforge-x-master-edition-1-0/8110187044/open",
+    "purchaseUrl": "https://capafy.ai/agent/storyforge-x-master-edition-1-0/8110187044?ct=asf_web_storyforge_x_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -65,7 +176,7 @@
    ],
    "capafy": {
     "productId": "6037037542",
-    "purchaseUrl": "https://capafy.ai/agent/envhandoff/6037037542/open",
+    "purchaseUrl": "https://capafy.ai/agent/envhandoff/6037037542?ct=asf_web_envhandoff_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -101,7 +212,7 @@
    ],
    "capafy": {
     "productId": "3772435828",
-    "purchaseUrl": "https://capafy.ai/agent/releasenote-matrix/3772435828/open",
+    "purchaseUrl": "https://capafy.ai/agent/releasenote-matrix/3772435828?ct=asf_web_releasenote_matrix_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -137,7 +248,7 @@
    ],
    "capafy": {
     "productId": "9963470072",
-    "purchaseUrl": "https://capafy.ai/agent/airread-packet/9963470072/open",
+    "purchaseUrl": "https://capafy.ai/agent/airread-packet/9963470072?ct=asf_web_airread_packet_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -173,7 +284,7 @@
    ],
    "capafy": {
     "productId": "2915324687",
-    "purchaseUrl": "https://capafy.ai/agent/sewrelease-gate/2915324687/open",
+    "purchaseUrl": "https://capafy.ai/agent/sewrelease-gate/2915324687?ct=asf_web_sewrelease_gate_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -209,7 +320,7 @@
    ],
    "capafy": {
     "productId": "3786092228",
-    "purchaseUrl": "https://capafy.ai/agent/contractbridge/3786092228/open",
+    "purchaseUrl": "https://capafy.ai/agent/contractbridge/3786092228?ct=asf_web_contractbridge_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -245,7 +356,7 @@
    ],
    "capafy": {
     "productId": "4863582833",
-    "purchaseUrl": "https://capafy.ai/agent/hookroute-preflight/4863582833/open",
+    "purchaseUrl": "https://capafy.ai/agent/hookroute-preflight/4863582833?ct=asf_web_hookroute_preflight_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -281,7 +392,7 @@
    ],
    "capafy": {
     "productId": "7470226661",
-    "purchaseUrl": "https://capafy.ai/agent/decktrace-studio-evidence-slides/7470226661/open",
+    "purchaseUrl": "https://capafy.ai/agent/decktrace-studio-evidence-slides/7470226661?ct=asf_web_decktrace_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -317,7 +428,7 @@
    ],
    "capafy": {
     "productId": "9020918321",
-    "purchaseUrl": "https://capafy.ai/agent/catalogshot-studio-image-preflight/9020918321/open",
+    "purchaseUrl": "https://capafy.ai/agent/catalogshot-studio-image-preflight/9020918321?ct=asf_web_catalogshot_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -353,7 +464,7 @@
    ],
    "capafy": {
     "productId": "8354944998",
-    "purchaseUrl": "https://capafy.ai/agent/clipproof-studio-video-qa/8354944998/open",
+    "purchaseUrl": "https://capafy.ai/agent/clipproof-studio-video-qa/8354944998?ct=asf_web_clipproof_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -389,7 +500,7 @@
    ],
    "capafy": {
     "productId": "3112872015",
-    "purchaseUrl": "https://capafy.ai/agent/immortal-offline-checkpoint-lab/3112872015/open",
+    "purchaseUrl": "https://capafy.ai/agent/immortal-offline-checkpoint-lab/3112872015?ct=asf_web_immortal_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -425,7 +536,7 @@
    ],
    "capafy": {
     "productId": "9632990941",
-    "purchaseUrl": "https://capafy.ai/agent/merchant-x-consent-aware-lead-review/9632990941/open",
+    "purchaseUrl": "https://capafy.ai/agent/merchant-x-consent-aware-lead-review/9632990941?ct=asf_web_merchant_x_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -461,7 +572,7 @@
    ],
    "capafy": {
     "productId": "1878056776",
-    "purchaseUrl": "https://capafy.ai/agent/genesis-lab-agent-regression-gate/1878056776/open",
+    "purchaseUrl": "https://capafy.ai/agent/genesis-lab-agent-regression-gate/1878056776?ct=asf_web_genesis_lab_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -497,7 +608,7 @@
    ],
    "capafy": {
     "productId": "6043259687",
-    "purchaseUrl": "https://capafy.ai/agent/aegis-x-offline-policy-linter/6043259687/open",
+    "purchaseUrl": "https://capafy.ai/agent/aegis-x-offline-policy-linter/6043259687?ct=asf_web_aegis_x_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
@@ -533,7 +644,7 @@
    ],
    "capafy": {
     "productId": "3536887580",
-    "purchaseUrl": "https://capafy.ai/agent/venue-replay-lab/3536887580/open",
+    "purchaseUrl": "https://capafy.ai/agent/venue-replay-lab/3536887580?ct=asf_web_venue_replay_lab_dez26",
     "availability": "public-online; new version under review (verified 11/12/2026)"
    },
    "verification": {
