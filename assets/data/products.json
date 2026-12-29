@@ -6,7 +6,7 @@
    "name": "QuoteSplice",
    "subtitle": "Captioned Video Clips",
    "price": {
-    "amount": 7.99,
+    "amount": 4.99,
     "currency": "USD"
    },
    "categories": [
@@ -43,7 +43,7 @@
    "name": "ShelfMotion",
    "subtitle": "Product Video Maker",
    "price": {
-    "amount": 5.99,
+    "amount": 3.99,
     "currency": "USD"
    },
    "categories": [
@@ -80,7 +80,7 @@
    "name": "VitraBloom",
    "subtitle": "Botanical Coloring Pages",
    "price": {
-    "amount": 6.99,
+    "amount": 4.99,
     "currency": "USD"
    },
    "categories": [
@@ -370,7 +370,7 @@
    "name": "Decktrace Studio",
    "subtitle": "Evidence-Driven Presentations",
    "price": {
-    "amount": 19.0,
+    "amount": 9.99,
     "currency": "USD"
    },
    "categories": [
@@ -406,7 +406,7 @@
    "name": "Catalogshot Studio",
    "subtitle": "Image Quality & Preflight",
    "price": {
-    "amount": 12.0,
+    "amount": 6.99,
     "currency": "USD"
    },
    "categories": [
@@ -442,7 +442,7 @@
    "name": "Clipproof Studio",
    "subtitle": "Video Quality & Validation",
    "price": {
-    "amount": 9.0,
+    "amount": 5.99,
     "currency": "USD"
    },
    "categories": [
