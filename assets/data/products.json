@@ -1,6 +1,117 @@
 {
  "products": [
   {
+   "id": "8593100170",
+   "slug": "quotesplice",
+   "name": "QuoteSplice",
+   "subtitle": "Captioned Video Clips",
+   "price": {
+    "amount": 4.99,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/quotesplice.svg",
+    "detail": "assets/products/quotesplice.svg",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/quotesplice.svg"
+   },
+   "description": {
+    "en": "Search your SRT captions for a phrase and cut that exact moment from your MP4, with a synchronized SRT."
+   },
+   "features": [
+    "Find a phrase in your existing SRT captions",
+    "Cut that exact moment from your MP4",
+    "Synchronized SRT for the clip",
+    "Runs locally; no transcription"
+   ],
+   "capafy": {
+    "productId": "8593100170",
+    "purchaseUrl": "https://capafy.ai/agent/quotesplice-captioned-video-clips/8593100170?ct=asf_web_quotesplice_dez26",
+    "availability": "public-online (verified 22/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy public listing + storefront audit (read-only)",
+    "checked_utc": "2026-12-22"
+   }
+  },
+  {
+   "id": "3066577337",
+   "slug": "shelfmotion",
+   "name": "ShelfMotion",
+   "subtitle": "Product Video Maker",
+   "price": {
+    "amount": 3.99,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/shelfmotion.svg",
+    "detail": "assets/products/shelfmotion.svg",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/shelfmotion.svg"
+   },
+   "description": {
+    "en": "Turn three product photos into two silent 15-second vertical videos so you can compare two openings."
+   },
+   "features": [
+    "Three product photos in",
+    "Two silent 15-second vertical videos out",
+    "Compare two openings before posting",
+    "Runs locally; add your own audio"
+   ],
+   "capafy": {
+    "productId": "3066577337",
+    "purchaseUrl": "https://capafy.ai/agent/shelfmotion-product-video-maker/3066577337?ct=asf_web_shelfmotion_dez26",
+    "availability": "public-online (verified 22/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy public listing + storefront audit (read-only)",
+    "checked_utc": "2026-12-22"
+   }
+  },
+  {
+   "id": "8764509533",
+   "slug": "vitrabloom",
+   "name": "VitraBloom",
+   "subtitle": "Botanical Coloring Pages",
+   "price": {
+    "amount": 4.99,
+    "currency": "USD"
+   },
+   "categories": [
+    "Content & Media"
+   ],
+   "collection": null,
+   "artwork": {
+    "card": "assets/products/vitrabloom.svg",
+    "detail": "assets/products/vitrabloom.svg",
+    "og": "https://ai-skill-factory.pages.dev/assets/products/vitrabloom.svg"
+   },
+   "description": {
+    "en": "Design a botanical coloring book with 1-12 printable pages in one PDF, plus an SVG for every page."
+   },
+   "features": [
+    "1-12 botanical coloring pages per run",
+    "One printable PDF with every page",
+    "An SVG file for every page",
+    "Runs locally; no image API"
+   ],
+   "capafy": {
+    "productId": "8764509533",
+    "purchaseUrl": "https://capafy.ai/agent/vitrabloom-adult-coloring-book/8764509533?ct=asf_web_vitrabloom_dez26",
+    "availability": "public-online (verified 22/12/2026)"
+   },
+   "verification": {
+    "source": "Capafy public listing + storefront audit (read-only)",
+    "checked_utc": "2026-12-22"
+   }
+  },
+  {
    "id": "8110187044",
    "slug": "storyforge-x",
    "name": "STORYFORGE X",
@@ -259,7 +370,7 @@
    "name": "Decktrace Studio",
    "subtitle": "Evidence-Driven Presentations",
    "price": {
-    "amount": 19.0,
+    "amount": 9.99,
     "currency": "USD"
    },
    "categories": [
@@ -295,7 +406,7 @@
    "name": "Catalogshot Studio",
    "subtitle": "Image Quality & Preflight",
    "price": {
-    "amount": 12.0,
+    "amount": 6.99,
     "currency": "USD"
    },
    "categories": [
@@ -331,7 +442,7 @@
    "name": "Clipproof Studio",
    "subtitle": "Video Quality & Validation",
    "price": {
-    "amount": 9.0,
+    "amount": 5.99,
     "currency": "USD"
    },
    "categories": [
