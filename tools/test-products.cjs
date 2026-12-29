@@ -222,7 +222,7 @@ async function comparison(p) {
   assert.equal(await p.locator('#compareTray').isVisible(), false);
 }
 
-async function checkProduct(p, product, pt) {
+async function checkProduct(p, product, pt, scriptsEnabled = true) {
   const {slug, name, price, capafy} = product;
   await layout(p, pt ? 'pt-BR' : 'en');
   const metadata = await p.evaluate(() => ({
@@ -247,7 +247,7 @@ async function checkProduct(p, product, pt) {
     const expected = new URL(capafy.purchaseUrl);
     // The existing storefront adds these four campaign codes at render time.
     const tracked = ['storyforge-x', 'genesis-lab', 'immortal', 'clipproof'];
-    if (tracked.includes(slug) && expected.pathname.endsWith('/open'))
+    if (scriptsEnabled && tracked.includes(slug) && expected.pathname.endsWith('/open'))
       expected.searchParams.set('ct', 'asf_web_' + slug.replaceAll('-', '_') + '_dez26');
     assert.equal(destination.href, expected.href);
     assert.equal(destination.protocol, 'https:');
@@ -367,7 +367,7 @@ async function fallback(browser) {
   for (const product of catalog) {
     await attempt('no JS ' + product.slug,async () => {
       await visit(p,'produtos/' + product.slug + '/');
-      await checkProduct(p,product,false);
+      await checkProduct(p,product,false,false);
     });
   }
   await attempt('no JS requests',async () => assert.deepEqual([...new Set(errors)],[]));
