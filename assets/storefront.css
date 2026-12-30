@@ -431,3 +431,12 @@ audio{display:block;width:min(100%,420px);margin-top:20px}
 .nextStep a:hover{text-decoration:underline;text-underline-offset:4px}
 .nextStep a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 @media(max-width:760px){.practice .nextStep{grid-template-columns:minmax(0,1fr);padding-bottom:7px;gap:16px}}
+
+.sceneIntro{display:flex;align-items:center;gap:clamp(12px,2vw,22px);margin:18px 0 14px}
+.sceneIntro img{width:30%;max-width:144px;height:auto;border-radius:14px}
+.trial .sceneIntro h2{margin:0;line-height:1.12;font-size:clamp(22px,3vw,36px)}
+.sceneFixes{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.sceneFixes button{flex:1 1 140px;font-size:15px;line-height:1.35;font-weight:600;background:var(--surface);border:1px solid var(--link);color:var(--link);border-radius:12px;padding:10px;min-height:46px}
+.sceneFixes button:hover{background:var(--chosen)}
+.sceneFixes button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.trial[data-tool="storyforge-x"] .nextStep .goto{background:#214fb9;color:#fff;border-radius:12px;min-height:48px;padding:12px 17px;justify-content:center;text-align:center}

@@ -343,6 +343,17 @@
     download.disabled=false;
   }
   box.addEventListener('input',render);
+  if(tool==='storyforge-x'){
+    for(const fix of box.querySelectorAll('[data-fix]')){
+      fix.addEventListener('click',()=>{
+        const early=fix.dataset.fix==='clue';
+        b.value=early?'1':'4';
+        c.value=early?'2':'5';
+        render();
+        answer.scrollIntoView({block:'nearest'});
+      });
+    }
+  }
   box.querySelector('.startOver').onclick=()=>{for(const f of [a,b,c])f.value=f.defaultValue;render();a.focus()};
   download.onclick=()=>{
     const rows=[document.querySelector('h1').textContent,box.querySelector('h2').textContent,'',...[a,b,c].map(f=>f.parentElement.textContent+' · '+(f.value.trim()||'—')),'',answer.textContent,'',tr('Free practice worksheet · AI Skill Factory','Ficha de prática gratuita · AI Skill Factory'),document.querySelector('link[rel=canonical]').href+'#try'];

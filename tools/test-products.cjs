@@ -224,6 +224,11 @@ async function comparison(p) {
 
 async function checkProduct(p, product, pt, scriptsEnabled = true) {
   const {slug, name, price, capafy} = product;
+  const related = await p.locator('.more article.card').evaluateAll(nodes =>
+    nodes.map(n => [n.dataset.slug, n.querySelector('.row b').textContent.trim()]));
+  assert.equal(related.length, 3);
+  for (const [id, amount] of related)
+    assert.equal(amount, '$' + catalog.find(item => item.slug === id).price.amount, 'Related price for '+id);
   await layout(p, pt ? 'pt-BR' : 'en');
   const metadata = await p.evaluate(() => ({
     canonical:document.querySelector('link[rel=canonical]')?.href,
@@ -339,6 +344,37 @@ async function suite(browser, width) {
     await p.waitForURL(url => url.pathname === canonical('contractbridge'));
     await bag(p,catalog.find(x => x.slug === 'contractbridge'));
   });
+  for (const lang of ['pt','en']) {
+    await attempt(label + 'hub prices and vault ' + lang, async () => {
+      await visit(p,'links-ai-skill-factory/');
+      await p.locator('#' + lang).click();
+      const entries = await p.locator('article.entry').evaluateAll(nodes => nodes.map(n => {
+        const a = n.querySelector('a[href^="https://capafy.ai/"]');
+        return [n.id, a.innerText.trim(), new URL(a.href).pathname];
+      }));
+      assert.deepEqual(entries.map(row => row[0]).sort(), slugs);
+      for (const [slug, text, target] of entries) {
+        const product = catalog.find(item => item.slug === slug);
+        const price = String(product.price.amount);
+        assert.equal(text, lang==='pt' ? 'Capafy · US$ '+price.replace('.',',') : 'Capafy · $'+price+' USD', slug);
+        const purchase = new URL(product.capafy.purchaseUrl).pathname;
+        const listing = purchase.replace(/\/open$/, '');
+        const localized = lang==='pt' && purchase.endsWith('/open') ? '/pt'+purchase : purchase;
+        assert.ok(target === listing || target === localized, 'Incorrect offer for '+slug+' ('+lang+')');
+      }
+      await visit(p,'?lang='+lang);
+      await p.locator('.hero-actions a[href$="#try"]').click();
+      await p.locator('#try .sceneFixes').waitFor();
+      assert.equal(new URL(p.url()).hash, '#try');
+      assert.equal(await p.locator('html').getAttribute('lang'), lang==='pt'?'pt-BR':'en');
+      const numbers = p.locator('#try input[type=number]');
+      for (const [button, pair] of [['[data-fix=clue]',['1','2']],['[data-fix=vault]',['4','5']],['.startOver',['4','2']]]) {
+        await p.locator('#try '+button).click();
+        assert.deepEqual(await numbers.evaluateAll(fields=>fields.map(f=>f.value)),pair);
+        assert.match(await p.locator('#try .answer').innerText(), button==='.startOver' ? /Continuity gap|Falha de continuidade/ : /Timeline fits|Sequência coerente/);
+      }
+    });
+  }
   for (const product of catalog) {
     for (const pt of [false,true]) {
       const route = 'produtos/' + product.slug + '/' + (pt ? 'pt.html' : '');
