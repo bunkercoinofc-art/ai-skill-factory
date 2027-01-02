@@ -1,0 +1,60 @@
+name: Arcanora storefront smoke audit
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - automation/playwright-storefront-audit-20270102
+    paths:
+      - .github/workflows/arcanora-storefront-smoke.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser tooling
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Audit public storefront without purchases
+        env:
+          STOREFRONT_URL: https://ai-skill-factory.pages.dev/
+        run: |
+          node <<'JS'
+          const {chromium} = require('playwright');
+          const fs = require('fs');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:390,height:844}});
+            const report = {url:process.env.STOREFRONT_URL, checked_at:new Date().toISOString(), errors:[], links:[], prices:[]};
+            page.on('pageerror',e=>report.errors.push(String(e)));
+            try {
+              const response = await page.goto(report.url,{waitUntil:'domcontentloaded',timeout:45000});
+              report.http_status=response?.status()??null;
+              report.title=await page.title();
+              report.links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(n=>({text:(n.innerText||'').trim().slice(0,90),href:n.href})).filter(x=>/capafy|hotmart|demo/i.test(x.href+' '+x.text)).slice(0,100));
+              report.prices=await page.locator('body').innerText().then(t=>[...new Set(t.match(/(?:US\\$|USD|\\$)\\s*\\d+(?:[.,]\\d{2})?/g)||[])].slice(0,50));
+              report.missing_external_targets=report.links.filter(x=>!/^https:\/\//.test(x.href));
+              await page.screenshot({path:'storefront-mobile.png',fullPage:true});
+              if(!response || response.status()>=400) report.errors.push('Storefront HTTP failure');
+              if(!report.links.length) report.errors.push('No Capafy/Hotmart/demo links discovered');
+            } catch(e){report.errors.push(String(e));}
+            fs.writeFileSync('storefront-audit.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify(report,null,2));
+            await browser.close();
+            if(report.errors.length)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storefront-smoke-evidence
+          path: |
+            storefront-audit.json
+            storefront-mobile.png
+          if-no-files-found: warn
