@@ -23,7 +23,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Audit public storefront without purchases
         env:
-          STOREFRONT_URL: https://skillfactoryai.netlify.app/
+          STOREFRONT_URL: https://ai-skill-factory.pages.dev/
         run: |
           node <<'JS'
           const {chromium} = require('playwright');
