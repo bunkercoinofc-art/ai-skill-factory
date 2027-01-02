@@ -29,7 +29,7 @@ jobs:
       - name: Audit live storefront
         run: |
           mkdir -p .lighthouseci
-          npx --yes @lhci/cli@0.15.1 collect --url=https://skillfactoryai.netlify.app/ --numberOfRuns=1
+          npx --yes @lhci/cli@0.15.1 collect --url=https://ai-skill-factory.pages.dev/ --numberOfRuns=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
