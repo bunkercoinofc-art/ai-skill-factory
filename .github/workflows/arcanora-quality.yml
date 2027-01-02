@@ -1,0 +1,41 @@
+name: Arcanora quality gates
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - automation/cloud-quality-stack-20270102
+  pull_request:
+    paths:
+      - '.github/workflows/arcanora-quality.yml'
+      - 'renovate.json'
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan tracked files for leaked secrets
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:latest detect --source=/repo --no-git --redact --exit-code=1
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit live storefront
+        run: |
+          mkdir -p .lighthouseci
+          npx --yes @lhci/cli@0.15.1 collect --url=https://ai-skill-factory.pages.dev/ --numberOfRuns=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-evidence
+          path: .lighthouseci
+          if-no-files-found: warn

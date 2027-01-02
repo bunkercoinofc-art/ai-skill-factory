@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["github-actions", "npm"],
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 1,
+  "labels": ["dependencies", "needs-review"],
+  "schedule": ["before 6am on monday"],
+  "automerge": false,
+  "dependencyDashboard": true,
+  "rangeStrategy": "replace"
+}
