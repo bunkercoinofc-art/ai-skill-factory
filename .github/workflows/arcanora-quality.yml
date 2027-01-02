@@ -1,6 +1,9 @@
 name: Arcanora quality gates
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - automation/cloud-quality-stack-20270102
   pull_request:
     paths:
       - '.github/workflows/arcanora-quality.yml'
